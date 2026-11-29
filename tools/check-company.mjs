@@ -5,7 +5,17 @@
  */
 import { COMPANY, CONTACT, SOCIAL } from "../src/config/company.ts";
 import { PRODUCTS } from "../src/data/products.ts";
-import { findPlaceholders, isPlaceholder } from "../src/lib/placeholder.ts";
+import { readdirSync, readFileSync } from "node:fs";
+import { findPlaceholders, isPlaceholder, PLACEHOLDER_SUFFIX } from "../src/lib/placeholder.ts";
+
+// campos pendentes nos documentos legais (preços, prazos etc. escritos direto no texto)
+const LEGAL_DIR = new URL("../src/content/legal/", import.meta.url);
+const legalPending = readdirSync(LEGAL_DIR)
+  .filter((file) => file.endsWith(".md"))
+  .flatMap((file) => {
+    const tokens = new Set(readFileSync(new URL(file, LEGAL_DIR), "utf8").match(new RegExp("[A-Z0-9_]+" + PLACEHOLDER_SUFFIX, "g")) ?? []);
+    return [...tokens].map((token) => `legal/${file} = ${token}`);
+  });
 
 const siteUrl = process.env.SITE_URL ?? "https://SITE_URL_DEFAULT";
 
@@ -15,6 +25,7 @@ const pending = [
     Object.fromEntries(PRODUCTS.map(({ slug, url, project }) => [slug, { url, stack: project.stack, results: project.results }])),
     "PRODUCTS",
   ),
+  ...legalPending,
   ...(isPlaceholder(siteUrl) ? [`SITE_URL = ${siteUrl}`] : []),
 ];
 
