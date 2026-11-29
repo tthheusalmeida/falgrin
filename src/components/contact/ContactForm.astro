@@ -1,0 +1,269 @@
+---
+/**
+ * Formulário de contato. Valida no navegador (lib/contact-form.ts), tem campo-isca contra robôs e, ao enviar,
+ * abre o WhatsApp com a mensagem pronta: nenhum dado do visitante passa por servidor da Falgrin.
+ * Comportamento em scripts/contact-form.ts.
+ */
+import Button from "../ui/Button.astro";
+import { INTEREST_OPTIONS, MESSAGE_LIMITS } from "../../lib/contact-form.ts";
+---
+
+<div class="contact-form" data-contact>
+  <form class="form" id="formulario" novalidate data-contact-form aria-label="Formulário de contato">
+    <div class="field">
+      <label for="cf-name">Nome</label>
+      <input id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-name-error" />
+      <p class="field__error" id="cf-name-error" data-error-for="name" role="alert"></p>
+    </div>
+
+    <div class="field">
+      <label for="cf-email">E-mail</label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" required aria-describedby="cf-email-error" />
+      <p class="field__error" id="cf-email-error" data-error-for="email" role="alert"></p>
+    </div>
+
+    <div class="field">
+      <label for="cf-company">Empresa <span class="field__optional">(opcional)</span></label>
+      <input id="cf-company" name="company" type="text" autocomplete="organization" />
+    </div>
+
+    <div class="field">
+      <label for="cf-phone">Telefone <span class="field__optional">(opcional)</span></label>
+      <input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="cf-phone-error" />
+      <p class="field__error" id="cf-phone-error" data-error-for="phone" role="alert"></p>
+    </div>
+
+    <div class="field field--full">
+      <label for="cf-interest">Tipo de interesse</label>
+      <select id="cf-interest" name="interest" required aria-describedby="cf-interest-error">
+        <option value="" selected disabled>Escolha uma opção</option>
+        {INTEREST_OPTIONS.map((option) => <option value={option}>{option}</option>)}
+      </select>
+      <p class="field__error" id="cf-interest-error" data-error-for="interest" role="alert"></p>
+    </div>
+
+    <div class="field field--full">
+      <label for="cf-message">Descrição da necessidade</label>
+      <textarea
+        id="cf-message"
+        name="message"
+        rows="5"
+        required
+        maxlength={MESSAGE_LIMITS.max}
+        aria-describedby="cf-message-hint cf-message-error"
+      ></textarea>
+      <p class="field__hint" id="cf-message-hint"><span data-message-count>0</span>/{MESSAGE_LIMITS.max}</p>
+      <p class="field__error" id="cf-message-error" data-error-for="message" role="alert"></p>
+    </div>
+
+    <!-- campo-isca: invisível para pessoas; robôs costumam preenchê-lo -->
+    <div class="form__trap" aria-hidden="true">
+      <label for="cf-website">Não preencha este campo</label>
+      <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="field field--full field--check">
+      <label class="check">
+        <input type="checkbox" name="privacy" required aria-describedby="cf-privacy-error" />
+        <span>
+          Li e estou ciente da <a href="/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.
+        </span>
+      </label>
+      <p class="field__error" id="cf-privacy-error" data-error-for="privacyAccepted" role="alert"></p>
+    </div>
+
+    <div class="form__submit field--full">
+      <Button type="submit" size="lg">Enviar pelo WhatsApp</Button>
+      <p class="form__note">
+        Ao enviar, abrimos o WhatsApp com sua mensagem pronta. Seus dados seguem direto para a nossa conversa,
+        sem passar por servidor do site.
+      </p>
+    </div>
+  </form>
+
+  <div class="result" data-contact-result hidden tabindex="-1" role="status" aria-live="polite">
+    <p class="result__title" data-result-title></p>
+    <p class="result__text" data-result-text></p>
+    <div class="result__actions">
+      <a class="result__link" data-result-whatsapp target="_blank" rel="noopener noreferrer">Abrir o WhatsApp</a>
+      <a class="result__link" data-result-mail>Enviar por e-mail</a>
+      <button class="result__link" type="button" data-result-copy>Copiar mensagem</button>
+      <button class="result__link" type="button" data-result-reset>Escrever outra mensagem</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .form {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .form[hidden] {
+    display: none;
+  }
+  .field {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+  label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-strong);
+  }
+  .field__optional {
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  select,
+  textarea {
+    inline-size: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: var(--graphite);
+    color: var(--text-strong);
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
+  }
+  textarea {
+    resize: vertical;
+    min-block-size: 8rem;
+  }
+  select {
+    appearance: none;
+    padding-inline-end: 2.5rem;
+    background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%), linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+    background-position:
+      calc(100% - 1.3rem) 55%,
+      calc(100% - 1rem) 55%;
+    background-size: 0.3rem 0.3rem;
+    background-repeat: no-repeat;
+  }
+  select:invalid {
+    color: var(--text-muted);
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 0.2rem var(--gold-12);
+  }
+  [aria-invalid="true"] {
+    border-color: #ff6b6b;
+  }
+
+  .field__hint {
+    justify-self: end;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+  .field__error {
+    min-block-size: 0;
+    font-size: var(--text-sm);
+    color: #ff8f8f;
+  }
+  .field__error:empty {
+    display: none;
+  }
+
+  .check {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: start;
+    font-weight: 400;
+    color: var(--text);
+  }
+  .check input {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin: 0.1rem 0 0;
+    accent-color: var(--gold);
+  }
+  .check a {
+    color: var(--gold);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .form__trap {
+    position: absolute;
+    inset-inline-start: -10000px;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+  }
+
+  .form__submit {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+  }
+  .form__note {
+    max-inline-size: 30rem;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .result {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    border: 1px solid var(--gold-35);
+    border-radius: var(--radius-lg);
+    background: var(--gold-12);
+  }
+  .result[hidden] {
+    display: none;
+  }
+  .result__title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--text-strong);
+  }
+  .result[data-state="error"] {
+    border-color: rgb(255 107 107 / 0.5);
+    background: rgb(255 107 107 / 0.08);
+  }
+  .result__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block-start: var(--space-2);
+  }
+  .result__link {
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-strong);
+    cursor: pointer;
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+  .result__link:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  @media (min-width: 40rem) {
+    .form {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .field--full {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

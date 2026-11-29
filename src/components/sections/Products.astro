@@ -1,0 +1,27 @@
+---
+/**
+ * Produtos próprios. Lista orientada por dados: um novo produto (ou estudo de caso) entra em data/products.ts
+ * e ganha seu bloco aqui e sua página em /produtos/<slug>/ sem mexer em componente.
+ */
+import SectionHeading from "../ui/SectionHeading.astro";
+import ProductShowcase from "../product/ProductShowcase.astro";
+import { PRODUCTS } from "../../data/products.ts";
+---
+
+<section class="products section--alt" id="produtos" aria-labelledby="produtos-titulo">
+  <div class="products__intro container">
+    <SectionHeading id="produtos-titulo" index="02" eyebrow="Nossas soluções" title="Produtos próprios, uma só engenharia.">
+      <p class="lede">
+        Cada produto tem identidade, site e público próprios, e nasce do mesmo cuidado técnico.
+      </p>
+    </SectionHeading>
+  </div>
+
+  {PRODUCTS.map((product, index) => <ProductShowcase product={product} reverse={index % 2 === 1} />)}
+</section>
+
+<style>
+  .products__intro {
+    padding-block: calc(var(--header-h) + var(--space-8)) var(--space-4);
+  }
+</style>

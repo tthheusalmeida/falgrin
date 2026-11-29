@@ -50,6 +50,7 @@ function setupScrollSpy(header: HTMLElement): void {
   }
   if (byId.size === 0) return;
 
+  // observa todas as seções: ao entrar numa que não está no menu, o realce é limpo (não fica "preso" na anterior)
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
@@ -62,5 +63,5 @@ function setupScrollSpy(header: HTMLElement): void {
     },
     { rootMargin: "-45% 0px -50% 0px" },
   );
-  for (const id of byId.keys()) observer.observe(document.getElementById(id) as HTMLElement);
+  document.querySelectorAll("main > section[id]").forEach((section) => observer.observe(section));
 }

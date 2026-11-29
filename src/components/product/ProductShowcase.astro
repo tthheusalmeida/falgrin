@@ -1,0 +1,141 @@
+---
+/**
+ * Bloco de um produto na home: identidade própria (ícone, cor, status), descrição objetiva, mídia real,
+ * funcionalidades e CTA para a página do produto. Ocupa a altura da tela e alterna o lado a cada produto.
+ */
+import { Image } from "astro:assets";
+import Button from "../ui/Button.astro";
+import Icon from "../ui/Icon.astro";
+import StatusBadge from "./StatusBadge.astro";
+import ProductMedia from "./ProductMedia.astro";
+import { resolveAsset } from "../../lib/assets.ts";
+import type { Product } from "../../data/products.ts";
+
+interface Props {
+  product: Product;
+  reverse?: boolean;
+}
+
+const { product, reverse = false } = Astro.props;
+const highlights = product.features.slice(0, 4);
+---
+
+<article class:list={["showcase", { "showcase--reverse": reverse }]} style={`--accent:${product.accent}`} aria-labelledby={`produto-${product.slug}`}>
+  <div class="container showcase__layout">
+    <div class="showcase__copy">
+      <div data-reveal="rise"><StatusBadge product={product} /></div>
+
+      <div class="showcase__title" data-reveal="rise" style="--reveal-index:1">
+        <Image src={resolveAsset(product.icon)} alt="" width={56} height={56} class="showcase__icon" />
+        <div>
+          <h3 id={`produto-${product.slug}`}>{product.name}</h3>
+          <p class="showcase__category">{product.category}</p>
+        </div>
+      </div>
+
+      <p class="showcase__headline" data-reveal="rise" style="--reveal-index:2">{product.headline}</p>
+      <p class="showcase__description" data-reveal="rise" style="--reveal-index:3">{product.description}</p>
+
+      <ul class="showcase__features" data-reveal="rise" style="--reveal-index:4">
+        {
+          highlights.map((feature) => (
+            <li>
+              <Icon name="check" size={1} class="showcase__check" />
+              <span>{feature}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="showcase__actions" data-reveal="rise" style="--reveal-index:5">
+        <Button href={`/produtos/${product.slug}/`}>{product.ctaLabel}</Button>
+      </div>
+    </div>
+
+    <div class="showcase__media" data-reveal="dive">
+      <ProductMedia items={product.media} title={product.name} accent={product.accent} idPrefix={`home-${product.slug}`} />
+    </div>
+  </div>
+</article>
+
+<style>
+  .showcase {
+    display: grid;
+    align-content: center;
+    min-block-size: 100vh;
+    min-block-size: 100dvh;
+    padding-block: calc(var(--header-h) + var(--space-5)) var(--space-8);
+    border-block-start: 1px solid var(--line);
+  }
+  .showcase__layout {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+  .showcase__copy {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+  }
+  .showcase__title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  .showcase__title :global(.showcase__icon) {
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line-strong);
+  }
+  .showcase__title h3 {
+    font-size: var(--text-xl);
+  }
+  .showcase__category {
+    margin-block-start: var(--space-1);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .showcase__headline {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--accent);
+  }
+  .showcase__description {
+    max-inline-size: 38rem;
+    color: var(--text);
+  }
+  .showcase__features {
+    display: grid;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+  .showcase__features li {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+  .showcase__features :global(.showcase__check) {
+    margin-block-start: 0.15rem;
+    color: var(--accent);
+  }
+  .showcase__actions {
+    margin-block-start: var(--space-3);
+  }
+
+  @media (min-width: 64rem) {
+    .showcase__layout {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-8);
+    }
+    .showcase--reverse .showcase__copy {
+      order: 2;
+    }
+  }
+</style>

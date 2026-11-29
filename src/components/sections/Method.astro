@@ -1,0 +1,236 @@
+---
+/**
+ * Metodologia como trajetória de voo: observar (alto), planejar (planeio), executar (o mergulho),
+ * validar (a arremetida) e evoluir (voo contínuo). Horizontal no desktop, trilho vertical no celular.
+ * O falcão percorre o caminho e acende cada etapa (scripts/flight-path.ts).
+ */
+import SectionHeading from "../ui/SectionHeading.astro";
+import FalconMark from "../falcon/FalconMark.astro";
+import { METHOD } from "../../data/brand.ts";
+
+/** Altura (0 = topo, 100 = base) de cada etapa no gráfico; a de "Executar" é o mergulho. */
+const HEIGHTS = [30, 17, 80, 52, 20] as const;
+const columnCenter = (index: number) => 10 + index * 20; // 5 colunas iguais: centros em 10, 30, 50, 70, 90
+
+// curva suave com tangentes horizontais em cada ponto: o mergulho vira um "S" íngreme
+const points = [{ x: 0, y: 34 }, ...METHOD.steps.map((_, index) => ({ x: columnCenter(index), y: HEIGHTS[index] })), { x: 100, y: 12 }];
+const pathData = points.reduce((path, point, index) => {
+  if (index === 0) return `M ${point.x} ${point.y}`;
+  const previous = points[index - 1];
+  const middle = (previous.x + point.x) / 2;
+  return `${path} C ${middle} ${previous.y}, ${middle} ${point.y}, ${point.x} ${point.y}`;
+}, "");
+---
+
+<section class="method section section--alt" id="metodologia" aria-labelledby="metodologia-titulo">
+  <div class="container method__layout">
+    <div class="method__head">
+      <SectionHeading id="metodologia-titulo" index="04" eyebrow="Metodologia" title={METHOD.heading} />
+      <p class="lede" data-reveal="rise" style="--reveal-index:1">{METHOD.intro}</p>
+    </div>
+
+    <div class="flight" data-flight>
+      <div class="flight__graph" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+          <path class="flight__track" data-flight-track d={pathData}></path>
+          <path class="flight__trail" data-flight-trail d={pathData}></path>
+        </svg>
+        <span class="flight__bird" data-flight-bird><FalconMark /></span>
+      </div>
+
+      <ol class="flight__steps">
+        {
+          METHOD.steps.map((step, index) => (
+            <li class="step" data-step style={`--x:${columnCenter(index)}%;--y:${HEIGHTS[index]}`}>
+              <span class="step__node" aria-hidden="true"><span>{String(index + 1).padStart(2, "0")}</span></span>
+              <div class="step__body">
+                <h3 class="step__name">{step.name}</h3>
+                <p class="step__trait">{step.falconTrait}</p>
+                <p class="step__text">{step.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .method__layout {
+    display: grid;
+    gap: var(--space-8);
+  }
+  .method__head {
+    display: grid;
+    gap: var(--space-5);
+    align-items: end;
+  }
+
+  /* ----- celular e tablet: trilho vertical ----- */
+  .flight__graph {
+    display: none;
+  }
+  .flight__steps {
+    display: grid;
+    gap: 0;
+  }
+  .step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: var(--space-4);
+    padding-block-end: var(--space-6);
+  }
+  /* o trilho entre as etapas */
+  .step::before {
+    content: "";
+    position: absolute;
+    inset-block: 3rem 0;
+    inset-inline-start: 1.5rem;
+    inline-size: 1px;
+    background: var(--line-strong);
+    transform-origin: top;
+    transition: background-color var(--dur-slow) var(--ease-out);
+  }
+  .step:last-child::before {
+    display: none;
+  }
+  .step.is-reached::before {
+    background: var(--gold);
+  }
+
+  .step__node {
+    display: grid;
+    place-items: center;
+    inline-size: 3rem;
+    block-size: 3rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: var(--black);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    transition:
+      color var(--dur) var(--ease-out),
+      border-color var(--dur) var(--ease-out),
+      background-color var(--dur) var(--ease-out),
+      box-shadow var(--dur-slow) var(--ease-out);
+  }
+  .step.is-reached .step__node {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: var(--black);
+    box-shadow: 0 0 0 0.35rem var(--gold-12);
+  }
+
+  .step__body {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .step__name {
+    font-size: var(--text-lg);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .step__trait {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .step__text {
+    margin-block-start: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  /* com JS, as etapas começam apagadas e acendem conforme o falcão passa */
+  :global(.js) .step:not(.is-reached) .step__body {
+    opacity: 0.45;
+  }
+  .step__body {
+    transition: opacity var(--dur-slow) var(--ease-out);
+  }
+
+  /* ----- desktop: trajetória horizontal ----- */
+  @media (min-width: 64rem) {
+    .flight {
+      --graph-h: 14rem;
+      position: relative;
+    }
+    .flight__graph {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      display: block;
+      block-size: var(--graph-h);
+    }
+    .flight__graph svg {
+      inline-size: 100%;
+      block-size: 100%;
+      overflow: visible;
+    }
+    .flight__track,
+    .flight__trail {
+      fill: none;
+      vector-effect: non-scaling-stroke;
+    }
+    .flight__track {
+      stroke: var(--line-strong);
+      stroke-width: 1px;
+      stroke-dasharray: 0.4rem 0.5rem;
+    }
+    .flight__trail {
+      stroke: var(--gold);
+      stroke-width: 2px;
+      stroke-linecap: round;
+    }
+    /* o traço é revelado da esquerda para a direita (o caminho avança sempre em x) */
+    :global(.js) .flight__trail {
+      clip-path: inset(0 100% 0 0);
+    }
+    .method__head {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-8);
+    }
+
+    .flight__bird {
+      position: absolute;
+      inset-inline-start: 0;
+      inset-block-start: 0;
+      inline-size: 3.5rem;
+      margin: -1.1rem 0 0 -1.75rem;
+      opacity: 0;
+      filter: drop-shadow(0 0.5rem 0.75rem rgb(0 0 0 / 0.6));
+      will-change: transform, left, top;
+    }
+
+    .flight__steps {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-4);
+      padding-block-start: calc(var(--graph-h) + var(--space-6));
+    }
+    .step {
+      /* estática: o nó se posiciona em relação ao contêiner do voo (.flight), não à coluna da etapa */
+      position: static;
+      display: block;
+      padding: 0;
+      text-align: center;
+    }
+    .step::before {
+      display: none;
+    }
+    .step__node {
+      position: absolute;
+      inset-inline-start: var(--x);
+      inset-block-start: calc(var(--graph-h) * var(--y) / 100);
+      transform: translate(-50%, -50%);
+    }
+    .step__body {
+      justify-items: center;
+    }
+  }
+</style>

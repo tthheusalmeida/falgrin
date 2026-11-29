@@ -1,0 +1,73 @@
+---
+/** Diferenciais em lista editorial numerada (sem cartões), com linhas que se desenham ao entrar na tela. */
+import SectionHeading from "../ui/SectionHeading.astro";
+import { DIFFERENTIALS, DIFFERENTIALS_HEADING } from "../../data/brand.ts";
+---
+
+<section class="differentials section section--alt" id="diferenciais" aria-labelledby="diferenciais-titulo">
+  <div class="container differentials__layout">
+    <SectionHeading id="diferenciais-titulo" index="05" eyebrow="Diferenciais" title={DIFFERENTIALS_HEADING} size="md" />
+
+    <ol class="list" data-reveal-group>
+      {
+        DIFFERENTIALS.map((item, index) => (
+          <li class="item" data-reveal="rise">
+            <span class="item__index">{String(index + 1).padStart(2, "0")}</span>
+            <div>
+              <h3 class="item__title">{item.title}</h3>
+              <p class="item__text">{item.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .differentials__layout {
+    display: grid;
+    gap: var(--space-7);
+    align-items: start;
+  }
+  .list {
+    display: grid;
+  }
+  .item {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: var(--space-3);
+    padding-block: var(--space-5);
+    border-block-end: 1px solid var(--line);
+    transition: border-color var(--dur) var(--ease-out);
+  }
+  .item:first-child {
+    border-block-start: 1px solid var(--line);
+  }
+  .item:hover {
+    border-color: var(--gold-35);
+  }
+  .item__index {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--gold);
+  }
+  .item__title {
+    font-size: var(--text-lg);
+  }
+  .item__text {
+    margin-block-start: var(--space-1);
+    color: var(--text-muted);
+  }
+
+  @media (min-width: 64rem) {
+    .differentials__layout {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: var(--space-8);
+    }
+    .differentials__layout > :first-child {
+      position: sticky;
+      inset-block-start: calc(var(--header-h) + var(--space-6));
+    }
+  }
+</style>

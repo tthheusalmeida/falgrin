@@ -2,8 +2,12 @@
  * Áreas de atuação. Nenhuma tecnologia específica é anunciada como serviço aqui:
  * o que se promete é a capacidade (arquitetura, integração, IA aplicada), nunca um resultado garantido.
  */
+import type { Interest } from "../lib/contact-form.ts";
+
 export interface Service {
   id: string;
+  /** Opção do formulário que este serviço pré-seleciona ao pedir uma proposta. */
+  interest: Interest;
   title: string;
   summary: string;
   problem: string;
@@ -16,6 +20,7 @@ export const SERVICES_HEADING = "Além dos nossos produtos, desenvolvemos soluç
 export const SERVICES: readonly Service[] = [
   {
     id: "software-sob-medida",
+    interest: "Desenvolvimento de software",
     title: "Desenvolvimento de software sob medida",
     summary: "Construção de sistemas, plataformas e aplicações personalizadas de acordo com as necessidades de cada negócio.",
     problem: "Ferramentas prontas nem sempre acompanham o jeito como o negócio realmente funciona.",
@@ -24,6 +29,7 @@ export const SERVICES: readonly Service[] = [
   },
   {
     id: "ia-aplicada",
+    interest: "Inteligência artificial",
     title: "Inteligência artificial aplicada",
     summary: "Recursos de IA para automatização, análise de informações, processamento de documentos e otimização de processos.",
     problem: "Há muita informação em documentos e textos, e pouco tempo para lê-la, organizá-la e usá-la.",
@@ -32,6 +38,7 @@ export const SERVICES: readonly Service[] = [
   },
   {
     id: "automacao",
+    interest: "Automação",
     title: "Automação de processos",
     summary: "Identificação de tarefas repetitivas e desenvolvimento de soluções para reduzir trabalho manual e aumentar a eficiência operacional.",
     problem: "Rotinas repetitivas ocupam o tempo da equipe e abrem espaço para erros.",
@@ -40,6 +47,7 @@ export const SERVICES: readonly Service[] = [
   },
   {
     id: "arquitetura",
+    interest: "Consultoria tecnológica",
     title: "Arquitetura e engenharia de software",
     summary: "Consultoria técnica, estruturação de aplicações, definição de arquitetura, integração de serviços, escalabilidade e melhoria de sistemas existentes.",
     problem: "Sistemas que crescem sem estrutura ficam difíceis de manter, de entender e de evoluir.",
@@ -48,6 +56,7 @@ export const SERVICES: readonly Service[] = [
   },
   {
     id: "integracao",
+    interest: "Desenvolvimento de software",
     title: "Integração de sistemas",
     summary: "Desenvolvimento de APIs e integração entre plataformas, bancos de dados e ferramentas empresariais.",
     problem: "Ferramentas que não conversam entre si obrigam a digitar o mesmo dado várias vezes.",

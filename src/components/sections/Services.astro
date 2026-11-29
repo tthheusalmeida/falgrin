@@ -1,0 +1,180 @@
+---
+/**
+ * Serviços como lista editorial de linhas expansíveis (<details> nativo: acessível, sem JavaScript e exclusivo,
+ * só uma aberta por vez). Cada serviço mostra problema, solução, benefícios esperados e o pedido de proposta.
+ */
+import SectionHeading from "../ui/SectionHeading.astro";
+import Button from "../ui/Button.astro";
+import Icon from "../ui/Icon.astro";
+import { SERVICES, SERVICES_HEADING } from "../../data/services.ts";
+
+const proposalHref = (interest: string) => `/?interesse=${encodeURIComponent(interest)}#contato`;
+---
+
+<section class="services section" id="servicos" aria-labelledby="servicos-titulo">
+  <div class="container services__layout">
+    <SectionHeading id="servicos-titulo" index="03" eyebrow="Serviços" title={SERVICES_HEADING} size="md">
+      <p class="lede">Para quem precisa de tecnologia feita sob medida, da ideia ao sistema em operação.</p>
+    </SectionHeading>
+
+    <div class="rows" data-reveal-group>
+      {
+        SERVICES.map((service, index) => (
+          <details class="row" name="servicos" open={index === 0} data-reveal="rise">
+            <summary class="row__summary">
+              <span class="row__index">{String(index + 1).padStart(2, "0")}</span>
+              <span class="row__title">{service.title}</span>
+              <Icon name="plus" size={1.25} class="row__icon" />
+            </summary>
+            <div class="row__content">
+              <p class="row__summary-text">{service.summary}</p>
+              <dl class="row__detail">
+                <div>
+                  <dt>O problema</dt>
+                  <dd>{service.problem}</dd>
+                </div>
+                <div>
+                  <dt>A solução</dt>
+                  <dd>{service.solution}</dd>
+                </div>
+                <div>
+                  <dt>Benefícios esperados</dt>
+                  <dd>
+                    <ul>{service.benefits.map((benefit) => <li>{benefit}</li>)}</ul>
+                  </dd>
+                </div>
+              </dl>
+              <Button href={proposalHref(service.interest)} variant="ghost">Solicitar proposta</Button>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .services__layout {
+    display: grid;
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  .rows {
+    border-block-start: 1px solid var(--line-strong);
+  }
+  .row {
+    border-block-end: 1px solid var(--line-strong);
+  }
+  .row__summary {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    gap: var(--space-3);
+    align-items: center;
+    padding-block: var(--space-5);
+    cursor: pointer;
+    list-style: none;
+  }
+  .row__summary::-webkit-details-marker {
+    display: none;
+  }
+  .row__index {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    transition: color var(--dur) var(--ease-out);
+  }
+  .row__title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--text-strong);
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .row__summary :global(.row__icon) {
+    color: var(--gold);
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .row__summary:hover .row__title {
+    transform: translateX(0.35rem);
+  }
+  .row[open] .row__index,
+  .row__summary:hover .row__index {
+    color: var(--gold);
+  }
+  .row[open] .row__summary :global(.row__icon) {
+    transform: rotate(45deg);
+  }
+
+  .row__content {
+    display: grid;
+    gap: var(--space-5);
+    padding: 0 0 var(--space-6) calc(2.5rem + var(--space-3));
+    justify-items: start;
+  }
+  .row__summary-text {
+    max-inline-size: 40rem;
+    color: var(--text);
+  }
+  .row__detail {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+  }
+  .row__detail dt {
+    margin-block-end: var(--space-1);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .row__detail dd {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+  .row__detail ul {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .row__detail li::before {
+    content: "— ";
+    color: var(--gold);
+  }
+
+  /* abre e fecha com altura animada onde o navegador permite; nos demais, abre direto */
+  @supports (interpolate-size: allow-keywords) {
+    .row {
+      interpolate-size: allow-keywords;
+    }
+    .row::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size var(--dur) var(--ease-out),
+        content-visibility var(--dur) allow-discrete;
+    }
+    .row[open]::details-content {
+      block-size: auto;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .row__detail {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-5);
+    }
+  }
+  @media (min-width: 64rem) {
+    .services__layout {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: var(--space-8);
+    }
+    .services__layout > :first-child {
+      position: sticky;
+      inset-block-start: calc(var(--header-h) + var(--space-6));
+    }
+  }
+</style>

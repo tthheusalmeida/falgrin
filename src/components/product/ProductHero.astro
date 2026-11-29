@@ -1,0 +1,140 @@
+---
+/** Abertura da página de um produto: identidade, promessa honesta, mídia real e os dois caminhos (site do produto e conversa). */
+import { Image } from "astro:assets";
+import Button from "../ui/Button.astro";
+import StatusBadge from "./StatusBadge.astro";
+import ProductMedia from "./ProductMedia.astro";
+import { resolveAsset } from "../../lib/assets.ts";
+import { isPlaceholder } from "../../lib/placeholder.ts";
+import type { Product } from "../../data/products.ts";
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const siteReady = !isPlaceholder(product.url);
+const interest = product.slug === "homelab" ? "HomeLab" : "Mente Coletiva";
+---
+
+<section class="phero section" style={`--accent:${product.accent}`} aria-labelledby="produto-titulo">
+  <div class="container phero__layout">
+    <div class="phero__copy">
+      <a class="phero__back" href="/#produtos" data-reveal="rise">← Todos os produtos</a>
+      <div data-reveal="rise" style="--reveal-index:1"><StatusBadge product={product} /></div>
+
+      <div class="phero__title" data-reveal="rise" style="--reveal-index:2">
+        <Image src={resolveAsset(product.icon)} alt="" width={64} height={64} class="phero__icon" />
+        <div>
+          <h1 id="produto-titulo">{product.name}</h1>
+          <p class="phero__category">{product.category}</p>
+        </div>
+      </div>
+
+      <p class="phero__headline" data-reveal="rise" style="--reveal-index:3">{product.headline}</p>
+      <p class="phero__description" data-reveal="rise" style="--reveal-index:4">{product.description}</p>
+
+      <ul class="phero__availability" data-reveal="rise" style="--reveal-index:5">
+        {product.availability.map((item) => <li>{item}</li>)}
+      </ul>
+
+      <div class="phero__actions" data-reveal="rise" style="--reveal-index:6">
+        <Button href={siteReady ? product.url : undefined} disabled={!siteReady} external size="lg">
+          {siteReady ? product.ctaLabel : `${product.name}: site em breve`}
+        </Button>
+        <Button href={`/?interesse=${encodeURIComponent(interest)}#contato`} variant="ghost" size="lg" arrow={false}>
+          Falar sobre o {product.name}
+        </Button>
+      </div>
+    </div>
+
+    <div class="phero__media" data-reveal="dive">
+      <ProductMedia items={product.media} title={product.name} accent={product.accent} idPrefix={`page-${product.slug}`} eager />
+    </div>
+  </div>
+</section>
+
+<style>
+  .phero {
+    background: radial-gradient(52rem 34rem at 82% 40%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%), var(--black);
+  }
+  .phero__layout {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+  .phero__copy {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+  }
+  .phero__back {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .phero__back:hover {
+    color: var(--gold);
+  }
+  .phero__title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  .phero__title :global(.phero__icon) {
+    inline-size: 4rem;
+    block-size: 4rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line-strong);
+  }
+  .phero__title h1 {
+    font-size: var(--text-2xl);
+  }
+  .phero__category {
+    margin-block-start: var(--space-1);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .phero__headline {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--accent);
+  }
+  .phero__description {
+    max-inline-size: 38rem;
+    color: var(--text);
+  }
+  .phero__availability {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .phero__availability li {
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-xs);
+    color: var(--text);
+  }
+  .phero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block-start: var(--space-3);
+  }
+
+  @media (min-width: 64rem) {
+    .phero__layout {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-8);
+    }
+  }
+</style>

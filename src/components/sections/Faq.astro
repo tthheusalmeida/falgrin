@@ -1,0 +1,80 @@
+---
+/** Perguntas frequentes: <details> nativos (acessíveis e sem JavaScript). Conteúdo em data/faq.ts. */
+import SectionHeading from "../ui/SectionHeading.astro";
+import Icon from "../ui/Icon.astro";
+import { FAQ } from "../../data/faq.ts";
+---
+
+<section class="faq section section--alt section--flow" id="faq" aria-labelledby="faq-titulo">
+  <div class="container faq__layout">
+    <SectionHeading id="faq-titulo" index="07" eyebrow="Perguntas frequentes" title="O essencial antes de conversar." />
+
+    <div class="faq__list" data-reveal-group>
+      {
+        FAQ.map((item) => (
+          <details class="faq__item" data-reveal="rise">
+            <summary>
+              <span>{item.question}</span>
+              <Icon name="plus" size={1.1} class="faq__icon" />
+            </summary>
+            <p>{item.answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    padding-block: var(--space-9);
+  }
+  .faq__layout {
+    display: grid;
+    gap: var(--space-7);
+    align-items: start;
+  }
+  .faq__list {
+    border-block-start: 1px solid var(--line-strong);
+  }
+  .faq__item {
+    border-block-end: 1px solid var(--line-strong);
+  }
+  .faq__item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+    color: var(--text-strong);
+  }
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq__item summary :global(.faq__icon) {
+    color: var(--gold);
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .faq__item[open] summary :global(.faq__icon) {
+    transform: rotate(45deg);
+  }
+  .faq__item p {
+    padding-block-end: var(--space-5);
+    max-inline-size: 42rem;
+    color: var(--text-muted);
+  }
+
+  @media (min-width: 64rem) {
+    .faq__layout {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: var(--space-8);
+    }
+    .faq__layout > :first-child {
+      position: sticky;
+      inset-block-start: calc(var(--header-h) + var(--space-6));
+    }
+  }
+</style>

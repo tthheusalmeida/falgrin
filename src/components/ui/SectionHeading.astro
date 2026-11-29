@@ -6,14 +6,16 @@ interface Props {
   eyebrow: string;
   title: string;
   align?: "start" | "center";
+  /** `md` para títulos longos (ex.: serviços), que ficam em menos linhas. */
+  size?: "lg" | "md";
 }
 
-const { id, index, eyebrow, title, align = "start" } = Astro.props;
+const { id, index, eyebrow, title, align = "start", size = "lg" } = Astro.props;
 ---
 
 <header class:list={["heading", `heading--${align}`]} data-reveal="rise">
   <p class="eyebrow"><span>{index}</span><span aria-hidden="true">/</span><span>{eyebrow}</span></p>
-  <h2 id={id} class="heading__title">{title}</h2>
+  <h2 id={id} class:list={["heading__title", `heading__title--${size}`]}>{title}</h2>
   <slot />
 </header>
 
@@ -28,7 +30,10 @@ const { id, index, eyebrow, title, align = "start" } = Astro.props;
     justify-items: center;
     text-align: center;
   }
-  .heading__title {
+  .heading__title--lg {
     font-size: var(--text-2xl);
+  }
+  .heading__title--md {
+    font-size: var(--text-xl);
   }
 </style>

@@ -1,0 +1,110 @@
+---
+/** Chamada comercial + canais + formulário de contato. */
+import SectionHeading from "../ui/SectionHeading.astro";
+import Button from "../ui/Button.astro";
+import Icon from "../ui/Icon.astro";
+import ContactForm from "../contact/ContactForm.astro";
+import { CTA_BAND } from "../../data/brand.ts";
+import { CONTACT } from "../../config/company.ts";
+import { buildWhatsAppUrl } from "../../lib/whatsapp.ts";
+
+const whatsappHref = buildWhatsAppUrl(CONTACT.whatsapp, CONTACT.whatsappGreeting);
+---
+
+<section class="contact section" id="contato" aria-labelledby="contato-titulo">
+  <div class="container contact__layout">
+    <div class="contact__intro">
+      <SectionHeading id="contato-titulo" index="08" eyebrow="Contato" title={CTA_BAND.heading}>
+        <p class="lede">{CTA_BAND.text}</p>
+      </SectionHeading>
+
+      <div class="contact__actions" data-reveal="rise" style="--reveal-index:1">
+        <Button href="#formulario" size="lg">{CTA_BAND.primary.label}</Button>
+        <Button href={whatsappHref} external variant="ghost" size="lg" arrow={false}>{CTA_BAND.secondary.label}</Button>
+      </div>
+
+      <ul class="contact__channels" data-reveal="rise" style="--reveal-index:2">
+        <li>
+          <Icon name="whatsapp" size={1.25} />
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp {CONTACT.whatsappDisplay}</a>
+        </li>
+        <li>
+          <Icon name="mail" size={1.25} />
+          <a href={`mailto:${CONTACT.commercialEmail}`}>{CONTACT.commercialEmail}</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="contact__form" data-reveal="rise" style="--reveal-index:1">
+      <ContactForm />
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    background:
+      radial-gradient(48rem 32rem at 12% 20%, rgb(242 181 28 / 0.06), transparent 70%),
+      var(--black);
+  }
+  .contact__layout {
+    display: grid;
+    gap: var(--space-7);
+    align-items: start;
+  }
+  .contact__intro {
+    display: grid;
+    gap: var(--space-6);
+    justify-items: start;
+  }
+  .contact__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .contact__channels {
+    display: grid;
+    gap: var(--space-3);
+    color: var(--text);
+  }
+  .contact__channels li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .contact__channels :global(.icon) {
+    color: var(--gold);
+  }
+  .contact__channels a {
+    overflow-wrap: anywhere;
+    border-block-end: 1px solid var(--line-strong);
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+  }
+  .contact__channels a:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+  .contact__form {
+    padding: var(--space-6);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+
+  @media (min-width: 64rem) {
+    .contact__layout {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: var(--space-8);
+    }
+    .contact__form {
+      padding: var(--space-7);
+    }
+  }
+  @media (max-width: 39.99rem) {
+    .contact__form {
+      padding: var(--space-5);
+    }
+  }
+</style>
