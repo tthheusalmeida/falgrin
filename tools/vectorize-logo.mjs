@@ -134,4 +134,17 @@ const label = "Falgrin: falcão em voo";
 writeFileSync(resolve(ROOT, "public/brand/falgrin-mark-dark.svg"), variantSvg({ viewBox, goldPath, inkPath, ink: COLORS.inkOnDark, label }));
 writeFileSync(resolve(ROOT, "public/brand/falgrin-mark-light.svg"), variantSvg({ viewBox, goldPath, inkPath, ink: COLORS.inkOnLight, label }));
 
+// favicon: o símbolo (invertido) sobre um quadrado preto de cantos arredondados
+const side = 64;
+const markWidth = 52;
+const scale = markWidth / inkPng.w;
+const offsetX = (side - markWidth) / 2;
+const offsetY = (side - inkPng.h * scale) / 2;
+writeFileSync(
+  resolve(ROOT, "public/favicon.svg"),
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${side} ${side}"><rect width="${side}" height="${side}" rx="14" fill="#080808"/>` +
+    `<g transform="translate(${offsetX} ${offsetY.toFixed(2)}) scale(${scale.toFixed(5)})">` +
+    `<path fill="${COLORS.gold}" fill-rule="evenodd" d="${goldPath}"/><path fill="${COLORS.inkOnDark}" fill-rule="evenodd" d="${inkPath}"/></g></svg>\n`,
+);
+
 console.log(`símbolo vetorizado: ${viewBox} · tinta ${inkPath.length} B · dourado ${goldPath.length} B`);

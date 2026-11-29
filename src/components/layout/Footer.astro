@@ -1,0 +1,150 @@
+---
+/** Rodapé institucional em colunas, com a identificação legal da empresa (dados pendentes aparecem como *_DEFAULT). */
+import Logo from "../ui/Logo.astro";
+import { COMPANY, CONTACT, SOCIAL } from "../../config/company.ts";
+import { FOOTER_LEGAL } from "../../data/navigation.ts";
+import { PRODUCTS } from "../../data/products.ts";
+import { isPlaceholder } from "../../lib/placeholder.ts";
+import { buildWhatsAppUrl } from "../../lib/whatsapp.ts";
+
+const year = new Date().getFullYear();
+
+const institutional = [
+  { label: "Sobre a empresa", href: "/#sobre" },
+  { label: "Nossas soluções", href: "/#produtos" },
+  { label: "Serviços", href: "/#servicos" },
+  { label: "Contato", href: "/#contato" },
+];
+
+const socials = [
+  { label: "LinkedIn", href: SOCIAL.linkedin },
+  { label: "Instagram", href: SOCIAL.instagram },
+  { label: "GitHub", href: SOCIAL.github },
+].filter((social) => !isPlaceholder(social.href));
+---
+
+<footer class="footer">
+  <div class="footer__inner container">
+    <div class="footer__brand">
+      <Logo />
+      <p class="footer__tagline">Tecnologia com visão. Soluções com precisão.</p>
+    </div>
+
+    <nav class="footer__col" aria-labelledby="footer-institutional">
+      <h2 class="footer__title" id="footer-institutional">Institucional</h2>
+      <ul>
+        {institutional.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav class="footer__col" aria-labelledby="footer-products">
+      <h2 class="footer__title" id="footer-products">Produtos</h2>
+      <ul>
+        {PRODUCTS.map((product) => <li><a href={`/produtos/${product.slug}/`}>{product.name}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav class="footer__col" aria-labelledby="footer-legal">
+      <h2 class="footer__title" id="footer-legal">Legal</h2>
+      <ul>
+        {FOOTER_LEGAL.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        <li><a href={`mailto:${CONTACT.privacyEmail}?subject=Solicitação de privacidade`}>Canal de privacidade</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer__col">
+      <h2 class="footer__title">Contato</h2>
+      <ul>
+        <li><a href={`mailto:${CONTACT.commercialEmail}`}>{CONTACT.commercialEmail}</a></li>
+        <li><a href={buildWhatsAppUrl(CONTACT.whatsapp)} target="_blank" rel="noopener noreferrer">WhatsApp {CONTACT.whatsappDisplay}</a></li>
+        <li class="footer__muted">{COMPANY.address}</li>
+        {
+          socials.map((social) => (
+            <li><a href={social.href} target="_blank" rel="noopener noreferrer">{social.label}</a></li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__legal container">
+    <p>© {year} {COMPANY.brandFullName}. Todos os direitos reservados.</p>
+    <p class="footer__muted">
+      <span>{COMPANY.legalName}</span> · <span>Nome fantasia: {COMPANY.tradeName}</span> · <span>CNPJ: {COMPANY.cnpj}</span>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-block-start: 1px solid var(--line);
+    background: var(--surface);
+    padding-block: var(--space-8) var(--space-6);
+    font-size: var(--text-sm);
+  }
+  .footer__inner {
+    display: grid;
+    gap: var(--space-7) var(--space-6);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer__brand {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+  }
+  .footer__tagline {
+    max-inline-size: 22rem;
+    color: var(--text-muted);
+  }
+  .footer__title {
+    margin-block-end: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .footer__col ul {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .footer__col a {
+    color: var(--text);
+    overflow-wrap: anywhere;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .footer__col a:hover {
+    color: var(--gold);
+  }
+  .footer__muted {
+    color: var(--text-muted);
+  }
+  .footer__legal {
+    display: grid;
+    gap: var(--space-2);
+    margin-block-start: var(--space-8);
+    padding-block-start: var(--space-5);
+    border-block-start: 1px solid var(--line);
+    color: var(--text-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .footer__inner {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    .footer__inner {
+      grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr));
+    }
+    .footer__brand {
+      grid-column: auto;
+    }
+    .footer__legal {
+      grid-auto-flow: column;
+      justify-content: space-between;
+    }
+  }
+</style>

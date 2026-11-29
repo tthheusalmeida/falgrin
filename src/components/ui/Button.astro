@@ -1,0 +1,121 @@
+---
+/**
+ * Botão/link de ação. Hover "swoop": uma faixa diagonal varre o botão, como uma asa cortando o ar,
+ * e a seta sobe em diagonal. Sem `href` válido (ex.: endereço ainda pendente) vira um botão desativado.
+ */
+import Icon from "./Icon.astro";
+
+interface Props {
+  href?: string;
+  variant?: "primary" | "ghost";
+  size?: "md" | "lg";
+  external?: boolean;
+  disabled?: boolean;
+  type?: "button" | "submit";
+  arrow?: boolean;
+  class?: string;
+}
+
+const { href, variant = "primary", size = "md", external = false, disabled = false, type = "button", arrow = true, class: className } = Astro.props;
+const isLink = Boolean(href) && !disabled;
+const classes = ["btn", `btn--${variant}`, `btn--${size}`, className];
+const externalAttrs = external ? { target: "_blank", rel: "noopener noreferrer" } : {};
+---
+
+{
+  isLink ? (
+    <a class:list={classes} href={href} {...externalAttrs}>
+      <span class="btn__label"><slot /></span>
+      {arrow && <Icon name="arrow-up-right" size={1.1} class="btn__icon" />}
+    </a>
+  ) : (
+    <button class:list={classes} type={disabled ? "button" : type} disabled={disabled} aria-disabled={disabled ? "true" : undefined}>
+      <span class="btn__label"><slot /></span>
+      {arrow && !disabled && <Icon name="arrow-up-right" size={1.1} class="btn__icon" />}
+    </button>
+  )
+}
+
+<style>
+  .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 0.85rem 1.5rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition:
+      color var(--dur) var(--ease-out),
+      border-color var(--dur) var(--ease-out);
+  }
+
+  .btn--lg {
+    padding: 1.05rem 1.9rem;
+    font-size: 1rem;
+  }
+
+  /* a faixa que varre o botão */
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0 -25%;
+    z-index: -1;
+    background: var(--sweep);
+    transform: translateX(-105%) skewX(-20deg);
+    transition: transform 0.6s var(--ease-dive);
+  }
+
+  .btn--primary {
+    --sweep: var(--white);
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  .btn--ghost {
+    --sweep: var(--gold);
+    border-color: var(--line-strong);
+    color: var(--text-strong);
+    background: transparent;
+  }
+
+  .btn--ghost:hover,
+  .btn--ghost:focus-visible {
+    color: var(--black);
+    border-color: var(--gold);
+  }
+
+  .btn:hover::before,
+  .btn:focus-visible::before {
+    transform: translateX(0) skewX(-20deg);
+  }
+
+  .btn :global(.btn__icon) {
+    transition: transform var(--dur) var(--ease-out);
+  }
+
+  .btn:hover :global(.btn__icon),
+  .btn:focus-visible :global(.btn__icon) {
+    transform: translate(0.2rem, -0.2rem);
+  }
+
+  .btn:disabled {
+    cursor: not-allowed;
+    border-color: var(--line);
+    background: transparent;
+    color: var(--text-muted);
+  }
+
+  .btn:disabled::before {
+    display: none;
+  }
+</style>

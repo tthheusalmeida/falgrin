@@ -1,0 +1,64 @@
+/*
+ * Layout: seções ocupam a altura da tela (dvh, que acompanha as barras do navegador no celular e no tablet)
+ * e a largura da tela (dvw). O conteúdo fica num contêiner centralizado, com margens laterais fluidas.
+ */
+.container {
+  inline-size: min(100% - 2 * var(--gutter), var(--content));
+  margin-inline: auto;
+}
+
+.container--narrow {
+  inline-size: min(100% - 2 * var(--gutter), var(--content-narrow));
+  margin-inline: auto;
+}
+
+.section {
+  position: relative;
+  display: grid;
+  align-content: center;
+  inline-size: 100%;
+  max-inline-size: 100dvw;
+  min-block-size: 100vh; /* alternativa para navegadores sem dvh */
+  min-block-size: 100dvh;
+  padding-block: calc(var(--header-h) + var(--space-7)) var(--space-8);
+  scroll-margin-block-start: 0;
+}
+
+.section--alt {
+  background: linear-gradient(180deg, var(--black) 0%, var(--surface) 12%, var(--surface) 88%, var(--black) 100%);
+}
+
+.section--flow {
+  min-block-size: auto; /* seções de leitura longa (FAQ, rodapé) crescem com o conteúdo */
+}
+
+/* Rótulo de seção: índice mono + nome, como coordenadas de um alvo */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.eyebrow::before {
+  content: "";
+  inline-size: 2rem;
+  block-size: 1px;
+  background: currentColor;
+}
+
+.lede {
+  font-size: var(--text-md);
+  color: var(--text-muted);
+  max-inline-size: 42rem;
+}
+
+@media (max-width: 47.99rem) {
+  .section {
+    padding-block: calc(var(--header-h) + var(--space-6)) var(--space-7);
+  }
+}

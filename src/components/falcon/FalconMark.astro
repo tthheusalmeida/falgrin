@@ -1,0 +1,40 @@
+---
+/**
+ * Símbolo do falcão, inline para poder usar as cores do tema (--mark-ink / --mark-gold).
+ * Decorativo por padrão; passe `title` quando for a única identificação da marca.
+ */
+import paths from "../../assets/brand/falcon-paths.json";
+
+interface Props {
+  title?: string;
+  class?: string;
+}
+
+const { title, class: className } = Astro.props;
+---
+
+<svg
+  viewBox={paths.viewBox}
+  class:list={["falcon-mark", className]}
+  role={title ? "img" : undefined}
+  aria-label={title}
+  aria-hidden={title ? undefined : "true"}
+  focusable="false"
+>
+  <path class="falcon-mark__gold" d={paths.gold} fill-rule="evenodd"></path>
+  <path class="falcon-mark__ink" d={paths.ink} fill-rule="evenodd"></path>
+</svg>
+
+<style>
+  .falcon-mark {
+    inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+  }
+  .falcon-mark__gold {
+    fill: var(--mark-gold);
+  }
+  .falcon-mark__ink {
+    fill: var(--mark-ink);
+  }
+</style>

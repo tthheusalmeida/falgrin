@@ -1,0 +1,193 @@
+---
+/** Cabeçalho fixo e discreto: vidro fosco ao rolar, menu em tela cheia no celular e no tablet. */
+import Logo from "../ui/Logo.astro";
+import Button from "../ui/Button.astro";
+import Icon from "../ui/Icon.astro";
+import { MAIN_NAV, HEADER_CTA } from "../../data/navigation.ts";
+---
+
+<header class="header" data-header>
+  <div class="header__bar container">
+    <Logo />
+
+    <button
+      class="header__toggle"
+      type="button"
+      data-menu-toggle
+      aria-expanded="false"
+      aria-controls="site-nav"
+      aria-label="Abrir menu"
+    >
+      <Icon name="menu" size={1.5} class="header__icon header__icon--open" />
+      <Icon name="close" size={1.5} class="header__icon header__icon--close" />
+    </button>
+
+    <nav class="header__nav" id="site-nav" data-nav aria-label="Principal">
+      <ul class="header__list">
+        {
+          MAIN_NAV.map((item) => (
+            <li>
+              <a class="header__link" href={item.href} data-section-link={item.section}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <Button href={HEADER_CTA.href} class="header__cta">{HEADER_CTA.label}</Button>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: var(--z-header);
+    view-transition-name: site-header;
+  }
+  /*
+   * O vidro fosco fica num pseudo-elemento: backdrop-filter no próprio <header> faria o menu
+   * móvel (position: fixed) se posicionar em relação ao cabeçalho, e não à tela.
+   */
+  .header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-block-end: 1px solid var(--line);
+    background: rgb(8 8 8 / 0.78);
+    backdrop-filter: blur(0.9rem) saturate(1.2);
+    -webkit-backdrop-filter: blur(0.9rem) saturate(1.2);
+    opacity: 0;
+    transition: opacity var(--dur) var(--ease-out);
+  }
+  .header[data-scrolled]::before,
+  .header[data-menu-open]::before {
+    opacity: 1;
+  }
+  .header[data-menu-open]::before {
+    background: var(--black);
+  }
+
+  .header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    block-size: var(--header-h);
+  }
+
+  .header__toggle {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--text-strong);
+  }
+  .header__toggle :global(.header__icon--close),
+  .header[data-menu-open] .header__toggle :global(.header__icon--open) {
+    display: none;
+  }
+  .header[data-menu-open] .header__toggle :global(.header__icon--close) {
+    display: block;
+  }
+
+  /* menu móvel: painel de tela cheia */
+  .header__nav {
+    position: fixed;
+    inset: var(--header-h) 0 0;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-6);
+    padding: var(--space-6) var(--gutter) var(--space-7);
+    background: var(--black);
+    overflow-y: auto;
+  }
+  .header[data-menu-open] .header__nav {
+    display: flex;
+  }
+  .header__list {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .header__link {
+    display: block;
+    padding-block: var(--space-3);
+    border-block-end: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 500;
+    color: var(--text-strong);
+  }
+  .header__link[aria-current="true"] {
+    color: var(--gold);
+  }
+  .header__nav :global(.header__cta) {
+    inline-size: 100%;
+  }
+
+  @media (min-width: 64rem) {
+    .header__toggle {
+      display: none;
+    }
+    .header__nav {
+      position: static;
+      inset: auto;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-end;
+      gap: var(--space-6);
+      padding: 0;
+      background: transparent;
+      overflow: visible;
+    }
+    .header__list {
+      display: flex;
+      gap: var(--space-5);
+    }
+    .header__link {
+      position: relative;
+      padding: var(--space-2) 0;
+      border: 0;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: color var(--dur-fast) var(--ease-out);
+    }
+    .header__link::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 0;
+      block-size: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--dur) var(--ease-dive);
+    }
+    .header__link:hover,
+    .header__link[aria-current="true"] {
+      color: var(--text-strong);
+    }
+    .header__link:hover::after,
+    .header__link[aria-current="true"]::after {
+      transform: scaleX(1);
+    }
+    .header__nav :global(.header__cta) {
+      inline-size: auto;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.875rem;
+    }
+  }
+</style>
+
+<style is:global>
+  html[data-scroll-locked] {
+    overflow: hidden;
+  }
+</style>

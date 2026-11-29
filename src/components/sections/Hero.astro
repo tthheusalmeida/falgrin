@@ -1,0 +1,212 @@
+---
+/**
+ * Primeira dobra: deixa claro que a Falgrin constrói tecnologia (produtos próprios e sob medida).
+ * O falcão plana à direita; o anel de mira fecha sobre o olho (a visão aguçada da marca).
+ */
+import FalconMark from "../falcon/FalconMark.astro";
+import WingLines from "../falcon/WingLines.astro";
+import Button from "../ui/Button.astro";
+import { HERO } from "../../data/brand.ts";
+---
+
+<section class="hero section" id="inicio" aria-labelledby="hero-title">
+  <WingLines />
+
+  <div class="hero__grid container">
+    <div class="hero__copy">
+      <p class="eyebrow" data-reveal="rise">{HERO.eyebrow}</p>
+      <h1 class="hero__title" id="hero-title" data-reveal="rise" style="--reveal-index:1">
+        Tecnologia<br />com <em>visão</em>.<br />Soluções<br />com <em>precisão</em>.
+      </h1>
+      <p class="hero__lede lede" data-reveal="rise" style="--reveal-index:2">{HERO.subheadline}</p>
+      <div class="hero__actions" data-reveal="rise" style="--reveal-index:3">
+        <Button href={HERO.primaryCta.href} size="lg">{HERO.primaryCta.label}</Button>
+        <Button href={HERO.secondaryCta.href} variant="ghost" size="lg" arrow={false}>{HERO.secondaryCta.label}</Button>
+      </div>
+      <ul class="hero__proof" data-reveal="rise" style="--reveal-index:4">
+        {HERO.proof.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+
+    <div class="hero__visual" aria-hidden="true" data-hero-visual>
+      <div class="hero__parallax">
+        <div class="hero__mark" data-reveal="dive">
+          <FalconMark />
+          <span class="reticle"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a class="hero__cue" href="#sobre" aria-label="Rolar para a próxima seção">
+    <span class="hero__cue-line" aria-hidden="true"></span>
+  </a>
+</section>
+
+<style>
+  .hero {
+    overflow: hidden;
+    background:
+      radial-gradient(60rem 40rem at 78% 42%, rgb(242 181 28 / 0.07), transparent 70%),
+      var(--black);
+  }
+
+  .hero__grid {
+    position: relative;
+    display: grid;
+    align-items: center;
+    gap: var(--space-7);
+  }
+
+  .hero__copy {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+
+  .hero__title {
+    font-size: var(--text-hero);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+  .hero__title em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block-start: var(--space-3);
+  }
+
+  .hero__proof {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin-block-start: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .hero__proof li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .hero__proof li::before {
+    content: "";
+    inline-size: 0.375rem;
+    block-size: 0.375rem;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  /* o falcão */
+  .hero__visual {
+    --eye-x: 85%;
+    --eye-y: 51.3%;
+    justify-self: center;
+    inline-size: min(100%, 36rem);
+  }
+  .hero__parallax {
+    transform: translate3d(calc(var(--px, 0) * 1.1rem), calc(var(--py, 0) * 0.8rem), 0);
+    transition: transform 0.6s var(--ease-out);
+  }
+  .hero__mark {
+    position: relative;
+    animation: hover-glide 9s ease-in-out infinite;
+    filter: drop-shadow(0 2rem 3rem rgb(0 0 0 / 0.55));
+  }
+
+  /* anel de mira sobre o olho */
+  .reticle {
+    position: absolute;
+    inset-inline-start: var(--eye-x);
+    inset-block-start: var(--eye-y);
+    inline-size: 3.25rem;
+    block-size: 3.25rem;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    animation: lock-on 1.1s var(--ease-dive) 1.4s both;
+  }
+  .reticle::before,
+  .reticle::after {
+    content: "";
+    position: absolute;
+    background: var(--gold);
+  }
+  .reticle::before {
+    inset-block: -0.7rem;
+    inset-inline-start: 50%;
+    inline-size: 1px;
+    mask: linear-gradient(#000 0 0.55rem, transparent 0.55rem calc(100% - 0.55rem), #000 0);
+  }
+  .reticle::after {
+    inset-inline: -0.7rem;
+    inset-block-start: 50%;
+    block-size: 1px;
+    mask: linear-gradient(90deg, #000 0 0.55rem, transparent 0.55rem calc(100% - 0.55rem), #000 0);
+  }
+
+  /* indicador de rolagem */
+  .hero__cue {
+    position: absolute;
+    inset-inline-start: 50%;
+    inset-block-end: var(--space-5);
+    display: grid;
+    place-items: end center;
+    inline-size: 2rem;
+    block-size: 3.5rem;
+    transform: translateX(-50%);
+  }
+  .hero__cue-line {
+    inline-size: 1px;
+    block-size: 100%;
+    background: linear-gradient(var(--gold), transparent);
+    transform-origin: top;
+    animation: cue 2.4s var(--ease-dive) infinite;
+  }
+  @keyframes cue {
+    0% {
+      transform: scaleY(0);
+      opacity: 1;
+    }
+    60% {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scaleY(1);
+      opacity: 0;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-6);
+    }
+  }
+
+  @media (max-width: 63.99rem) {
+    /* no celular e no tablet o falcão abre a página, menor, e o texto vem logo abaixo */
+    .hero__visual {
+      order: -1;
+      inline-size: min(64%, 17rem);
+      justify-self: start;
+    }
+    .reticle {
+      inline-size: 2.25rem;
+      block-size: 2.25rem;
+    }
+    .hero__cue {
+      display: none;
+    }
+  }
+</style>

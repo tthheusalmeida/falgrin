@@ -1,0 +1,93 @@
+---
+/**
+ * Voltar ao topo: aparece após rolar, o anel dourado mostra o quanto da página já foi percorrido
+ * e, perto do fim, o botão se preenche de dourado. A lógica fica em scripts/back-to-top.ts.
+ */
+import Icon from "../ui/Icon.astro";
+---
+
+<button class="top" type="button" data-back-to-top aria-label="Voltar ao topo" tabindex="-1">
+  <svg class="top__ring" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+    <circle class="top__track" cx="22" cy="22" r="20"></circle>
+    <circle class="top__progress" data-progress-ring cx="22" cy="22" r="20"></circle>
+  </svg>
+  <Icon name="chevron-up" size={1.1} class="top__icon" />
+</button>
+
+<style>
+  .top {
+    position: fixed;
+    inset-block-end: 5.5rem;
+    inset-inline-end: 1.75rem;
+    z-index: var(--z-top);
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--graphite);
+    color: var(--gold);
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.5);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(0.65rem);
+    transition:
+      opacity var(--dur) var(--ease-out),
+      transform var(--dur) var(--ease-out),
+      visibility var(--dur),
+      background-color var(--dur) var(--ease-out),
+      color var(--dur) var(--ease-out);
+  }
+  .top[data-visible] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+  }
+  .top[data-visible]:hover {
+    transform: translateY(-0.15rem);
+  }
+  .top[data-complete] {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  .top__ring {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    transform: rotate(-90deg);
+  }
+  .top__track,
+  .top__progress {
+    fill: none;
+    stroke-width: 3;
+  }
+  .top__track {
+    stroke: var(--line-strong);
+  }
+  .top__progress {
+    stroke: var(--gold);
+    stroke-linecap: round;
+    transition:
+      stroke-dashoffset 0.15s linear,
+      stroke var(--dur) var(--ease-out);
+  }
+  .top[data-complete] .top__progress {
+    stroke: var(--black);
+  }
+  .top :global(.top__icon) {
+    position: relative;
+  }
+
+  @media (max-width: 47.99rem) {
+    .top {
+      inset-inline-end: 1rem;
+      inset-block-end: 5rem;
+    }
+  }
+</style>

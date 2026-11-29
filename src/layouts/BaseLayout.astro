@@ -1,0 +1,96 @@
+---
+/**
+ * Layout base de todas as páginas: metadados (SEO, Open Graph), dados estruturados, estilos globais,
+ * cabeçalho, rodapé e os controles flutuantes. Páginas só trazem o conteúdo.
+ */
+import "../styles/fonts.css";
+import "../styles/tokens.css";
+import "../styles/base.css";
+import "../styles/layout.css";
+import "../styles/motion.css";
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
+import BackToTop from "../components/layout/BackToTop.astro";
+import WhatsAppFab from "../components/layout/WhatsAppFab.astro";
+import { COMPANY, CONTACT, SOCIAL } from "../config/company.ts";
+import { SITE } from "../config/site.ts";
+import { isPlaceholder } from "../lib/placeholder.ts";
+
+interface Props {
+  /** Título curto da página; o sufixo da marca é acrescentado. Sem ele vale o título da home. */
+  title?: string;
+  description?: string;
+  /** Imagem de compartilhamento (caminho a partir da raiz do site). */
+  image?: string;
+  noindex?: boolean;
+}
+
+const { title, description = SITE.description, image = "/og/og-default.png", noindex = false } = Astro.props;
+const pageTitle = SITE.titleTemplate(title);
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = new URL(image, Astro.site).href;
+
+const sameAs = [SOCIAL.linkedin, SOCIAL.instagram, SOCIAL.github].filter((url) => !isPlaceholder(url));
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: COMPANY.brandName,
+  alternateName: COMPANY.brandFullName,
+  url: new URL("/", Astro.site).href,
+  logo: new URL("/brand/falgrin-mark-dark.svg", Astro.site).href,
+  description: SITE.description,
+  email: CONTACT.commercialEmail,
+  ...(sameAs.length > 0 && { sameAs }),
+};
+---
+
+<!doctype html>
+<html lang={SITE.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={SITE.themeColor} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={COMPANY.brandName} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <Header />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Footer />
+    <BackToTop />
+    <WhatsAppFab />
+    <script>
+      import "../scripts/main.ts";
+    </script>
+  </body>
+</html>

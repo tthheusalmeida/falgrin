@@ -1,0 +1,78 @@
+/* Tokens de design: ÚNICA fonte de cores, tipografia, espaços e movimento. Tudo em rem. */
+:root {
+  color-scheme: dark;
+
+  /* Paleta da marca */
+  --black: #080808;
+  --graphite: #181818;
+  --white: #ffffff;
+  --gold: #f2b51c;
+
+  /* Superfícies e linhas derivadas da paleta */
+  --surface: #0e0e0e;
+  --surface-raised: var(--graphite);
+  --surface-hover: #202020;
+  --line: rgb(255 255 255 / 0.09);
+  --line-strong: rgb(255 255 255 / 0.2);
+  --gold-12: rgb(242 181 28 / 0.12);
+  --gold-35: rgb(242 181 28 / 0.35);
+
+  /* Texto (contraste conferido sobre #080808) */
+  --text-strong: var(--white);
+  --text: #e4e2dd;
+  --text-muted: #a9a7a1;
+
+  /* Famílias */
+  --font-display: "Sora", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  /* Escala tipográfica fluida (mínimo e máximo em rem, meio em dvw) */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: clamp(1.0625rem, 1rem + 0.25dvw, 1.25rem);
+  --text-lg: clamp(1.25rem, 1.05rem + 0.8dvw, 1.75rem);
+  --text-xl: clamp(1.625rem, 1.2rem + 1.8dvw, 2.75rem);
+  --text-2xl: clamp(2rem, 1.3rem + 3dvw, 4rem);
+  --text-hero: clamp(2.375rem, 1.2rem + 3.8dvw, 4.5rem);
+
+  /* Espaçamento (rem) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+
+  /* Raios */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 62.5rem;
+
+  /* Layout */
+  --header-h: 4.5rem;
+  --gutter: clamp(1.25rem, 5dvw, 4rem);
+  --content: 76rem;
+  --content-narrow: 46rem;
+
+  /* Movimento: cada curva lembra uma fase do voo */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* pouso suave */
+  --ease-dive: cubic-bezier(0.7, 0, 0.2, 1); /* mergulho: acelera e freia */
+  --ease-glide: cubic-bezier(0.45, 0.05, 0.2, 1); /* planeio */
+  --dur-fast: 0.18s;
+  --dur: 0.45s;
+  --dur-slow: 0.9s;
+
+  /* Cores do símbolo (invertido para fundo escuro) */
+  --mark-ink: #f4f1ea;
+  --mark-gold: var(--gold);
+
+  /* Camadas */
+  --z-header: 50;
+  --z-top: 40;
+}

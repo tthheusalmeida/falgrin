@@ -8,7 +8,7 @@ export const HERO = {
   primaryCta: { label: "Conheça nossas soluções", href: "/#produtos" },
   secondaryCta: { label: "Fale sobre seu projeto", href: "/#contato" },
   /** Deixa claro, na primeira dobra, que a empresa constrói tecnologia própria. */
-  proof: ["Produtos próprios em operação", "Software sob medida", "IA aplicada"],
+  proof: ["Produtos próprios", "Software sob medida", "IA aplicada"],
 } as const;
 
 export const ABOUT = {
