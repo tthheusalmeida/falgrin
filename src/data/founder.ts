@@ -17,7 +17,6 @@ export const FOUNDER = {
     { label: "Certificação", value: "Desenvolvedor Vue.js Pleno, Certificates.dev (2025)" },
     { label: "Docência", value: "Professor de Informática e Desenvolvimento de Sistemas (ensino técnico)" },
   ],
-  stack: ["Vue", "React", "TypeScript", "Node.js", "Firebase", "PostgreSQL", "Docker", "GitHub Actions", "AWS", "GCP"],
   links: [
     { label: "Portfólio", href: "https://almeida-matheus.com/" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/dev-almeida-matheus/" },

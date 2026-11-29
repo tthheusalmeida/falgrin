@@ -2,8 +2,6 @@
  * Produtos próprios. Cada um é independente (marca, cor e página própria), mas pertence ao mesmo ecossistema.
  * Nada aqui promete o que o produto ainda não faz: o que estiver pendente fica como `*_DEFAULT`.
  */
-import { VERSIONS } from "./versions.ts";
-
 export type ProductStatus = "launching" | "beta" | "available";
 
 export interface ProductMedia {
@@ -22,7 +20,6 @@ export interface Product {
   category: string;
   status: ProductStatus;
   statusLabel: string;
-  version: string;
   /** Cor de destaque do produto (a identidade da Falgrin continua dourada). */
   accent: string;
   headline: string;
@@ -38,7 +35,6 @@ export interface Product {
     context: string;
     problem: string;
     solution: string;
-    stack: readonly string[];
     results: readonly string[];
   };
   media: readonly ProductMedia[];
@@ -47,9 +43,6 @@ export interface Product {
   seo: { title: string; description: string };
 }
 
-/** Versão publicada: a última tag do repositório (versions.ts); sem tag, vale o padrão do produto. */
-const releasedVersion = (slug: string, fallback: string): string => VERSIONS[slug] ?? fallback;
-
 export const PRODUCTS: readonly Product[] = [
   {
     slug: "homelab",
@@ -57,7 +50,6 @@ export const PRODUCTS: readonly Product[] = [
     category: "Educação, produtividade e inteligência artificial",
     status: "launching",
     statusLabel: "Lançamento em breve",
-    version: releasedVersion("homelab", "1.0.0"),
     accent: "#22D3EE",
     headline: "Transforme conteúdo em conhecimento.",
     description:
@@ -86,7 +78,6 @@ export const PRODUCTS: readonly Product[] = [
       problem: "Estudar com vídeos e PDFs longos é lento: pausar, voltar, anotar e reorganizar o material consome mais tempo do que entender o conteúdo.",
       solution:
         "Um aplicativo desktop que baixa, transcreve, divide e resume o conteúdo, e entrega mapa mental, infográfico e uma biblioteca pesquisável.",
-      stack: ["Aplicativo desktop: Electron, React e TypeScript", "Serviços locais com NestJS", "Site e API: JavaScript, PHP, Firebase e Stripe"],
       results: ["RESULTADOS_HOMELAB_DEFAULT"],
     },
     media: [
@@ -126,7 +117,6 @@ export const PRODUCTS: readonly Product[] = [
     category: "Saúde organizacional, gestão de riscos e tecnologia para empresas",
     status: "beta",
     statusLabel: "Versão beta",
-    version: releasedVersion("mente-coletiva", "0.x.0"),
     accent: "#0AA652",
     headline: "Inteligência organizacional para ambientes de trabalho mais saudáveis.",
     description:
@@ -156,7 +146,6 @@ export const PRODUCTS: readonly Product[] = [
         "Questionários isolados, planilhas dispersas e relatórios desconectados dificultam enxergar o cenário e acompanhar as medidas preventivas.",
       solution:
         "Uma plataforma que reúne aplicação de questionários, indicadores, diagnósticos e histórico de avaliações em um só lugar, com perfis e permissões por usuário.",
-      stack: ["Vue 3 e TypeScript", "NestJS e Node.js", "PostgreSQL e Prisma", "Firebase Authentication", "Docker"],
       results: ["RESULTADOS_MENTE_COLETIVA_DEFAULT"],
     },
     media: [

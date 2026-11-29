@@ -14,7 +14,6 @@ npm run preview          # serve dist/ localmente
 npm test                 # testes unitários (node:test, sem dependência extra)
 npm run check            # tipos (astro check)
 npm run validate         # valida dist/: links, SEO, acessibilidade (axe), interações, 3 tamanhos de tela
-npm run versions:sync    # lê a última tag (vX.Y.Z) dos repositórios dos produtos (roda sozinho antes do build)
 npm run company:check    # lista o que ainda está como *_DEFAULT (barra o deploy)
 npm run logo:build       # vetoriza o símbolo (design/source/) e gera as variantes SVG
 npm run icons:build      # favicon, apple-touch e imagem de compartilhamento (Open Graph)

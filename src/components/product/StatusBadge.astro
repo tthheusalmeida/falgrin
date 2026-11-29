@@ -1,9 +1,9 @@
 ---
-/** Selo de status e versão do produto (lançamento, beta, disponível), com a cor própria do produto. */
+/** Selo de status do produto (lançamento, beta, disponível), com a cor própria do produto. */
 import type { Product } from "../../data/products.ts";
 
 interface Props {
-  product: Pick<Product, "statusLabel" | "version" | "accent">;
+  product: Pick<Product, "statusLabel" | "accent">;
 }
 
 const { product } = Astro.props;
@@ -12,7 +12,6 @@ const { product } = Astro.props;
 <span class="badge" style={`--accent:${product.accent}`}>
   <i class="badge__dot" aria-hidden="true"></i>
   <span>{product.statusLabel}</span>
-  <span class="badge__version">v{product.version}</span>
 </span>
 
 <style>
@@ -36,9 +35,5 @@ const { product } = Astro.props;
     border-radius: 50%;
     background: var(--accent);
     box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--accent) 25%, transparent);
-  }
-  .badge__version {
-    text-transform: none;
-    color: var(--text-muted);
   }
 </style>

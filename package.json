@@ -13,9 +13,7 @@
     "company:check": "node tools/check-company.mjs",
     "logo:build": "node tools/vectorize-logo.mjs",
     "icons:build": "node tools/build-icons.mjs",
-    "validate": "node tools/validate-site.mjs",
-    "prebuild": "node tools/sync-versions.mjs",
-    "versions:sync": "node tools/sync-versions.mjs"
+    "validate": "node tools/validate-site.mjs"
   },
   "engines": {
     "node": ">=22.18"
