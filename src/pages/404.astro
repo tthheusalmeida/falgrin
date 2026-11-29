@@ -1,0 +1,56 @@
+---
+/** Página 404 temática: o falcão perdeu o alvo. Servida pelo .htaccess em qualquer endereço inexistente. */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FalconMark from "../components/falcon/FalconMark.astro";
+import Button from "../components/ui/Button.astro";
+---
+
+<BaseLayout title="Página não encontrada" description="O endereço que você tentou acessar não existe." noindex>
+  <section class="lost section" aria-labelledby="lost-title">
+    <div class="container lost__layout">
+      <div class="lost__copy">
+        <p class="eyebrow">Erro 404</p>
+        <h1 id="lost-title">O falcão perdeu o alvo.</h1>
+        <p class="lede">A página que você procurava não existe ou mudou de lugar. Vamos voltar a um ponto de partida seguro.</p>
+        <div class="lost__actions">
+          <Button href="/" size="lg">Voltar ao início</Button>
+          <Button href="/#contato" variant="ghost" size="lg" arrow={false}>Falar com a gente</Button>
+        </div>
+      </div>
+      <div class="lost__mark" aria-hidden="true"><FalconMark /></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lost__layout {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+  .lost__copy {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+  .lost__copy h1 {
+    font-size: var(--text-hero);
+  }
+  .lost__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .lost__mark {
+    inline-size: min(100%, 26rem);
+    justify-self: center;
+    opacity: 0.9;
+    transform: rotate(8deg);
+    animation: hover-glide 9s ease-in-out infinite;
+  }
+  @media (min-width: 64rem) {
+    .lost__layout {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    }
+  }
+</style>

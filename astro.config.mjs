@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
+import remarkCompanyTokens from "./tools/remark-company-tokens.mjs";
 
 /**
  * Saída 100% estática (pasta `dist/`), pronta para subir por FTP na Hostinger.
@@ -16,5 +17,6 @@ export default defineConfig({
   build: { format: "directory", inlineStylesheets: "auto" },
   compressHTML: true,
   devToolbar: { enabled: false },
+  markdown: { remarkPlugins: [remarkCompanyTokens] },
   integrations: [sitemap({ filter: (page) => !page.includes("/404") })],
 });
