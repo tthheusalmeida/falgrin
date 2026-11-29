@@ -1,0 +1,31 @@
+{
+  "name": "falgrin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Site institucional da Falgrin de Falcão Peregrino (Astro, saída 100% estática para FTP).",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "company:check": "node tools/check-company.mjs",
+    "logo:build": "node tools/vectorize-logo.mjs",
+    "validate": "node tools/validate-site.mjs"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "playwright-core": "^1.65.1",
+    "pngjs": "^7.0.0",
+    "potrace": "^2.1.8",
+    "typescript": "^6.0.3"
+  }
+}
