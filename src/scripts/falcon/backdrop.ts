@@ -92,7 +92,7 @@ export function createBackdrop(canvas: HTMLCanvasElement, options: { animate: bo
   scene.add(mesh);
 
   const resize = (): void => {
-    const scale = 0.5;
+    const scale = window.innerWidth < 768 ? 0.4 : 0.5;
     const width = Math.max(1, Math.floor(window.innerWidth * scale));
     const height = Math.max(1, Math.floor(window.innerHeight * scale));
     renderer.setPixelRatio(1);
@@ -105,11 +105,14 @@ export function createBackdrop(canvas: HTMLCanvasElement, options: { animate: bo
   let active = true;
   let frameId = 0;
   let last = performance.now();
+  // a névoa é lenta: 30 quadros por segundo bastam e custam metade
+  const MIN_FRAME_MS = 30;
   const frame = (): void => {
     frameId = requestAnimationFrame(frame);
     if (!active) return;
     const now = performance.now();
-    uniforms.uTime.value += Math.min((now - last) / 1000, 0.05);
+    if (now - last < MIN_FRAME_MS) return;
+    uniforms.uTime.value += Math.min((now - last) / 1000, 0.1);
     last = now;
     renderer.render(scene, camera);
   };

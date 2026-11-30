@@ -118,7 +118,6 @@
 }
 .wi {
   display: inline-block;
-  will-change: transform;
 }
 
 /* Com o falcão 3D ativo, o SVG da abertura sai de cena (o espaço continua, é onde o 3D pousa) */
@@ -136,7 +135,6 @@
 /* Letras dos títulos (scripts/text.ts): cada uma sobe de dentro da máscara da palavra */
 .ch {
   display: inline-block;
-  will-change: transform;
 }
 /* esteira do voo (scripts/falcon/interactions.ts): empurra e inclina as letras que o falcão passa perto */
 .ch,

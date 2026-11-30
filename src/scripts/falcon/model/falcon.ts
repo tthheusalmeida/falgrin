@@ -332,7 +332,8 @@ export function buildDetailedFalcon(styleId: DetailedStyle): FalconRig {
 
   /** Gira os vértices do pescoço e da cabeça com o peso de cada um (Rodrigues) e recalcula o que mudou. */
   const skinNeck = (pitch: number, yaw: number, roll: number, neck: number): void => {
-    if (lastHead.pitch === pitch && lastHead.yaw === yaw && lastHead.roll === roll && lastHead.neck === neck) return;
+    const still = (a: number, b: number): boolean => Math.abs(a - b) < 0.002;
+    if (still(lastHead.pitch, pitch) && still(lastHead.yaw, yaw) && still(lastHead.roll, roll) && still(lastHead.neck, neck)) return;
     Object.assign(lastHead, { pitch, yaw, roll, neck });
     euler.set(pitch, yaw, roll, "YXZ");
     headRotation.setFromEuler(euler);

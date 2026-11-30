@@ -2,7 +2,35 @@
  * Interação do falcão com o conteúdo: os cartões e linhas perto do falcão acendem em dourado (`--near`, de 0 a 1)
  * e levantam um pouco, como se ele os tocasse ao passar. O CSS vive em styles/motion.css (`[data-near]`).
  */
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { FalconScene } from "./scene.ts";
+
+/** Posição de um elemento na página (não na tela): guardada, para não medir o layout a cada quadro. Refeita quando a página se reorganiza. */
+interface PageBox {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
+
+function cacheBoxes(elements: readonly HTMLElement[]): () => readonly PageBox[] {
+  let boxes: PageBox[] = [];
+  let stale = true;
+  const measure = (): void => {
+    const scroll = window.scrollY;
+    boxes = elements.map((element) => {
+      const rect = element.getBoundingClientRect();
+      return { left: rect.left, right: rect.right, top: rect.top + scroll, bottom: rect.bottom + scroll };
+    });
+    stale = false;
+  };
+  ScrollTrigger.addEventListener("refresh", () => (stale = true));
+  window.addEventListener("resize", () => (stale = true));
+  return () => {
+    if (stale) measure();
+    return boxes;
+  };
+}
 
 const TARGETS = ".value, .row, .item, .person, .faq__item, .step, .contact__form, [data-media]";
 
@@ -10,7 +38,9 @@ export function bindProximity(scene: FalconScene): { tick(): void; reset(): void
   const elements = Array.from(document.querySelectorAll<HTMLElement>(TARGETS));
   elements.forEach((element) => element.setAttribute("data-near", ""));
   const previous = new WeakMap<HTMLElement, string>();
+  const pageBoxes = cacheBoxes(elements);
   let frame = 0;
+  let idle = false;
 
   const set = (element: HTMLElement, value: number): void => {
     const text = value.toFixed(2);
@@ -24,18 +54,24 @@ export function bindProximity(scene: FalconScene): { tick(): void; reset(): void
       frame++;
       if (frame % 2 === 0) return; // a cada dois quadros basta
       const falcon = scene.screenPosition();
+      // falcão fora da tela: apaga o brilho uma vez e não lê mais o layout até ele voltar
+      if (!falcon.visible) {
+        if (!idle) elements.forEach((element) => set(element, 0));
+        idle = true;
+        return;
+      }
+      idle = false;
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const radius = Math.min(vw, vh) * 0.42;
       const fx = ((falcon.x + 1) / 2) * vw;
       const fy = ((1 - falcon.y) / 2) * vh;
-      for (const element of elements) {
-        const rect = element.getBoundingClientRect();
+      const boxes = pageBoxes();
+      const scroll = window.scrollY;
+      for (let i = 0; i < elements.length; i++) {
+        const element = elements[i];
+        const rect = { left: boxes[i].left, right: boxes[i].right, top: boxes[i].top - scroll, bottom: boxes[i].bottom - scroll };
         if (rect.bottom < -radius || rect.top > vh + radius) {
-          set(element, 0);
-          continue;
-        }
-        if (!falcon.visible) {
           set(element, 0);
           continue;
         }
@@ -77,6 +113,8 @@ export function bindWake(scene: FalconScene): { tick(): void; reset(): void } {
       r: 0,
     })),
   }));
+  const groupBoxes = cacheBoxes(groups.map((group) => group.root));
+  let idle = false;
   const set = (item: WakeItem, x: number, y: number, r: number): void => {
     if (Math.abs(item.x - x) < 0.02 && Math.abs(item.y - y) < 0.02 && Math.abs(item.r - r) < 0.02) return;
     item.x = x;
@@ -90,6 +128,15 @@ export function bindWake(scene: FalconScene): { tick(): void; reset(): void } {
   return {
     tick() {
       const falcon = scene.screenPosition();
+      // falcão fora da tela: só devolve ao lugar o que ainda estiver deslocado e para de medir o texto
+      if (!falcon.visible) {
+        if (!idle) {
+          for (const group of groups) for (const item of group.items) if (item.x !== 0 || item.y !== 0 || item.r !== 0) set(item, 0, 0, 0);
+          idle = true;
+        }
+        return;
+      }
+      idle = false;
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const fx = ((falcon.x + 1) / 2) * vw;
@@ -99,8 +146,11 @@ export function bindWake(scene: FalconScene): { tick(): void; reset(): void } {
       // leitura: quais textos estão ao alcance do falcão e onde está cada letra deles
       const reads: { item: WakeItem; cx: number; cy: number }[] = [];
       const resting: WakeItem[] = [];
-      for (const group of groups) {
-        const box = group.root.getBoundingClientRect();
+      const boxes = groupBoxes();
+      const scroll = window.scrollY;
+      for (let g = 0; g < groups.length; g++) {
+        const group = groups[g];
+        const box = { left: boxes[g].left, right: boxes[g].right, top: boxes[g].top - scroll, bottom: boxes[g].bottom - scroll };
         const near = falcon.visible && box.bottom > fy - radius && box.top < fy + radius && box.right > fx - radius && box.left < fx + radius;
         if (!near) {
           for (const item of group.items) if (item.x !== 0 || item.y !== 0 || item.r !== 0) resting.push(item);

@@ -47,7 +47,7 @@ export interface FalconScene {
 export function createFalconScene(canvas: HTMLCanvasElement, options: { animate: boolean }): FalconScene {
   const mobile = window.innerWidth < 768;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1.5 : 1.75));
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -100,6 +100,7 @@ export function createFalconScene(canvas: HTMLCanvasElement, options: { animate:
   const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
   let velocity = 0;
   let opacity = 1;
+  let drawn = false;
   let active = true;
   let frameId = 0;
   let elapsed = 0;
@@ -137,6 +138,8 @@ export function createFalconScene(canvas: HTMLCanvasElement, options: { animate:
       Object.assign(shown, pose);
     }
     const view = shown;
+    // fora da tela não há o que recalcular nem desenhar (ele só aparece nas faixas vazias e no pouso)
+    const inView = rig !== null && Math.abs(view.x) < 1.7 && Math.abs(view.y) < 1.7 && view.z > -26 && view.z < 7;
 
     const eased = 1 - Math.pow(1 - clamp01(intro), 3);
     const settled = 1 - clamp01(view.land); // pousado, nada balança: ele fica firme em cima da palavra
@@ -167,13 +170,13 @@ export function createFalconScene(canvas: HTMLCanvasElement, options: { animate:
       flap: options.animate ? base.flap : 0,
       legReach: Math.max(base.legReach, view.land),
     };
-    rig?.update(options.animate ? time : 0.4, rigState);
+    if (inView) rig?.update(options.animate ? time : 0.4, rigState);
 
     screen.x = view.x;
     screen.y = view.y;
     screen.size = view.f * (CAMERA_DISTANCE / Math.max(1, CAMERA_DISTANCE - view.z)); // envergadura aparente, em frações da largura
-    screen.visible = rig !== null && Math.abs(view.x) < 1.7 && Math.abs(view.y) < 1.7 && view.z > -26 && view.z < 7;
-    pivot.visible = screen.visible;
+    screen.visible = inView;
+    pivot.visible = inView;
   }
 
   function frame(): void {
@@ -185,7 +188,11 @@ export function createFalconScene(canvas: HTMLCanvasElement, options: { animate:
     elapsed += delta;
     velocity *= 0.92;
     applyPose(elapsed, delta);
-    renderer.render(scene, camera);
+    // desenha enquanto o falcão está na tela e mais uma vez ao sair (para limpar o quadro); depois, nada
+    if (screen.visible || drawn) {
+      renderer.render(scene, camera);
+      drawn = screen.visible;
+    }
   }
 
   function renderOnce(): void {
