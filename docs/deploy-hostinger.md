@@ -27,9 +27,9 @@ npm run validate
 
 ## 4. Depois de publicar
 
-- Abra `/`, `/produtos/homelab/`, `/privacidade/` e uma URL inexistente (deve mostrar a 404 temática).
+- Abra `/`, `/privacidade/` e uma URL inexistente (deve mostrar a 404 temática).
 - Confira `https://seu-dominio.com.br/robots.txt` e `/sitemap-index.xml`.
-- Teste o formulário (deve abrir o WhatsApp) e os links dos produtos.
+- Teste o formulário (deve abrir o WhatsApp) e os botões dos produtos (devem abrir o site de cada um).
 - O `.htaccess` define uma Content-Security-Policy rígida (só recursos do próprio site). Se um dia adicionar analytics ou outro serviço externo, ajuste a política e a Política de Cookies **antes**.
 
 ## Observações

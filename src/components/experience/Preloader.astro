@@ -1,0 +1,95 @@
+---
+/**
+ * Abertura: tela preta com a marca e uma barra dourada que enche enquanto as fontes e o 3D carregam. A cobertura são
+ * duas metades (a de cima e a de baixo): o falcão as rasga na horizontal ao entrar e elas se afastam (scripts/experience.ts).
+ * Só existe com JavaScript e movimento. Se o script falhar, o CSS a
+ * esconde sozinho depois de alguns segundos.
+ */
+---
+
+<div class="preloader" data-preloader aria-hidden="true">
+  <i class="preloader__seam" data-pre-seam></i>
+  <i class="preloader__half preloader__half--top" data-pre-top></i>
+  <i class="preloader__half preloader__half--bottom" data-pre-bottom></i>
+  <p class="preloader__name">FALGRIN</p>
+  <p class="preloader__sub">de falcão peregrino</p>
+  <span class="preloader__bar"><i data-preloader-bar></i></span>
+</div>
+
+<style>
+  .preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    pointer-events: none;
+  }
+  /* as duas metades da cobertura; o recorte (clip-path) é refeito pelo script a cada quadro do rasgo */
+  .preloader__half {
+    position: absolute;
+    inset: 0;
+    background: var(--black);
+    z-index: -1;
+  }
+  /* a fresta dourada no meio: só se vê pelo rasgo, entre as duas metades */
+  .preloader__seam {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: calc(50% - 0.1875rem);
+    block-size: 0.375rem;
+    background: var(--gold);
+    z-index: -2;
+  }
+  .preloader__half--top {
+    clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%);
+  }
+  .preloader__half--bottom {
+    clip-path: polygon(0 50%, 100% 50%, 100% 100%, 0 100%);
+  }
+  :global(.js.fx) .preloader {
+    display: flex;
+    /* rede de segurança: some sozinho se o script não chegar a tirá-lo */
+    animation: preloader-failsafe 0.01s linear 7s forwards;
+  }
+  @keyframes preloader-failsafe {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+  .preloader__name {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    letter-spacing: 0.42em;
+    padding-inline-start: 0.42em;
+    color: var(--text-strong);
+  }
+  .preloader__sub {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .preloader__bar {
+    display: block;
+    inline-size: min(60%, 16rem);
+    block-size: 1px;
+    margin-block-start: var(--space-4);
+    background: var(--line-strong);
+    overflow: hidden;
+  }
+  .preloader__bar i {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+</style>

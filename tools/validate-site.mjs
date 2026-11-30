@@ -141,11 +141,11 @@ console.log("\n[3/3] Interações");
   const button = page.locator("[data-back-to-top]");
   (await button.getAttribute("data-visible")) === null ? ok("voltar ao topo escondido no início") : fail("voltar ao topo", "visível no topo");
   await page.evaluate(() => window.scrollTo(0, 1200));
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(1200); // com WebGL por software (WEBGL=1) a página demora mais para responder
   (await button.getAttribute("data-visible")) !== null ? ok("voltar ao topo aparece após rolar") : fail("voltar ao topo", "não apareceu");
   (await button.getAttribute("data-complete")) === null ? ok("anel ainda não completo no meio da página") : fail("voltar ao topo", "completo cedo demais");
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(1200); // com WebGL por software (WEBGL=1) a página demora mais para responder
   (await button.getAttribute("data-complete")) !== null ? ok("botão muda de cor ao chegar ao fim") : fail("voltar ao topo", "não completou no fim");
   await button.click();
   await page.waitForFunction(() => window.scrollY < 5, null, { timeout: 5000 }).then(() => ok("clique volta ao topo")).catch(() => fail("voltar ao topo", "não voltou ao topo"));
@@ -197,15 +197,26 @@ console.log("\n[3/3] Interações");
   // abas de produto
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
   const page = await context.newPage();
-  await page.goto(server.url + "/produtos/homelab/", { waitUntil: "networkidle" });
-  const tabs = page.locator("[role=tab]");
+  await page.goto(server.url + "/", { waitUntil: "networkidle" });
+  const media = page.locator("[data-media]").first();
+  const tabs = media.locator("[role=tab]");
   await tabs.nth(0).focus();
   await page.keyboard.press("ArrowRight");
   const selected = await tabs.nth(1).getAttribute("aria-selected");
-  const visible = await page.locator("[data-panel]:not([hidden])").count();
+  const visible = await media.locator("[data-panel]:not([hidden])").count();
   selected === "true" && visible === 1 ? ok("abas de produto: seta direita troca o painel") : fail("abas", "troca de painel falhou");
-  const src = await page.locator("[data-panel]:not([hidden]) video").getAttribute("src");
+  const src = await media.locator("[data-panel]:not([hidden]) video").getAttribute("src");
   src === null ? ok("com movimento reduzido o vídeo não carrega sozinho") : fail("abas", "vídeo carregou com movimento reduzido");
+  // não existe página interna de produto: o botão leva ao site do produto ou fica desativado até ele existir
+  const productPages = [...pageHtml.keys()].filter((url) => url.startsWith("/produtos/"));
+  productPages.length === 0 ? ok("sem páginas internas de produto") : fail("produtos", `páginas internas inesperadas: ${productPages.join(", ")}`);
+  const buttons = page.locator(".showcase__actions .btn");
+  const total = await buttons.count();
+  for (let i = 0; i < total; i++) {
+    const href = await buttons.nth(i).getAttribute("href");
+    const disabled = await buttons.nth(i).isDisabled().catch(() => false);
+    href?.startsWith("https://") || disabled ? ok(`botão do produto ${i + 1}: ${href ?? "desativado (site em breve)"}`) : fail("produtos", `botão ${i + 1} sem site e sem estar desativado`);
+  }
   await context.close();
 }
 

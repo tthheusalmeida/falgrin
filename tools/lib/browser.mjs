@@ -11,5 +11,7 @@ const CANDIDATES = [
 export function launchBrowser() {
   const executablePath = CANDIDATES.find((path) => existsSync(path));
   if (!executablePath) throw new Error("Nenhum Edge/Chrome encontrado para os testes visuais.");
-  return chromium.launch({ executablePath, headless: true });
+  // WEBGL=1 liga o WebGL por software (SwiftShader) para validar também o falcão 3D
+  const args = process.env.WEBGL ? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] : [];
+  return chromium.launch({ executablePath, headless: true, args });
 }

@@ -1,7 +1,8 @@
 ---
 /**
  * Bloco de um produto na home: identidade própria (ícone, cor, status), descrição objetiva, mídia real,
- * funcionalidades e CTA para a página do produto. Ocupa a altura da tela e alterna o lado a cada produto.
+ * destaques e o botão que leva ao site próprio do produto (desativado até o endereço existir).
+ * Ocupa a altura da tela e alterna o lado a cada produto.
  */
 import { Image } from "astro:assets";
 import Button from "../ui/Button.astro";
@@ -9,6 +10,7 @@ import Icon from "../ui/Icon.astro";
 import StatusBadge from "./StatusBadge.astro";
 import ProductMedia from "./ProductMedia.astro";
 import { resolveAsset } from "../../lib/assets.ts";
+import { isPlaceholder } from "../../lib/placeholder.ts";
 import type { Product } from "../../data/products.ts";
 
 interface Props {
@@ -17,7 +19,7 @@ interface Props {
 }
 
 const { product, reverse = false } = Astro.props;
-const highlights = product.features.slice(0, 4);
+const siteReady = !isPlaceholder(product.url);
 ---
 
 <article class:list={["showcase", { "showcase--reverse": reverse }]} style={`--accent:${product.accent}`} aria-labelledby={`produto-${product.slug}`}>
@@ -38,7 +40,7 @@ const highlights = product.features.slice(0, 4);
 
       <ul class="showcase__features" data-reveal="rise" style="--reveal-index:4">
         {
-          highlights.map((feature) => (
+          product.features.map((feature) => (
             <li>
               <Icon name="check" size={1} class="showcase__check" />
               <span>{feature}</span>
@@ -48,8 +50,17 @@ const highlights = product.features.slice(0, 4);
       </ul>
 
       <div class="showcase__actions" data-reveal="rise" style="--reveal-index:5">
-        <Button href={`/produtos/${product.slug}/`}>{product.ctaLabel}</Button>
+        <Button href={siteReady ? product.url : undefined} disabled={!siteReady} external>
+          {siteReady ? product.ctaLabel : "Site em breve"}
+        </Button>
       </div>
+      {
+        product.notice && (
+          <p class="showcase__notice" data-reveal="rise" style="--reveal-index:6">
+            {product.notice.text} <a href={product.notice.href}>{product.notice.label}</a>
+          </p>
+        )
+      }
     </div>
 
     <div class="showcase__media" data-reveal="dive">
@@ -65,7 +76,6 @@ const highlights = product.features.slice(0, 4);
     min-block-size: 100vh;
     min-block-size: 100dvh;
     padding-block: calc(var(--header-h) + var(--space-5)) var(--space-8);
-    border-block-start: 1px solid var(--line);
   }
   .showcase__layout {
     display: grid;
@@ -127,6 +137,16 @@ const highlights = product.features.slice(0, 4);
   }
   .showcase__actions {
     margin-block-start: var(--space-3);
+  }
+  .showcase__notice {
+    max-inline-size: 38rem;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+  .showcase__notice a {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   @media (min-width: 64rem) {

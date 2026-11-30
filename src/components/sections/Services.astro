@@ -1,7 +1,8 @@
 ---
 /**
  * Serviços como lista editorial de linhas expansíveis (<details> nativo: acessível, sem JavaScript e exclusivo,
- * só uma aberta por vez). Cada serviço mostra problema, solução, benefícios esperados e o pedido de proposta.
+ * só uma aberta por vez). A linha fechada mostra título e uma frase; problema, solução, benefícios e o pedido
+ * de proposta aparecem ao abrir.
  */
 import SectionHeading from "../ui/SectionHeading.astro";
 import Button from "../ui/Button.astro";
@@ -20,14 +21,16 @@ const proposalHref = (interest: string) => `/?interesse=${encodeURIComponent(int
     <div class="rows" data-reveal-group>
       {
         SERVICES.map((service, index) => (
-          <details class="row" name="servicos" open={index === 0} data-reveal="rise">
+          <details class="row" name="servicos" data-reveal="rise">
             <summary class="row__summary">
               <span class="row__index">{String(index + 1).padStart(2, "0")}</span>
-              <span class="row__title">{service.title}</span>
+              <span class="row__heading">
+                <span class="row__title">{service.title}</span>
+                <span class="row__summary-text">{service.summary}</span>
+              </span>
               <Icon name="plus" size={1.25} class="row__icon" />
             </summary>
             <div class="row__content">
-              <p class="row__summary-text">{service.summary}</p>
               <dl class="row__detail">
                 <div>
                   <dt>O problema</dt>
@@ -54,6 +57,11 @@ const proposalHref = (interest: string) => `/?interesse=${encodeURIComponent(int
 </section>
 
 <style>
+  /* alinhada ao topo: com o conteúdo centralizado, abrir uma linha empurrava tudo para cima a cada quadro (tremor) */
+  .services {
+    align-content: start;
+    overflow-anchor: none;
+  }
   .services__layout {
     display: grid;
     gap: var(--space-7);
@@ -90,14 +98,16 @@ const proposalHref = (interest: string) => `/?interesse=${encodeURIComponent(int
     font-weight: 500;
     line-height: 1.2;
     color: var(--text-strong);
-    transition: transform var(--dur) var(--ease-out);
   }
   .row__summary :global(.row__icon) {
     color: var(--gold);
     transition: transform var(--dur) var(--ease-out);
   }
-  .row__summary:hover .row__title {
+  .row__summary:hover .row__heading {
     transform: translateX(0.35rem);
+  }
+  .row__heading {
+    transition: transform var(--dur) var(--ease-out);
   }
   .row[open] .row__index,
   .row__summary:hover .row__index {
@@ -113,9 +123,13 @@ const proposalHref = (interest: string) => `/?interesse=${encodeURIComponent(int
     padding: 0 0 var(--space-6) calc(2.5rem + var(--space-3));
     justify-items: start;
   }
+  .row__heading {
+    display: grid;
+    gap: var(--space-1);
+  }
   .row__summary-text {
-    max-inline-size: 40rem;
-    color: var(--text);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
   }
   .row__detail {
     display: grid;

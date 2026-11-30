@@ -24,6 +24,34 @@
   scroll-margin-block-start: 0;
 }
 
+/*
+ * Divisor entre seções: um fio do tamanho do conteúdo com um losango dourado ao centro (o mesmo do hero),
+ * no lugar de linhas soltas. Só aparece onde uma seção começa; dentro delas nada divide.
+ */
+main > section {
+  position: relative;
+}
+main > section + section::before,
+main > section + section::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 0;
+  pointer-events: none;
+}
+main > section + section::before {
+  inline-size: min(100% - 2 * var(--gutter), var(--content));
+  block-size: 1px;
+  background: var(--line-strong);
+  transform: translateX(-50%);
+}
+main > section + section::after {
+  inline-size: 0.4375rem;
+  block-size: 0.4375rem;
+  background: var(--gold);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
 .section--alt {
   background: linear-gradient(180deg, var(--black) 0%, var(--surface) 12%, var(--surface) 88%, var(--black) 100%);
 }
@@ -49,6 +77,8 @@
   inline-size: 2rem;
   block-size: 1px;
   background: currentColor;
+  transform: scaleX(var(--line, 1));
+  transform-origin: left;
 }
 
 .lede {

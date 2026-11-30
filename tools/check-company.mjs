@@ -22,7 +22,7 @@ const siteUrl = process.env.SITE_URL ?? "https://SITE_URL_DEFAULT";
 const pending = [
   ...findPlaceholders({ COMPANY, CONTACT, SOCIAL }),
   ...findPlaceholders(
-    Object.fromEntries(PRODUCTS.map(({ slug, url, project }) => [slug, { url, results: project.results }])),
+    Object.fromEntries(PRODUCTS.map(({ slug, url }) => [slug, { url }])),
     "PRODUCTS",
   ),
   ...legalPending,
