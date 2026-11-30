@@ -57,6 +57,9 @@ const pathData = points.reduce((path, point, index) => {
 </section>
 
 <style>
+  .method {
+    overflow-x: clip; /* o falcão entra e sai por fora do gráfico */
+  }
   .method__layout {
     display: grid;
     gap: var(--space-8);

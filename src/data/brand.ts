@@ -3,8 +3,7 @@
 export const HERO = {
   eyebrow: "Falcão-peregrino · engenharia de software",
   headline: "Tecnologia com visão. Soluções com precisão.",
-  subheadline:
-    "Desenvolvemos produtos digitais, inteligência artificial e soluções tecnológicas que simplificam processos, ampliam possibilidades e transformam desafios em resultados.",
+  subheadline: "Produtos digitais, inteligência artificial e software sob medida que simplificam processos e geram resultados.",
   primaryCta: { label: "Conheça nossas soluções", href: "/#produtos" },
   secondaryCta: { label: "Fale sobre seu projeto", href: "/#contato" },
   /** Deixa claro, na primeira dobra, que a empresa constrói tecnologia própria. */
@@ -14,39 +13,29 @@ export const HERO = {
 export const ABOUT = {
   heading: "Enxergamos possibilidades onde existem desafios.",
   paragraphs: [
-    "A Falgrin é uma empresa dedicada a construir soluções tecnológicas. Desenvolvemos produtos próprios, como o HomeLab e o Mente Coletiva, e colocamos essa mesma engenharia a serviço de outras empresas.",
-    "Nosso trabalho vai da engenharia de software às aplicações práticas de inteligência artificial, da automação e otimização de processos à consultoria e às soluções tecnológicas personalizadas.",
-    "Combinamos visão estratégica, conhecimento técnico e execução para transformar necessidades em soluções funcionais.",
+    "A Falgrin constrói soluções tecnológicas: produtos próprios, como o HomeLab e o Mente Coletiva, e a mesma engenharia a serviço de outras empresas, de software sob medida a IA aplicada e automação.",
   ],
 } as const;
 
 export interface BrandValue {
   name: string;
   trait: string;
-  detail: string;
 }
 
 /** Os quatro valores, cada um ancorado em uma característica real do falcão-peregrino. */
 export const VALUES: readonly BrandValue[] = [
-  {
-    name: "Agilidade",
-    trait: "O mergulho",
-    detail: "O falcão-peregrino é o animal mais veloz do planeta em voo de mergulho. Entregamos com eficiência e sem complexidade desnecessária.",
-  },
+  { name: "Agilidade", trait: "O mergulho" },
   {
     name: "Precisão",
     trait: "A visão",
-    detail: "Enxerga o alvo de longe e corrige a rota em pleno voo. Entendemos o problema antes de propor a tecnologia.",
   },
   {
     name: "Consistência",
     trait: "O território",
-    detail: "Volta ao mesmo território, estação após estação. Mantemos qualidade, confiabilidade e continuidade.",
   },
   {
     name: "Inovação",
     trait: "A adaptação",
-    detail: "Das falésias aos arranha-céus das cidades, adaptou-se a novos ambientes. Usamos tecnologia de forma estratégica e aprimoramos o que fazemos.",
   },
 ];
 

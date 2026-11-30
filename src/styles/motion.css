@@ -51,22 +51,6 @@
   }
 }
 
-/* Ancoragem do alvo: o anel fecha sobre o olho e depois "respira" */
-@keyframes lock-on {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(2.6);
-  }
-  60% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(0.92);
-  }
-  100% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-}
-
 @keyframes focus-pulse {
   0%,
   100% {

@@ -2,6 +2,14 @@
 /** Sobre a empresa + bloco de valores. Cada valor se ancora numa característica real do falcão-peregrino. */
 import SectionHeading from "../ui/SectionHeading.astro";
 import { ABOUT, VALUES } from "../../data/brand.ts";
+import { PRODUCTS } from "../../data/products.ts";
+import { SERVICES } from "../../data/services.ts";
+
+// números tirados dos próprios dados: nunca digitados à mão
+const facts = [
+  { value: PRODUCTS.length, label: "produtos próprios" },
+  { value: SERVICES.length, label: "áreas de atuação" },
+];
 ---
 
 <section class="about section" id="sobre" aria-labelledby="sobre-titulo">
@@ -10,6 +18,16 @@ import { ABOUT, VALUES } from "../../data/brand.ts";
 
     <div class="about__text" data-reveal="rise" style="--reveal-index:1">
       {ABOUT.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      <dl class="facts">
+        {
+          facts.map((fact) => (
+            <div>
+              <dd>{fact.value}</dd>
+              <dt>{fact.label}</dt>
+            </div>
+          ))
+        }
+      </dl>
     </div>
   </div>
 
@@ -21,7 +39,6 @@ import { ABOUT, VALUES } from "../../data/brand.ts";
             <span class="value__index">{String(index + 1).padStart(2, "0")}</span>
             <h3 class="value__name">{value.name}</h3>
             <p class="value__trait">{value.trait}</p>
-            <p class="value__detail">{value.detail}</p>
           </li>
         ))
       }
@@ -48,6 +65,30 @@ import { ABOUT, VALUES } from "../../data/brand.ts";
   }
   .about__text p:first-child {
     color: var(--text-strong);
+  }
+
+  .facts {
+    display: flex;
+    gap: var(--space-7);
+    margin: var(--space-3) 0 0;
+  }
+  .facts div {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .facts dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    line-height: 1;
+    color: var(--gold);
+  }
+  .facts dt {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
   }
 
   .values {
@@ -95,11 +136,6 @@ import { ABOUT, VALUES } from "../../data/brand.ts";
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--gold);
-  }
-  .value__detail {
-    margin-block-start: var(--space-2);
-    font-size: var(--text-sm);
-    color: var(--text-muted);
   }
 
   @media (min-width: 48rem) {

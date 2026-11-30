@@ -1,6 +1,6 @@
 /**
  * Metodologia: o falcão percorre o caminho e acende cada etapa.
- * - desktop: anima o falcão ao longo da curva SVG (uma vez, ao entrar na tela);
+ * - desktop: o falcão entra voando, percorre a curva SVG e sai do outro lado (uma vez, ao entrar na tela);
  * - celular/tablet: cada etapa acende ao entrar na tela;
  * - "reduzir movimento": tudo já aparece aceso, sem animação.
  */
@@ -77,31 +77,62 @@ function stepLengths(track: SVGPathElement, steps: HTMLElement[]): number[] {
   });
 }
 
+/** O falcão entra voando pela esquerda do gráfico e, ao fim do trajeto, sai pela direita (em %, como o gráfico). */
+const ENTRY = { fromX: -16, ms: 1000 };
+const EXIT = { toX: 116, rise: 10, ms: 1000 };
+
+const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+const easeIn = (t: number) => t * t * t;
+const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2); // acelera e freia, como o voo
+
 function fly(track: SVGPathElement, trail: SVGPathElement, bird: HTMLElement, steps: HTMLElement[]): void {
   const total = track.getTotalLength();
   const reachedAt = stepLengths(track, steps);
   const graph = bird.parentElement as HTMLElement;
+  const first = track.getPointAtLength(0);
+  const last = track.getPointAtLength(total);
+  const flightMs = FLIGHT_DURATION_MS;
+  const totalMs = ENTRY.ms + flightMs + EXIT.ms;
   const start = performance.now();
-  bird.style.opacity = "1";
+
+  const place = (x: number, y: number, angle: number, opacity: number) => {
+    bird.style.left = `${x}%`;
+    bird.style.top = `${y}%`;
+    bird.style.transform = `rotate(${(angle * 180) / Math.PI}deg)`;
+    bird.style.opacity = String(opacity);
+  };
 
   const frame = (now: number) => {
-    const t = Math.min(1, (now - start) / FLIGHT_DURATION_MS);
-    const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; // acelera e freia, como o voo
-    const length = eased * total;
-    const point = track.getPointAtLength(length);
-    const ahead = track.getPointAtLength(Math.min(total, length + 1));
-
+    const elapsed = now - start;
     // o gráfico usa viewBox 100x100 esticado: o ângulo precisa considerar a proporção real
     const { width, height } = graph.getBoundingClientRect();
-    const angle = Math.atan2((ahead.y - point.y) * height, (ahead.x - point.x) * width);
+    const angleOf = (dx: number, dy: number) => Math.atan2(dy * height, dx * width);
 
-    bird.style.left = `${point.x}%`;
-    bird.style.top = `${point.y}%`;
-    bird.style.transform = `rotate(${(angle * 180) / Math.PI}deg)`;
-    trail.style.clipPath = `inset(0 ${100 - point.x}% 0 0)`;
-    steps.forEach((step, index) => length >= reachedAt[index] && step.classList.add("is-reached"));
+    if (elapsed < ENTRY.ms) {
+      // entrada: chega de fora do gráfico, na altura do início do caminho, e desacelera ao encontrá-lo
+      const t = easeOut(elapsed / ENTRY.ms);
+      const x = ENTRY.fromX + (first.x - ENTRY.fromX) * t;
+      place(x, first.y, angleOf(1, 0), Math.min(1, (elapsed / ENTRY.ms) * 3));
+    } else if (elapsed < ENTRY.ms + flightMs) {
+      const t = easeInOut((elapsed - ENTRY.ms) / flightMs);
+      const length = t * total;
+      const point = track.getPointAtLength(length);
+      const ahead = track.getPointAtLength(Math.min(total, length + 1));
+      place(point.x, point.y, angleOf(ahead.x - point.x, ahead.y - point.y), 1);
+      trail.style.clipPath = `inset(0 ${100 - point.x}% 0 0)`;
+      steps.forEach((step, index) => length >= reachedAt[index] && step.classList.add("is-reached"));
+    } else {
+      // saída: segue além do fim do caminho, subindo, e some
+      const raw = Math.min(1, (elapsed - ENTRY.ms - flightMs) / EXIT.ms);
+      const t = easeIn(raw);
+      const x = last.x + (EXIT.toX - last.x) * t;
+      const y = last.y - EXIT.rise * t;
+      place(x, y, angleOf(EXIT.toX - last.x, -EXIT.rise * 0.4), Math.max(0, 1 - Math.max(0, raw - 0.4) / 0.6));
+      trail.style.clipPath = "inset(0 0 0 0)";
+      steps.forEach((step) => step.classList.add("is-reached"));
+    }
 
-    if (t < 1) requestAnimationFrame(frame);
+    if (elapsed < totalMs) requestAnimationFrame(frame);
     else bird.style.opacity = "0";
   };
   requestAnimationFrame(frame);
