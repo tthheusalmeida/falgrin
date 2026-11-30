@@ -14,3 +14,6 @@ initHeader();
 initHeroParallax();
 initBackToTop();
 initReveal();
+
+// experimento: falcão 3D e efeitos com GSAP (carrega depois, sem atrasar a página)
+void import("./experience.ts").then((module) => module.initExperience());

@@ -12,6 +12,11 @@ import Header from "../components/layout/Header.astro";
 import Footer from "../components/layout/Footer.astro";
 import BackToTop from "../components/layout/BackToTop.astro";
 import WhatsAppFab from "../components/layout/WhatsAppFab.astro";
+import FalconStage from "../components/experience/FalconStage.astro";
+import FeatherVeil from "../components/experience/FeatherVeil.astro";
+import LabPanel from "../components/experience/LabPanel.astro";
+import Backdrop from "../components/experience/Backdrop.astro";
+import Preloader from "../components/experience/Preloader.astro";
 import { COMPANY, CONTACT, SOCIAL } from "../config/company.ts";
 import { SITE } from "../config/site.ts";
 import { isPlaceholder } from "../lib/placeholder.ts";
@@ -77,17 +82,23 @@ const organization = {
 
     <script is:inline>
       document.documentElement.classList.add("js");
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("fx");
     </script>
     <script type="application/ld+json" set:html={JSON.stringify(organization)} />
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <Preloader />
+    <Backdrop />
+    <FalconStage />
+    <FeatherVeil />
     <Header />
     <main id="conteudo">
       <slot />
     </main>
     <Footer />
     <BackToTop />
+    <LabPanel />
     <WhatsAppFab />
     <script>
       import "../scripts/main.ts";

@@ -77,6 +77,8 @@ main > section + section::after {
   inline-size: 2rem;
   block-size: 1px;
   background: currentColor;
+  transform: scaleX(var(--line, 1));
+  transform-origin: left;
 }
 
 .lede {

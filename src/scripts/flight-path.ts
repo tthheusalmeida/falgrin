@@ -7,6 +7,25 @@
 const FLIGHT_DURATION_MS = 4200;
 const DESKTOP = "(min-width: 64rem)";
 
+/**
+ * Ponte com o falcão 3D (falcon/choreography.ts): com `external` ligado, o voo em SVG não toca sozinho e quem
+ * acende as etapas é o falcão 3D, conforme a rolagem. `playOriginal` retoma o voo em SVG (ao voltar à versão original).
+ */
+export const flight = {
+  external: false,
+  played: false,
+  start: null as null | (() => void),
+  setReached(steps: HTMLElement[], trail: SVGPathElement | null, percent: number): void {
+    steps.forEach((step) => step.classList.toggle("is-reached", parseFloat(step.style.getPropertyValue("--x")) <= percent));
+    if (trail) trail.style.clipPath = `inset(0 ${100 - Math.min(100, Math.max(0, percent))}% 0 0)`;
+  },
+  playOriginal(): void {
+    if (this.played || !this.start) return;
+    this.played = true;
+    this.start();
+  },
+};
+
 export function initFlightPath(): void {
   const root = document.querySelector<HTMLElement>("[data-flight]");
   if (!root) return;
@@ -37,13 +56,18 @@ export function initFlightPath(): void {
 
   const observer = new IntersectionObserver(
     (entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
+      if (!entries.some((entry) => entry.isIntersecting) || flight.external) return;
       observer.disconnect();
+      flight.played = true;
       fly(track, trail, bird, steps);
     },
     { threshold: 0.35 },
   );
   observer.observe(root);
+  flight.start = () => {
+    observer.disconnect();
+    fly(track, trail, bird, steps);
+  };
 }
 
 /** Celular/tablet: cada etapa acende ao entrar na tela. */
@@ -51,7 +75,7 @@ function observeEach(steps: HTMLElement[]): void {
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
+        if (!entry.isIntersecting || flight.external) continue;
         entry.target.classList.add("is-reached");
         observer.unobserve(entry.target);
       }

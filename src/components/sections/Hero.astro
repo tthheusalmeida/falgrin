@@ -4,14 +4,11 @@
  * O falcão plana à direita.
  */
 import FalconMark from "../falcon/FalconMark.astro";
-import WingLines from "../falcon/WingLines.astro";
 import Button from "../ui/Button.astro";
 import { HERO } from "../../data/brand.ts";
 ---
 
 <section class="hero section" id="inicio" aria-labelledby="hero-title">
-  <WingLines />
-
   <div class="hero__grid container">
     <div class="hero__copy">
       <p class="eyebrow" data-reveal="rise">{HERO.eyebrow}</p>

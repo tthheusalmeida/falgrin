@@ -22,7 +22,7 @@ const facts = [
         {
           facts.map((fact) => (
             <div>
-              <dd>{fact.value}</dd>
+              <dd data-count={fact.value}>{fact.value}</dd>
               <dt>{fact.label}</dt>
             </div>
           ))
