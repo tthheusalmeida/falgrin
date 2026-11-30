@@ -40,7 +40,17 @@ const socials = [
     <nav class="footer__col" aria-labelledby="footer-products">
       <h2 class="footer__title" id="footer-products">Produtos</h2>
       <ul>
-        {PRODUCTS.map((product) => <li><a href={`/produtos/${product.slug}/`}>{product.name}</a></li>)}
+        {
+          PRODUCTS.map((product) => (
+            <li>
+              {isPlaceholder(product.url) ? (
+                <span class="footer__muted">{product.name} (site em breve)</span>
+              ) : (
+                <a href={product.url} target="_blank" rel="noopener noreferrer">{product.name}<span class="visually-hidden"> (abre em nova aba)</span></a>
+              )}
+            </li>
+          ))
+        }
       </ul>
     </nav>
 

@@ -1,7 +1,7 @@
 ---
 /**
- * Produtos próprios. Lista orientada por dados: um novo produto (ou estudo de caso) entra em data/products.ts
- * e ganha seu bloco aqui e sua página em /produtos/<slug>/ sem mexer em componente.
+ * Produtos próprios. Lista orientada por dados: um novo produto entra em data/products.ts e ganha seu bloco aqui.
+ * Cada produto tem site próprio; o botão do bloco leva para ele.
  */
 import SectionHeading from "../ui/SectionHeading.astro";
 import ProductShowcase from "../product/ProductShowcase.astro";
@@ -12,7 +12,7 @@ import { PRODUCTS } from "../../data/products.ts";
   <div class="products__intro container">
     <SectionHeading id="produtos-titulo" index="02" eyebrow="Nossas soluções" title="Produtos próprios, uma só engenharia.">
       <p class="lede">
-        Cada produto tem identidade, site e público próprios, e nasce do mesmo cuidado técnico.
+        Cada produto tem site e público próprios.
       </p>
     </SectionHeading>
   </div>

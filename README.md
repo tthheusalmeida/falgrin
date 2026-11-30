@@ -44,7 +44,7 @@ src/
   scripts/       comportamento no navegador, um módulo por responsabilidade
   components/    ui (botão, ícone…), falcon (símbolo, linhas de voo), layout, sections, product, contact
   layouts/       base e legal
-  pages/         home, produtos/[slug], [legal], 404, robots.txt
+  pages/         home, [legal], 404, robots.txt
   styles/        tokens, fontes, base, layout, motion
 tools/           scripts de build, vetorização, validação
 tests/           testes unitários

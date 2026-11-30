@@ -15,6 +15,6 @@ Site institucional da Falgrin (Astro 7, saída estática para FTP na Hostinger).
 - Commit só quando pedido; **push e upload (FTP) só com aprovação explícita do usuário**.
 
 ## Estado (2026-11-29)
-- Home, páginas dos dois produtos, 7 documentos legais, 404, SEO (sitemap, robots, Open Graph, JSON-LD) e `.htaccess` prontos; validação automática passando.
-- Pendências antes de publicar: ver `npm run company:check` (dados da empresa, URLs dos produtos, resultados, campos dos Termos de Serviço), `SITE_URL`, revisão jurídica e e-mail da empresa (hoje provisório).
+- Home (cada produto leva ao seu próprio site; sem páginas internas de produto), 7 documentos legais, 404, SEO (sitemap, robots, Open Graph, JSON-LD) e `.htaccess` prontos; validação automática passando.
+- Pendências antes de publicar: ver `npm run company:check` (dados da empresa, URLs dos produtos, campos dos Termos de Serviço), `SITE_URL`, revisão jurídica e e-mail da empresa (hoje provisório).
 - Mente Coletiva: capturas só da landing; falta print real do app (exige Docker + Firebase).

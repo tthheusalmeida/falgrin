@@ -24,62 +24,35 @@ export interface Product {
   accent: string;
   headline: string;
   description: string;
-  /** Endereço do site próprio do produto (homepage dele). */
+  /** Site próprio do produto: o botão da home leva para lá (`*_URL_DEFAULT` enquanto não existir). */
   url: string;
   ctaLabel: string;
+  /** Quatro destaques curtos; o detalhe fica no site do produto. */
   features: readonly string[];
-  benefits: readonly string[];
-  availability: readonly string[];
-  /** Estrutura de projeto/estudo de caso. */
-  project: {
-    context: string;
-    problem: string;
-    solution: string;
-    results: readonly string[];
-  };
   media: readonly ProductMedia[];
   icon: string;
   notice?: { text: string; href: string; label: string };
-  seo: { title: string; description: string };
 }
 
 export const PRODUCTS: readonly Product[] = [
   {
     slug: "homelab",
     name: "HomeLab",
-    category: "Educação, produtividade e inteligência artificial",
+    category: "Educação e produtividade com IA",
     status: "launching",
     statusLabel: "Lançamento em breve",
     accent: "#22D3EE",
     headline: "Transforme conteúdo em conhecimento.",
     description:
-      "O HomeLab é uma plataforma desktop que utiliza inteligência artificial para transformar vídeos, aulas e documentos em conhecimento organizado. Uma ferramenta desenvolvida para facilitar o aprendizado, otimizar estudos e tornar o acesso à informação mais eficiente.",
+      "Aplicativo desktop que usa inteligência artificial para transformar vídeos, aulas e PDFs em resumos e uma biblioteca de estudo organizada.",
     url: "HOMELAB_URL_DEFAULT",
     ctaLabel: "Conheça o HomeLab",
     features: [
-      "Transcrição de vídeos e aulas, executada no computador do usuário",
-      "Conversão de conteúdo audiovisual em texto, com marcas de tempo",
-      "Resumos inteligentes com IA, com a opção de usar Gemini, Claude, Groq ou Ollama local",
-      "Processamento e interpretação de documentos PDF",
-      "Biblioteca de estudo em Markdown, organizada em livros, com busca",
-      "Mapa mental e infográfico gerados a partir do resumo",
-      "Conversa com a IA com base nas páginas da própria biblioteca",
-      "Backup da biblioteca em um único arquivo",
+      "Transcrição de aulas, feita no seu computador",
+      "Resumos com IA e processamento de PDFs",
+      "Mapa mental e infográfico a partir do resumo",
+      "Biblioteca de estudo com busca",
     ],
-    benefits: [
-      "Menos tempo organizando materiais",
-      "Facilidade para revisar conteúdos",
-      "Conhecimento centralizado em uma biblioteca própria",
-      "Melhor aproveitamento de aulas e materiais didáticos",
-    ],
-    availability: ["Windows e Linux", "Período de teste gratuito de 7 dias", "Assinatura mensal (valores na página do produto)"],
-    project: {
-      context: "Produto próprio da Falgrin, voltado a quem estuda com vídeo e PDF: concursos, pós-graduação, escola e treinamentos.",
-      problem: "Estudar com vídeos e PDFs longos é lento: pausar, voltar, anotar e reorganizar o material consome mais tempo do que entender o conteúdo.",
-      solution:
-        "Um aplicativo desktop que baixa, transcreve, divide e resume o conteúdo, e entrega mapa mental, infográfico e uma biblioteca pesquisável.",
-      results: ["RESULTADOS_HOMELAB_DEFAULT"],
-    },
     media: [
       {
         id: "nova-tarefa",
@@ -105,49 +78,25 @@ export const PRODUCTS: readonly Product[] = [
     ],
     icon: "homelab/icon.png",
     notice: { text: "Os resumos e demais resultados gerados por IA podem conter imprecisões.", href: "/aviso-ia/", label: "Aviso sobre inteligência artificial" },
-    seo: {
-      title: "HomeLab: transforme aulas e PDFs em conhecimento",
-      description:
-        "Plataforma desktop com inteligência artificial que transcreve vídeos e aulas, resume documentos PDF e organiza o conteúdo de estudo em uma biblioteca própria.",
-    },
   },
   {
     slug: "mente-coletiva",
     name: "Mente Coletiva",
-    category: "Saúde organizacional, gestão de riscos e tecnologia para empresas",
+    category: "Saúde organizacional e gestão de riscos",
     status: "beta",
     statusLabel: "Versão beta",
     accent: "#0AA652",
-    headline: "Inteligência organizacional para ambientes de trabalho mais saudáveis.",
+    headline: "Ambientes de trabalho mais saudáveis, com dados.",
     description:
-      "O Mente Coletiva é uma plataforma tecnológica desenvolvida para apoiar consultorias e empresas na avaliação de fatores psicossociais relacionados ao trabalho, na organização de informações e na elaboração de diagnósticos organizacionais alinhados às necessidades de gestão de riscos ocupacionais e à NR-1.",
+      "Plataforma que apoia consultorias e empresas na avaliação de fatores psicossociais no trabalho e na gestão de riscos ocupacionais (NR-1).",
     url: "MENTE_COLETIVA_URL_DEFAULT",
     ctaLabel: "Conheça o Mente Coletiva",
     features: [
-      "Aplicação de questionários organizacionais",
-      "Avaliação de fatores psicossociais relacionados ao trabalho",
+      "Questionários organizacionais",
       "Dashboards e indicadores",
-      "Análise consolidada dos resultados",
-      "Relatórios e diagnósticos organizacionais",
+      "Relatórios e diagnósticos",
       "Histórico de avaliações",
-      "Apoio à documentação e à gestão de informações relacionadas à NR-1",
     ],
-    benefits: [
-      "Centralização das informações",
-      "Maior organização dos processos de avaliação",
-      "Facilidade para interpretar resultados",
-      "Apoio à tomada de decisões",
-      "Suporte tecnológico para consultorias de SST e profissionais envolvidos na gestão de riscos",
-    ],
-    availability: ["Plataforma web", "Versão beta em evolução", "Um mês de teste gratuito com uma empresa (condições na página do produto)"],
-    project: {
-      context: "Produto próprio da Falgrin, voltado a consultorias de SST, psicólogos e empresas que acompanham fatores psicossociais no trabalho.",
-      problem:
-        "Questionários isolados, planilhas dispersas e relatórios desconectados dificultam enxergar o cenário e acompanhar as medidas preventivas.",
-      solution:
-        "Uma plataforma que reúne aplicação de questionários, indicadores, diagnósticos e histórico de avaliações em um só lugar, com perfis e permissões por usuário.",
-      results: ["RESULTADOS_MENTE_COLETIVA_DEFAULT"],
-    },
     media: [
       {
         id: "pagina-inicial",
@@ -161,11 +110,6 @@ export const PRODUCTS: readonly Product[] = [
       text: "O Mente Coletiva oferece apoio tecnológico à avaliação e à gestão. Não substitui profissionais habilitados nem garante conformidade legal.",
       href: "/aviso-mente-coletiva/",
       label: "Leia o aviso específico",
-    },
-    seo: {
-      title: "Mente Coletiva: tecnologia para avaliação de fatores psicossociais e NR-1",
-      description:
-        "Plataforma que apoia consultorias e empresas na avaliação de fatores psicossociais no trabalho, com questionários, indicadores, diagnósticos e histórico de avaliações.",
     },
   },
 ];
