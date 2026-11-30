@@ -141,11 +141,11 @@ console.log("\n[3/3] Interações");
   const button = page.locator("[data-back-to-top]");
   (await button.getAttribute("data-visible")) === null ? ok("voltar ao topo escondido no início") : fail("voltar ao topo", "visível no topo");
   await page.evaluate(() => window.scrollTo(0, 1200));
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(1200); // com WebGL por software (WEBGL=1) a página demora mais para responder
   (await button.getAttribute("data-visible")) !== null ? ok("voltar ao topo aparece após rolar") : fail("voltar ao topo", "não apareceu");
   (await button.getAttribute("data-complete")) === null ? ok("anel ainda não completo no meio da página") : fail("voltar ao topo", "completo cedo demais");
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(1200); // com WebGL por software (WEBGL=1) a página demora mais para responder
   (await button.getAttribute("data-complete")) !== null ? ok("botão muda de cor ao chegar ao fim") : fail("voltar ao topo", "não completou no fim");
   await button.click();
   await page.waitForFunction(() => window.scrollY < 5, null, { timeout: 5000 }).then(() => ok("clique volta ao topo")).catch(() => fail("voltar ao topo", "não voltou ao topo"));
