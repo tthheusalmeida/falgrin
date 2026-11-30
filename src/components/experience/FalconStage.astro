@@ -1,0 +1,21 @@
+---
+/** Tela do falcão 3D: um canvas fixo sobre o conteúdo, sem receber cliques. Começa invisível e só o JavaScript o liga. */
+---
+
+<canvas class="stage" data-falcon-stage aria-hidden="true"></canvas>
+
+<style>
+  .stage {
+    position: fixed;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    z-index: 30;
+    pointer-events: none;
+    opacity: 0;
+  }
+  /* na abertura o falcão passa por cima da cobertura preta */
+  :global(html.is-intro) .stage {
+    z-index: 101;
+  }
+</style>
