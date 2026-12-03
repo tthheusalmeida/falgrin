@@ -28,9 +28,6 @@ const METHOD_PIN = 2000;
 const PERCH_LIFT = 0.12;
 const PERCH_INSET = 104;
 
-/** Guinada de quem vem de bico para a tela, um pouco de três quartos (para a direita). */
-const FACING_CAMERA = -2.95;
-
 /** Mesma câmera de scene.ts: converte a posição na tela (-1 a 1) em posição no mundo, para medir o rumo do voo. */
 const CAMERA_DISTANCE = 9;
 const HALF_HEIGHT = Math.tan((32 / 2) * (Math.PI / 180)) * CAMERA_DISTANCE;
@@ -302,7 +299,7 @@ export function bindChoreography({ scene, measureAnchor, mobile }: ChoreographyO
     const a = toWorld(placeAt(from, virtual(from)));
     const b = toWorld(placeAt(to, virtual(to)));
     aim = headingFromVelocity(b[0] - a[0], b[1] - a[1], b[2] - a[2], Math.sin(pose.ry) >= 0 ? -1 : 1);
-    aimWeight = current.follow?.(progress) ?? 1;
+    aimWeight = current.follow?.(progress, dir) ?? 1;
     return pose;
   };
 
@@ -318,7 +315,8 @@ export function bindChoreography({ scene, measureAnchor, mobile }: ChoreographyO
 
     // abertura: mergulha rasgando a tela na horizontal, sai e volta do fundo, pequeno e transparente, até o lugar dele
     if (entry < 1) {
-      const state = entryState(entry, { x: pose.x, y: pose.y });
+      const base = { x: pose.x, y: pose.y };
+      const state = entryState(entry, base);
       pose.x = state.x;
       pose.y = state.y;
       pose.z = state.z;
@@ -328,12 +326,13 @@ export function bindChoreography({ scene, measureAnchor, mobile }: ChoreographyO
         aimWeight = 1;
         pose.rz = 0;
       } else {
-        // de volta ao lugar: vem de bico para a tela (de frente, um pouco de três quartos) e vira de lado, para a direita, no
-        // final, onde vale a pose da abertura
-        aim = null;
-        aimWeight = 0;
-        pose.ry = FACING_CAMERA + (pose.ry - FACING_CAMERA) * state.turn;
-        pose.rx += 0.25 * (1 - state.turn);
+        // de volta ao lugar: desce em diagonal e o bico segue a linha do voo; ao frear, vira para a pose da abertura (diagonal)
+        const before = entryState(entry - 0.004, base);
+        const after = entryState(entry + 0.004, base);
+        const a = toWorld({ ...pose, x: before.x, y: before.y, z: before.z });
+        const b = toWorld({ ...pose, x: after.x, y: after.y, z: after.z });
+        aim = headingFromVelocity(b[0] - a[0], b[1] - a[1], b[2] - a[2], 1);
+        aimWeight = 1 - state.turn;
       }
       scene.setOpacity(state.opacity);
       entering = true;

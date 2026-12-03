@@ -4,9 +4,9 @@
  *     velocidade, rasgando a tela preta na horizontal, pela linha do meio; passa por inteiro, até sumir na direita. O
  *     ataque dura até o fim dessa parte;
  *  2. (até ENTRY_APPEAR) a tela se abre e o falcão fica fora de cena por um momento;
- *  3. ele surge do fundo, pequeno e transparente, e vem na direção da tela, crescendo e ganhando opacidade, até o lugar
- *     onde fica, vindo de bico para a tela (de frente) e virando de lado, para a direita, no final; chega em preparação de
- *     ataque e, ao terminar a entrada, passa a bater as asas.
+ *  3. ele surge do fundo, pequeno e transparente, e desce em diagonal, do alto à esquerda, em posição de ataque (asas recolhidas, bico
+ *     na direção do voo), freando até o lugar onde fica; ao frear abre as asas (preparação de ataque), assume a diagonal do hero
+ *     e, ao terminar a entrada, passa a bater as asas.
  * Funções puras (sem DOM), para poderem ser testadas.
  */
 import { clamp01, smoothstep } from "./pose.ts";
@@ -15,6 +15,10 @@ import { clamp01, smoothstep } from "./pose.ts";
 export const ENTRY_SPLIT = 0.11;
 /** Quando ele começa a surgir do fundo (entre um momento e outro ele fica fora de cena). */
 export const ENTRY_APPEAR = 0.2;
+/** Até que ponto da volta do fundo (0 a 1) ele vem em posição de ataque. */
+export const APPROACH_ATTACK_UNTIL = 0.55;
+/** De onde ele surge no fundo, em relação ao lugar final (unidades da tela: x para a esquerda, y para cima). */
+export const APPROACH_OFFSET = { x: 1.25, y: 0.75 } as const;
 /** Duração total da abertura, em segundos: o cruzamento dura cerca de meio segundo e a volta do fundo é longa. */
 export const ENTRY_SECONDS = 4.5;
 
@@ -40,8 +44,21 @@ export function entryState(e: number, base: { x: number; y: number }): EntryStat
   }
   if (t < ENTRY_APPEAR) return { x: 1.6, y: 0, z: 0, opacity: 0, behavior: "dive", crossing: true, turn: 1 };
   const u = (t - ENTRY_APPEAR) / (1 - ENTRY_APPEAR);
-  const grow = 1 - Math.pow(1 - u, 1.8);
-  return { x: base.x, y: base.y, z: -30 * (1 - grow), opacity: smoothstep(u / 0.6), behavior: "attack-prep", crossing: false, turn: smoothstep((u - 0.55) / 0.4) };
+  // vem rápido do fundo e desacelera até parar no lugar (curva cúbica: a maior parte da distância é feita no começo)
+  const grow = 1 - Math.pow(1 - u, 3);
+  // não vem de frente: surge no fundo, no alto à esquerda, e desce em diagonal para o lugar dele, de bico para onde vai
+  const away = 1 - grow;
+  return {
+    x: base.x - APPROACH_OFFSET.x * away,
+    y: base.y + APPROACH_OFFSET.y * away,
+    z: -30 * away,
+    opacity: smoothstep(u / 0.45),
+    // em posição de ataque (asas recolhidas, bico para a tela) enquanto vem; ao frear abre as asas e assume a pose de preparação
+    behavior: u < APPROACH_ATTACK_UNTIL ? "dive" : "attack-prep",
+    crossing: false,
+    // só vira para a diagonal do hero quando já está quase parado
+    turn: smoothstep((u - 0.6) / 0.38),
+  };
 }
 
 /** Quanto do rasgo (0 a 1, da esquerda para a direita) já foi feito: acompanha o falcão e, depois que ele sai, termina de rasgar. */

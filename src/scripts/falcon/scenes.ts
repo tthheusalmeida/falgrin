@@ -21,7 +21,7 @@ export interface Anchor {
 export interface Flight {
   frames: Keyframe[];
   /** Quanto o falcão aponta o bico para onde está indo (1) em vez da orientação escrita nos quadros (0), conforme o progresso (0 a 1). */
-  follow?: (progress: number) => number;
+  follow?: (progress: number, dir?: number) => number;
 }
 
 export interface BandFlight extends Flight {
@@ -41,7 +41,10 @@ export const HERO_VIEW = { ry: -2.5, rx: 0.15, rz: 0.12 };
 export const heroSpan = (a: Anchor): number => Math.min(a.f * 1.35, 0.9);
 
 /** Na abertura vale a pose escrita; o bico só passa a guiar o voo depois que ele sai do lugar. */
-const followAfterStart = (progress: number): number => smoothstep((progress - 0.08) / 0.3);
+const followAfterStart = (progress: number, dir = 1): number =>
+  // descendo ele parte da pose do hero e passa a seguir o voo; subindo ele volta de bico para onde vai (nunca de ré) e só
+  // gira para a pose do hero ao chegar no lugar
+  dir > 0 ? smoothstep((progress - 0.08) / 0.3) : smoothstep((progress - 0.01) / 0.12);
 /** No pouso o bico guia a chegada e, no fim, vale a pose do poleiro (de lado, sobre o canto do formulário). */
 const followUntilPerch = (progress: number): number => 1 - smoothstep((progress - 0.72) / 0.23);
 

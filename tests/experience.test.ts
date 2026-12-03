@@ -8,7 +8,7 @@ import { NEUTRAL_RIG, dampRig, withRig } from "../src/lib/rig-state.ts";
 import { BEHAVIORS, DEFAULT_BEHAVIOR, HUNT, getBehavior, isBehaviorId } from "../src/lib/behaviors.ts";
 import { bandFlights, heroFlight, perchFlight } from "../src/scripts/falcon/scenes.ts";
 import { bandOf, bandScroll, pageToNdc } from "../src/lib/bands.ts";
-import { ENTRY_APPEAR, ENTRY_SECONDS, ENTRY_SPLIT, cutPolygons, cutReach, entryState } from "../src/lib/entry.ts";
+import { APPROACH_ATTACK_UNTIL, ENTRY_APPEAR, ENTRY_SECONDS, ENTRY_SPLIT, cutPolygons, cutReach, entryState } from "../src/lib/entry.ts";
 
 const frames: Keyframe[] = [key(0, { x: -1 }), key(0.5, { x: 0 }), key(1, { x: 1, spread: 0 })];
 
@@ -252,6 +252,13 @@ describe("flight script", () => {
     assert.equal(landing.follow?.(1), 0);
     assert.ok((landing.follow?.(0.3) ?? 0) > 0.99);
   });
+  it("when scrolling back up to the hero, should keep the beak on the flight line and only turn to the hero pose on arrival", () => {
+    const hero = heroFlight({ x: 0.45, y: 0, f: 0.3 });
+    assert.ok((hero.follow?.(0.2, -1) ?? 0) > 0.99, "subindo, ainda de bico para onde vai (não de ré)");
+    assert.ok((hero.follow?.(0.2, 1) ?? 1) < 0.5, "descendo, ainda na pose do hero logo depois da partida");
+    assert.equal(hero.follow?.(0, -1), 0, "no lugar vale a pose do hero");
+    assert.equal(hero.follow?.(0, 1), 0);
+  });
   it("when beating the wings, should keep one slow, constant cadence in every behavior", () => {
     const rates = new Set(BEHAVIORS.filter((behavior) => behavior.rig.flap > 0.3).map((behavior) => behavior.rig.flapRate));
     for (const rate of rates) assert.ok(rate <= 1, "bate rápido demais");
@@ -318,14 +325,35 @@ describe("opening", () => {
     for (let i = 0; i <= 100; i++) {
       const state = entryState(ENTRY_APPEAR + (i / 100) * (1 - ENTRY_APPEAR), base);
       assert.ok(state.z >= depth - 1e-9 && state.opacity >= opacity - 1e-9, "só vem para a frente e ganha opacidade");
-      assert.equal(state.behavior, "attack-prep");
       depth = state.z;
       opacity = state.opacity;
     }
     assert.equal(entryState(ENTRY_APPEAR + 0.001, base).turn, 0, "vem de bico para a tela");
-    assert.equal(entryState(1, base).turn, 1, "no final já está virado de lado");
+    assert.equal(entryState(1, base).turn, 1, "no final já está na diagonal do hero");
     const end = entryState(1, base);
     assert.ok(Math.abs(end.z) < 1e-9 && end.opacity === 1 && end.x === base.x && end.y === base.y);
+  });
+  it("when coming back, should dive in attack position, then brake and open the wings in attack preparation", () => {
+    assert.equal(entryState(ENTRY_APPEAR + 0.001, base).behavior, "dive");
+    assert.equal(entryState(1, base).behavior, "attack-prep");
+    const at = (u: number) => entryState(ENTRY_APPEAR + u * (1 - ENTRY_APPEAR), base);
+    assert.ok(at(APPROACH_ATTACK_UNTIL - 0.01).behavior === "dive" && at(APPROACH_ATTACK_UNTIL + 0.01).behavior === "attack-prep");
+    const early = at(0.1).z - at(0).z;
+    const late = at(1).z - at(0.9).z;
+    assert.ok(late < early / 4, "freia ao chegar: anda bem menos no final que no começo");
+    assert.equal(at(0.5).turn, 0, "ainda seguindo a linha do voo no meio da descida");
+  });
+  it("when coming back, should descend diagonally from the upper left, not straight at the screen", () => {
+    const start = entryState(ENTRY_APPEAR + 0.001, base);
+    assert.ok(start.x < base.x - 1 && start.y > base.y + 0.5, "surge no alto à esquerda");
+    let x = -Infinity;
+    let y = Infinity;
+    for (let i = 0; i <= 100; i++) {
+      const state = entryState(ENTRY_APPEAR + (i / 100) * (1 - ENTRY_APPEAR), base);
+      assert.ok(state.x >= x - 1e-9 && state.y <= y + 1e-9, "anda para a direita e para baixo");
+      x = state.x;
+      y = state.y;
+    }
   });
   it("when tearing, should follow the falcon and finish the whole width once it is gone", () => {
     assert.ok(cutReach(0, base) < 0.05);
