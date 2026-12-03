@@ -26,8 +26,25 @@ import { MAIN_NAV, HEADER_CTA } from "../../data/navigation.ts";
       <ul class="header__list">
         {
           MAIN_NAV.map((item) => (
-            <li>
+            <li class:list={["header__item", { "header__item--parent": item.children }]}>
               <a class="header__link" href={item.href} data-section-link={item.section}>{item.label}</a>
+              {item.children && (
+                <div class="header__sub">
+                  <ul class="header__sub-list">
+                    {item.children.map((child, index) => (
+                      <li>
+                        <a class="header__sub-link" href={child.href}>
+                          <span class="header__sub-index">{String(index + 1).padStart(2, "0")}</span>
+                          <span class="header__sub-text">
+                            {child.label}
+                            {child.hint && <small>{child.hint}</small>}
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </li>
           ))
         }
@@ -128,6 +145,33 @@ import { MAIN_NAV, HEADER_CTA } from "../../data/navigation.ts";
   .header__nav :global(.header__cta) {
     inline-size: 100%;
   }
+  /* submenu no menu móvel: lista recuada logo abaixo do item */
+  .header__sub {
+    padding-block: var(--space-2) var(--space-3);
+    padding-inline-start: var(--space-4);
+  }
+  .header__sub-list {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .header__sub-link {
+    display: flex;
+    gap: var(--space-3);
+    padding-block: var(--space-2);
+    color: var(--text);
+    font-size: 1rem;
+  }
+  .header__sub-index {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--gold);
+    padding-block-start: 0.25em;
+  }
+  .header__sub-text small {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
 
   @media (min-width: 64rem) {
     .header__toggle {
@@ -177,6 +221,60 @@ import { MAIN_NAV, HEADER_CTA } from "../../data/navigation.ts";
     .header__link:hover::after,
     .header__link[aria-current="true"]::after {
       transform: scaleX(1);
+    }
+    /* submenu no desktop: painel que abre com hover ou foco (só opacity e transform) */
+    .header__item--parent {
+      position: relative;
+    }
+    .header__sub {
+      position: absolute;
+      inset-block-start: 100%;
+      inset-inline-start: 50%;
+      min-inline-size: 18rem;
+      padding: var(--space-4);
+      margin-block-start: var(--space-2);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      background: rgb(8 8 8 / 0.96);
+      backdrop-filter: blur(0.9rem);
+      -webkit-backdrop-filter: blur(0.9rem);
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, -0.35rem);
+      transition:
+        opacity var(--dur-fast) var(--ease-out),
+        transform var(--dur-fast) var(--ease-out),
+        visibility 0s linear var(--dur-fast);
+    }
+    /* ponte invisível: o mouse não perde o hover no vão entre o link e o painel */
+    .header__sub::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 100%;
+      block-size: var(--space-3);
+    }
+    .header__item--parent:hover .header__sub,
+    .header__item--parent:focus-within .header__sub {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+      transition-delay: 0s;
+    }
+    .header__sub-list {
+      gap: 0;
+    }
+    .header__sub-link {
+      padding: var(--space-2) var(--space-2);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      white-space: nowrap;
+      transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    }
+    .header__sub-link:hover,
+    .header__sub-link:focus-visible {
+      background: rgb(255 255 255 / 0.06);
+      color: var(--text-strong);
     }
     .header__nav :global(.header__cta) {
       inline-size: auto;

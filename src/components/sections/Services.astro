@@ -8,6 +8,7 @@ import SectionHeading from "../ui/SectionHeading.astro";
 import Button from "../ui/Button.astro";
 import Icon from "../ui/Icon.astro";
 import { SERVICES, SERVICES_HEADING } from "../../data/services.ts";
+import { serviceAnchor } from "../../lib/anchors.ts";
 
 const proposalHref = (interest: string) => `/?interesse=${encodeURIComponent(interest)}#contato`;
 ---
@@ -21,7 +22,7 @@ const proposalHref = (interest: string) => `/?interesse=${encodeURIComponent(int
     <div class="rows" data-reveal-group>
       {
         SERVICES.map((service, index) => (
-          <details class="row" name="servicos" data-reveal="rise">
+          <details class="row" id={serviceAnchor(service.id)} name="servicos" data-reveal="rise">
             <summary class="row__summary">
               <span class="row__index">{String(index + 1).padStart(2, "0")}</span>
               <span class="row__heading">

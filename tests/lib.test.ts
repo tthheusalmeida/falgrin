@@ -108,3 +108,20 @@ describe("seo", () => {
     assert.ok(!serializeSchema(webSiteSchema("</script>", "https://x/", "pt-BR")).includes("<"));
   });
 });
+
+import { idFromHash, productAnchor, serviceAnchor } from "../src/lib/anchors.ts";
+
+describe("anchors", () => {
+  it("when building anchors, should prefix by section", () => {
+    assert.equal(serviceAnchor("automacao"), "servicos-automacao");
+    assert.equal(productAnchor("homelab"), "produtos-homelab");
+  });
+  it("when the hash is empty or malformed, should return null", () => {
+    assert.equal(idFromHash(""), null);
+    assert.equal(idFromHash("#"), null);
+    assert.equal(idFromHash("#%E0%A4%A"), null);
+  });
+  it("when the hash has an id, should strip the # and decode it", () => {
+    assert.equal(idFromHash("#servicos-automacao"), "servicos-automacao");
+  });
+});

@@ -8,12 +8,14 @@ import { initFlightPath } from "./flight-path.ts";
 import { initMediaTabs } from "./media-tabs.ts";
 import { initSelects } from "./select.ts";
 import { initContactForm } from "./contact-form.ts";
+import { initAnchors } from "./anchors.ts";
 
 initSelects();
 initContactForm();
 initMediaTabs();
 initFlightPath();
 initHeader();
+initAnchors();
 initHeroParallax();
 initBackToTop();
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) initText();

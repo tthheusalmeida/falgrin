@@ -18,11 +18,13 @@ interface Props {
   reverse?: boolean;
 }
 
+import { productAnchor } from "../../lib/anchors.ts";
+
 const { product, reverse = false } = Astro.props;
 const siteReady = !isPlaceholder(product.url);
 ---
 
-<article class:list={["showcase", { "showcase--reverse": reverse }]} style={`--accent:${product.accent}`} aria-labelledby={`produto-${product.slug}`}>
+<article id={productAnchor(product.slug)} class:list={["showcase", { "showcase--reverse": reverse }]} style={`--accent:${product.accent}`} aria-labelledby={`produto-${product.slug}`}>
   <div class="container showcase__layout">
     <div class="showcase__copy">
       <div data-reveal="rise"><StatusBadge product={product} /></div>

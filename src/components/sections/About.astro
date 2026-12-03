@@ -1,14 +1,15 @@
 ---
 /** Sobre a empresa + bloco de valores. Cada valor se ancora numa característica real do falcão-peregrino. */
 import SectionHeading from "../ui/SectionHeading.astro";
+import Icon from "../ui/Icon.astro";
 import { ABOUT, VALUES } from "../../data/brand.ts";
 import { PRODUCTS } from "../../data/products.ts";
 import { SERVICES } from "../../data/services.ts";
 
 // números tirados dos próprios dados: nunca digitados à mão
 const facts = [
-  { value: PRODUCTS.length, label: "produtos próprios" },
-  { value: SERVICES.length, label: "áreas de atuação" },
+  { value: PRODUCTS.length, label: "produtos próprios", href: "#produtos", action: "Ver produtos" },
+  { value: SERVICES.length, label: "áreas de atuação", href: "#servicos", action: "Ver áreas de atuação" },
 ];
 ---
 
@@ -19,16 +20,24 @@ const facts = [
 
     <div class="about__text" data-reveal="rise" style="--reveal-index:1">
       {ABOUT.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-      <dl class="facts">
+      <ul class="facts">
         {
           facts.map((fact) => (
-            <div>
-              <dd>{fact.value}</dd>
-              <dt>{fact.label}</dt>
-            </div>
+            <li>
+            <a class="fact" href={fact.href} aria-label={`${fact.value} ${fact.label}: ${fact.action}`}>
+              <span class="fact__figure">
+                <span class="fact__value">{fact.value}</span>
+                <span class="fact__label">{fact.label}</span>
+              </span>
+              <span class="fact__action" aria-hidden="true">
+                {fact.action}
+                <Icon name="arrow-up-right" size={1} />
+              </span>
+            </a>
+            </li>
           ))
         }
-      </dl>
+      </ul>
     </div>
   </div>
 
@@ -77,19 +86,56 @@ const facts = [
     display: flex;
     gap: var(--space-7);
     margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
   }
-  .facts div {
+  .fact {
+    display: grid;
+    gap: var(--space-2);
+    color: inherit;
+    text-decoration: none;
+  }
+  .fact__figure {
     display: grid;
     gap: var(--space-1);
   }
-  .facts dd {
+  /* botão que aparece ao passar o mouse (ou focar) e leva à seção; no toque fica sempre visível */
+  .fact__action {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0;
+    transform: translateY(0.35rem);
+    transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+  .fact:hover .fact__action,
+  .fact:focus-visible .fact__action {
+    opacity: 1;
+    transform: none;
+  }
+  .fact:hover .fact__label,
+  .fact:focus-visible .fact__label {
+    color: var(--text-strong);
+  }
+  @media (hover: none) {
+    .fact__action {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .fact__value {
     margin: 0;
     font-family: var(--font-display);
     font-size: var(--text-2xl);
     line-height: 1;
     color: var(--gold);
   }
-  .facts dt {
+  .fact__label {
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     letter-spacing: 0.14em;

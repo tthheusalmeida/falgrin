@@ -33,18 +33,6 @@ export const FAQ: readonly FaqItem[] = [
     answer: "Nosso trabalho é integrar IA aos processos da empresa, em tarefas como leitura de documentos, resumos e automações. Ela pode errar, então revise o resultado antes de decisões importantes.",
   },
   {
-    question: "O HomeLab funciona em quais sistemas operacionais?",
-    answer: "O HomeLab é um aplicativo desktop para Windows e Linux.",
-  },
-  {
-    question: "O Mente Coletiva substitui os profissionais responsáveis pela avaliação de riscos?",
-    answer: "Não. É uma ferramenta de apoio: não faz diagnóstico clínico individual nem garante, sozinha, conformidade legal. A decisão continua com os profissionais responsáveis.",
-  },
-  {
-    question: "Como funciona a contratação dos produtos?",
-    answer: "O HomeLab tem 7 dias de teste gratuito e assinatura mensal. O Mente Coletiva está em beta, com um mês de teste gratuito com uma empresa. Valores no site de cada produto.",
-  },
-  {
     question: "Como são tratados os dados fornecidos pelos clientes?",
     answer: "Os dados do formulário deste site e os dos produtos são tratados separadamente, conforme a Política de Privacidade. Este site não usa cookies de rastreamento.",
   },
