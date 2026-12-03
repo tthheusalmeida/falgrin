@@ -1,24 +1,20 @@
 /**
- * Texto em movimento (GSAP):
- *  - títulos sobem letra por letra, de dentro de uma máscara;
- *  - parágrafos entram linha por linha (as linhas são descobertas medindo as palavras já na tela);
- *  - a frase principal de "Sobre" acende palavra por palavra conforme a rolagem;
- *  - o fio dos rótulos se desenha e o espaçamento das letras fecha;
- *  - botões magnéticos (só com mouse).
- * Tudo é desligado com "reduzir movimento" (quem chama já checa).
+ * Texto em movimento, sem biblioteca: o JavaScript só prepara o HTML (uma vez) e o CSS anima (styles/motion.css).
+ *  - títulos: cada letra sobe de dentro da máscara da palavra, em sequência;
+ *  - parágrafos: sobem linha por linha (as linhas são descobertas uma vez, quando entram na tela);
+ *  - rótulos: o fio se desenha e as letras se aproximam (`data-reveal="eyebrow"`);
+ *  - a frase principal de "Sobre" acende palavra por palavra conforme a rolagem (animation-timeline do CSS);
+ *  - nada é medido nem calculado durante a rolagem.
+ * Só roda sem "reduzir movimento" (quem chama já checa).
  */
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { groupByLine, splitWordTokens } from "../lib/split-words.ts";
-import { fx } from "./effects.ts";
+import { watchReveal } from "./reveal.ts";
 
-gsap.registerPlugin(ScrollTrigger);
-
-type Unit = "char" | "word";
-
-/** Divide um elemento em palavras (máscara) e, se pedido, em letras; mantém <em> e <br>. Devolve as unidades e as palavras. */
-function split(root: HTMLElement, unit: Unit): { units: HTMLElement[]; words: HTMLElement[] } {
-  const units: HTMLElement[] = [];
+/**
+ * Divide um elemento em palavras (máscara + palavra ou letras); mantém <em> e <br>.
+ * Devolve as unidades (palavra ou letra), em ordem, cada uma com o índice em `--i`.
+ */
+function splitWords(root: HTMLElement, unit: "word" | "char" = "word"): HTMLElement[] {
   const words: HTMLElement[] = [];
   const walk = (node: Node): void => {
     for (const child of Array.from(node.childNodes)) {
@@ -31,21 +27,22 @@ function split(root: HTMLElement, unit: Unit): { units: HTMLElement[]; words: HT
           }
           const outer = document.createElement("span");
           outer.className = "w";
-          words.push(outer);
           if (unit === "char") {
             for (const character of Array.from(token.value)) {
               const piece = document.createElement("span");
               piece.className = "ch";
+              piece.style.setProperty("--i", String(words.length));
               piece.textContent = character;
               outer.append(piece);
-              units.push(piece);
+              words.push(piece);
             }
           } else {
             const inner = document.createElement("span");
             inner.className = "wi";
+            inner.style.setProperty("--i", String(words.length));
             inner.textContent = token.value;
             outer.append(inner);
-            units.push(inner);
+            words.push(inner);
           }
           fragment.append(outer);
         }
@@ -56,101 +53,86 @@ function split(root: HTMLElement, unit: Unit): { units: HTMLElement[]; words: HT
     }
   };
   walk(root);
-  return { units, words };
+  return words;
 }
-
-/** Promessa que resolve quando a página liberou a cena (fim da abertura). */
-let readyResolve: () => void = () => undefined;
-const ready = new Promise<void>((resolve) => {
-  readyResolve = resolve;
-});
-export const markReady = (): void => readyResolve();
 
 const HEADINGS = ".hero__title, .heading__title, .contact__intro h2, .contact h2";
-const PARAGRAPHS = ".lede, .about__text p:not(:first-child), .person__bio, .person__intro, .row__summary-text, .contact__intro p:not(.eyebrow), .differentials .item__text";
+const PLAIN = ".lede, .about__text p:not(:first-child), .person__intro, .row__summary-text, .contact__intro p:not(.eyebrow), .differentials .item__text";
 const SCRUB_WORDS = ".about__text p:first-child";
 
+/** O título da abertura espera a cobertura abrir; se o script da experiência não chegar, um tempo-limite o libera. */
+const heroTitles: HTMLElement[] = [];
+let released = false;
+export function markReady(): void {
+  if (released) return;
+  released = true;
+  heroTitles.forEach((title) => title.classList.add("is-visible"));
+}
+
+/** Quando o parágrafo entra na tela, descobre as linhas (uma medição só) e libera a revelação, uma linha de cada vez. */
+function watchLines(paragraphs: readonly HTMLElement[]): void {
+  const show = (paragraph: HTMLElement): void => {
+    const words = Array.from(paragraph.querySelectorAll<HTMLElement>(".wi"));
+    groupByLine(words.map((word) => word.offsetTop)).forEach((indices, line) => indices.forEach((index) => words[index].style.setProperty("--l", String(line))));
+    paragraph.classList.add("is-visible");
+  };
+  if (!("IntersectionObserver" in window)) {
+    paragraphs.forEach(show);
+    return;
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        show(entry.target as HTMLElement);
+        observer.unobserve(entry.target);
+      }
+    },
+    { threshold: 0, rootMargin: "0px 0px -8% 0px" },
+  );
+  paragraphs.forEach((paragraph) => observer.observe(paragraph));
+}
+
 export function initText(): void {
-  // ----- títulos: letra por letra
+  const toWatch: HTMLElement[] = [];
+
   document.querySelectorAll<HTMLElement>(HEADINGS).forEach((title) => {
     if (title.dataset.split) return;
-    title.dataset.split = "chars";
-    const { units } = split(title, "char");
-    if (units.length === 0) return;
-    const from = (): gsap.TweenVars => (fx.reveal.mode === "slide" ? { xPercent: -130, yPercent: 0, rotate: 0 } : { yPercent: 125, xPercent: 0, rotate: 8 });
-    gsap.set(units, from());
-    const play = (): void => {
-      gsap.set(units, from());
-      gsap.to(units, { yPercent: 0, xPercent: 0, rotate: 0, duration: fx.reveal.duration, ease: "power4.out", stagger: { each: fx.reveal.stagger * 0.28, from: "start" } });
-    };
-    if (title.classList.contains("hero__title")) {
-      void ready.then(() => gsap.delayedCall(0.1, play));
-    } else {
-      ScrollTrigger.create({ trigger: title, start: "top 88%", once: true, onEnter: play });
-    }
+    title.dataset.split = "words";
+    title.removeAttribute("data-reveal");
+    if (splitWords(title, "char").length === 0) return;
+    title.classList.add("split");
+    if (title.classList.contains("hero__title")) heroTitles.push(title);
+    else toWatch.push(title);
   });
+  if (heroTitles.length) window.setTimeout(markReady, 6000);
 
-  // ----- parágrafos: linha por linha
-  document.querySelectorAll<HTMLElement>(PARAGRAPHS).forEach((paragraph) => {
+  // parágrafos: linha por linha
+  const paragraphs: HTMLElement[] = [];
+  document.querySelectorAll<HTMLElement>(PLAIN).forEach((paragraph) => {
     if (paragraph.dataset.split) return;
     paragraph.dataset.split = "lines";
-    const { units, words } = split(paragraph, "word");
-    if (units.length === 0) return;
-    gsap.set(units, { yPercent: 115 });
-    ScrollTrigger.create({
-      trigger: paragraph,
-      start: "top 90%",
-      once: true,
-      onEnter: () => {
-        // descobre as linhas pela altura de cada palavra e revela uma linha por vez
-        const lines = groupByLine(words.map((word) => word.offsetTop));
-        lines.forEach((indices, order) => gsap.to(indices.map((i) => units[i]), { yPercent: 0, duration: 0.9, ease: "power3.out", delay: order * 0.09 }));
-      },
-    });
+    paragraph.removeAttribute("data-reveal");
+    if (splitWords(paragraph).length === 0) return;
+    paragraph.classList.add("lines");
+    paragraphs.push(paragraph);
   });
-
-  // ----- frase principal: palavra por palavra, ligada à rolagem (o trecho é controlado por sections.ts)
-  document.querySelectorAll<HTMLElement>(SCRUB_WORDS).forEach((paragraph) => {
-    if (paragraph.dataset.split) return;
-    paragraph.dataset.split = "scrub";
-    const { units } = split(paragraph, "word");
-    gsap.set(units, { opacity: 0.16 });
-    paragraph.dataset.scrubReady = "true";
-  });
-
-  // ----- rótulos: o fio se desenha e as letras se aproximam
+  watchLines(paragraphs);
   document.querySelectorAll<HTMLElement>(".eyebrow").forEach((label) => {
-    gsap.set(label, { "--line": 0, letterSpacing: "0.5em", opacity: 0 });
-    ScrollTrigger.create({
-      trigger: label,
-      start: "top 92%",
-      once: true,
-      onEnter: () => gsap.to(label, { "--line": 1, letterSpacing: "0.16em", opacity: 1, duration: 1.2, ease: "power3.out" }),
-    });
+    if (label.hasAttribute("data-reveal")) return;
+    label.dataset.reveal = "eyebrow";
+    toWatch.push(label);
   });
-}
 
-/** Palavras da frase principal, para a cena de "Sobre" ligar à rolagem. */
-export function scrubWordsOf(root: ParentNode): HTMLElement[] {
-  return Array.from(root.querySelectorAll<HTMLElement>(`${SCRUB_WORDS} .wi`));
-}
-
-/** Botões magnéticos: o botão se inclina na direção do ponteiro (só com mouse). O cursor do sistema não é alterado. */
-export function initMagnetic(): void {
-  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-
-  // botões magnéticos: o botão se inclina na direção do ponteiro
-  document.querySelectorAll<HTMLElement>(".btn").forEach((button) => {
-    const pullX = gsap.quickTo(button, "x", { duration: 0.5, ease: "power3.out" });
-    const pullY = gsap.quickTo(button, "y", { duration: 0.5, ease: "power3.out" });
-    button.addEventListener("pointermove", (event) => {
-      const rect = button.getBoundingClientRect();
-      pullX((event.clientX - (rect.left + rect.width / 2)) * 0.28);
-      pullY((event.clientY - (rect.top + rect.height / 2)) * 0.4);
+  // frase principal: cada palavra acende conforme passa pela tela (só onde o CSS sabe ligar animação à rolagem)
+  if (CSS.supports("animation-timeline: view()")) {
+    document.querySelectorAll<HTMLElement>(SCRUB_WORDS).forEach((paragraph) => {
+      if (paragraph.dataset.split) return;
+      paragraph.dataset.split = "scrub";
+      splitWords(paragraph);
+      paragraph.classList.add("split-scrub");
     });
-    button.addEventListener("pointerleave", () => {
-      pullX(0);
-      pullY(0);
-    });
-  });
+  }
+
+  watchReveal(toWatch);
 }

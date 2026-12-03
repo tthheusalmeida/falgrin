@@ -47,7 +47,7 @@ import { INTEREST_OPTIONS, MESSAGE_LIMITS } from "../../lib/contact-form.ts";
       <textarea
         id="cf-message"
         name="message"
-        rows="5"
+        rows="3"
         required
         maxlength={MESSAGE_LIMITS.max}
         aria-describedby="cf-message-hint cf-message-error"
@@ -73,10 +73,9 @@ import { INTEREST_OPTIONS, MESSAGE_LIMITS } from "../../lib/contact-form.ts";
     </div>
 
     <div class="form__submit field--full">
-      <Button type="submit" size="lg">Enviar pelo WhatsApp</Button>
+      <Button type="submit">Enviar pelo WhatsApp</Button>
       <p class="form__note">
-        Ao enviar, abrimos o WhatsApp com sua mensagem pronta. Seus dados seguem direto para a nossa conversa,
-        sem passar por servidor do site.
+        Ao enviar, o WhatsApp abre com a mensagem pronta. Seus dados não passam por servidor do site.
       </p>
     </div>
   </form>
@@ -96,18 +95,18 @@ import { INTEREST_OPTIONS, MESSAGE_LIMITS } from "../../lib/contact-form.ts";
 <style>
   .form {
     display: grid;
-    gap: var(--space-4);
+    gap: var(--space-3);
   }
   .form[hidden] {
     display: none;
   }
   .field {
     display: grid;
-    gap: var(--space-2);
+    gap: var(--space-1);
     align-content: start;
   }
   label {
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
     font-weight: 600;
     color: var(--text-strong);
   }
@@ -122,7 +121,7 @@ import { INTEREST_OPTIONS, MESSAGE_LIMITS } from "../../lib/contact-form.ts";
   select,
   textarea {
     inline-size: 100%;
-    padding: 0.8rem 1rem;
+    padding: 0.5rem 0.75rem;
     border: 1px solid var(--line-strong);
     border-radius: var(--radius-md);
     background: var(--graphite);
@@ -133,7 +132,7 @@ import { INTEREST_OPTIONS, MESSAGE_LIMITS } from "../../lib/contact-form.ts";
   }
   textarea {
     resize: vertical;
-    min-block-size: 8rem;
+    min-block-size: 4.5rem;
   }
   select {
     appearance: none;

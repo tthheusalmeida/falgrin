@@ -18,21 +18,6 @@ export interface Anchor {
   f: number;
 }
 
-export type VeilStyle = "feathers";
-
-export interface SceneDef {
-  veil: VeilStyle;
-  /** Duração da transição de navegação (s). */
-  veilSpeed: number;
-  reveal: { stagger: number; duration: number; mode: "rise" | "slide" };
-}
-
-export const SCENE: SceneDef = {
-  veil: "feathers",
-  veilSpeed: 1,
-  reveal: { stagger: 0.07, duration: 1, mode: "rise" },
-};
-
 export interface Flight {
   frames: Keyframe[];
   /** Quanto o falcão aponta o bico para onde está indo (1) em vez da orientação escrita nos quadros (0), conforme o progresso (0 a 1). */

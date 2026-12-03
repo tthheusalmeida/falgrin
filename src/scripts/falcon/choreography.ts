@@ -13,18 +13,18 @@
  * A posição de rolagem é suavizada aqui e o progresso de cada trecho é calculado a partir dela, então a pose
  * depende só de onde a página está (e não da ordem em que os gatilhos disparam).
  */
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { bandOf, bandScroll, pageToNdc } from "../../lib/bands.ts";
 import { entryState } from "../../lib/entry.ts";
 import { REST_POSE, angleDelta, behaviorAt, clamp01, headingFromVelocity, sampleFlow, smoothstep, type Pose } from "../../lib/pose.ts";
 import { flight } from "../flight-path.ts";
+import { onLayout } from "../layout-watch.ts";
+import { ticker } from "../ticker.ts";
 import { bandFlights, heroFlight, perchFlight, type Anchor, type Flight } from "./scenes.ts";
 import type { FalconScene } from "./scene.ts";
 
-gsap.registerPlugin(ScrollTrigger);
-
 /** Pouso no canto do formulário: dos pés ao centro do falcão (em frações de sua envergadura na tela) e quanto ele entra a partir da borda esquerda (px). */
+/** Quanto a Metodologia fica fixa no desktop (px de rolagem). Igual a `--method-pin` em Method.astro. */
+const METHOD_PIN = 2000;
 const PERCH_LIFT = 0.12;
 const PERCH_INSET = 104;
 
@@ -89,11 +89,8 @@ export function bindChoreography({ scene, measureAnchor, mobile }: ChoreographyO
   let entry = 1;
   let entering = false;
 
-  const tops = new Map<string, ScrollTrigger>();
-  for (const id of SECTIONS) {
-    const element = document.getElementById(id);
-    if (element) tops.set(id, ScrollTrigger.create({ trigger: element, start: "top bottom", end: "top top" }));
-  }
+  /** Topo de um elemento na página (px), medido só quando a página se reorganiza. */
+  const pageTop = (element: Element): number => element.getBoundingClientRect().top + window.scrollY;
 
   // ----- Metodologia: seção fixa no desktop; no celular só acompanha a rolagem
   const desktopMethod = !mobile && window.innerWidth >= 1024;
@@ -103,18 +100,25 @@ export function bindChoreography({ scene, measureAnchor, mobile }: ChoreographyO
   const trail = method?.querySelector<SVGPathElement>("[data-flight-trail]") ?? null;
   const steps = Array.from(method?.querySelectorAll<HTMLElement>("[data-step]") ?? []);
   const nodes = steps.map((step) => step.querySelector<HTMLElement>(".step__node"));
-  let methodTrigger: ScrollTrigger | null = null;
-  if (method) {
-    methodTrigger = ScrollTrigger.create(
-      desktopMethod
-        ? { trigger: method, start: "top top", end: "+=2000", pin: true, anticipatePin: 1 }
-        : { trigger: method.querySelector(".flight__steps") ?? method, start: "top 85%", end: "bottom 45%" },
-    );
-  }
+  /** Trecho de rolagem da Metodologia. No desktop a seção fica fixa (CSS sticky, `--method-pin` em Method.astro) por `METHOD_PIN` px. */
+  let methodRange: { start: number; end: number } | null = null;
+  const measureMethod = (): void => {
+    if (!method) return;
+    if (desktopMethod) {
+      const start = pageTop(method);
+      methodRange = { start, end: start + METHOD_PIN };
+      return;
+    }
+    const steps = method.querySelector<HTMLElement>(".flight__steps") ?? method;
+    const box = steps.getBoundingClientRect();
+    const top = box.top + window.scrollY;
+    methodRange = { start: top - 0.85 * window.innerHeight, end: top + box.height - 0.45 * window.innerHeight };
+  };
 
   // ----- os voos: a abertura, uma faixa vazia por divisor e o pouso
   let flights: PlacedFlight[] = [];
   const rebuild = (): void => {
+    measureMethod();
     const vh = window.innerHeight;
     const vw = window.innerWidth;
     const anchor = measureAnchor();
@@ -124,10 +128,9 @@ export function bindChoreography({ scene, measureAnchor, mobile }: ChoreographyO
 
     for (const band of bandFlights(mobile)) {
       const element = document.getElementById(band.boundary);
-      const trigger = tops.get(band.boundary);
       const previous = document.getElementById(SECTIONS[SECTIONS.indexOf(band.boundary) - 1] ?? "");
-      if (!element || !trigger || !previous) continue;
-      const geometry = bandOf({ top: trigger.start + vh, freeAbove: freeAboveDivider(previous), freeBelow: freeBelowDivider(element) });
+      if (!element || !previous) continue;
+      const geometry = bandOf({ top: pageTop(element), freeAbove: freeAboveDivider(previous), freeBelow: freeBelowDivider(element) });
       const { start, end } = bandScroll(geometry.center, vh);
       placed.push({ ...band, anchor: geometry.center, unit: geometry.half, start, end });
     }
@@ -258,8 +261,8 @@ export function bindChoreography({ scene, measureAnchor, mobile }: ChoreographyO
 
   const poseAt = (position: number, raw: number): Pose => {
     // a Metodologia (controlada por rolagem) tem prioridade enquanto a rolagem está dentro do seu trecho
-    if (methodDriven && methodTrigger) {
-      const { start, end } = methodTrigger;
+    if (methodDriven && methodRange) {
+      const { start, end } = methodRange;
       const margin = desktopMethod ? 0 : 200;
       if (position >= start - margin && position <= end + margin) {
         const pose = methodPose(clamp01((position - start) / Math.max(1, end - start)));
@@ -309,7 +312,7 @@ export function bindChoreography({ scene, measureAnchor, mobile }: ChoreographyO
     lastRaw = raw;
     smooth += (raw - smooth) * 0.12;
     if (Math.abs(raw - smooth) < 0.2) smooth = raw;
-    scene.setScrollVelocity(((smooth - last) / Math.max(gsap.ticker.deltaRatio(), 0.5)) * 60);
+    scene.setScrollVelocity(((smooth - last) / Math.max(ticker.deltaRatio(), 0.5)) * 60);
     last = smooth;
     const pose = poseAt(smooth, raw);
 
@@ -340,7 +343,7 @@ export function bindChoreography({ scene, measureAnchor, mobile }: ChoreographyO
     }
 
     // o rumo vira devagar (uma curva, não um estalo), pelo caminho mais curto
-    const k = 1 - Math.exp(-(gsap.ticker.deltaRatio() / 60) / 0.16);
+    const k = 1 - Math.exp(-(ticker.deltaRatio() / 60) / 0.16);
     if (aim) {
       if (!heading.ready) Object.assign(heading, { ...aim, ready: true });
       heading.rx += (aim.rx - heading.rx) * k;
@@ -357,9 +360,8 @@ export function bindChoreography({ scene, measureAnchor, mobile }: ChoreographyO
     scene.setBehavior(behavior);
   };
 
-  ScrollTrigger.addEventListener("refresh", rebuild);
-  gsap.ticker.add(tick);
-  ScrollTrigger.sort();
+  const stopWatching = onLayout(rebuild);
+  ticker.add(tick);
 
   return {
     setEntry(progress) {
@@ -367,18 +369,11 @@ export function bindChoreography({ scene, measureAnchor, mobile }: ChoreographyO
     },
     setMethodDriven(driven) {
       methodDriven = driven;
-      // sem o falcão 3D a Metodologia não precisa ficar fixa: devolve o espaço da rolagem
-      if (methodTrigger?.pin) {
-        if (driven) methodTrigger.enable(false);
-        else methodTrigger.disable(false);
-        ScrollTrigger.refresh();
-      }
+      // sem o falcão 3D a Metodologia não fica fixa (o CSS só a prende com `.has-falcon-3d`); o novo layout chega por onLayout
     },
     destroy() {
-      ScrollTrigger.removeEventListener("refresh", rebuild);
-      gsap.ticker.remove(tick);
-      tops.forEach((trigger) => trigger.kill());
-      methodTrigger?.kill();
+      stopWatching();
+      ticker.remove(tick);
     },
   };
 }

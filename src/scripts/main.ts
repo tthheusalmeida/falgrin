@@ -1,5 +1,6 @@
 /** Ponto de entrada do cliente: cada módulo cuida de uma coisa e só liga o que existe na página. */
 import { initReveal } from "./reveal.ts";
+import { initText } from "./text.ts";
 import { initHeader } from "./header.ts";
 import { initBackToTop } from "./back-to-top.ts";
 import { initHeroParallax } from "./hero.ts";
@@ -13,7 +14,8 @@ initFlightPath();
 initHeader();
 initHeroParallax();
 initBackToTop();
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) initText();
 initReveal();
 
-// experimento: falcão 3D e efeitos com GSAP (carrega depois, sem atrasar a página)
+// falcão 3D e abertura (GSAP e Three.js carregam depois, sem atrasar a página)
 void import("./experience.ts").then((module) => module.initExperience());

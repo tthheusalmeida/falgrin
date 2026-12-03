@@ -6,8 +6,8 @@ export const SITE = {
   language: "pt",
   tagline: "Software que coloca o seu negócio na frente.",
   description:
-    "A Falgrin desenvolve produtos digitais, inteligência artificial aplicada e soluções tecnológicas sob medida: engenharia de software, automação e consultoria.",
+    "A Falgrin cria produtos digitais e projetos de engenharia de software, com automações, integrações e IA ligada à rotina das empresas.",
   /** Cor da barra do navegador no celular. */
   themeColor: "#080808",
-  titleTemplate: (page?: string) => (page ? `${page} | ${COMPANY.brandName}` : `${COMPANY.brandName}: ${COMPANY.brandSubtitle.toLowerCase()}`),
+  titleTemplate: (page?: string) => (page ? `${page} | ${COMPANY.brandName}` : `${COMPANY.brandName}: ${COMPANY.brandSubtitle}`),
 } as const;

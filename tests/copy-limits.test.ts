@@ -24,7 +24,7 @@ describe("site copy", () => {
     ...ABOUT.paragraphs.map((text, i) => ({ path: `ABOUT.paragraphs[${i}]`, text, maxWords: 40 })),
     ...SERVICES.map((s) => ({ path: `SERVICES.${s.id}.summary`, text: s.summary, maxWords: 14 })),
     ...FAQ.map((item) => ({ path: `FAQ "${item.question}"`, text: item.answer, maxWords: 32 })),
-    ...TEAM.map((person) => ({ path: `TEAM.${person.id}.bio`, text: person.bio, maxWords: 40 })),
+    ...TEAM.map((person) => ({ path: `TEAM.${person.id}.intro`, text: person.intro, maxWords: 16 })),
     ...PRODUCTS.map((p) => ({ path: `PRODUCTS.${p.slug}.description`, text: p.description, maxWords: 28 })),
   ];
 
@@ -38,10 +38,10 @@ describe("site copy", () => {
     assert.equal(initials("Gabriela Rodrigues"), "GR");
     assert.equal(initials("  ana  "), "A");
   });
-  it("when listing the team, should give each person a name, a role and at most four credentials", () => {
+  it("when listing the team, should give each person a name, a role and at most three credentials", () => {
     for (const person of TEAM) {
       assert.ok(person.name && person.role, person.id);
-      assert.ok(person.facts.length <= 4, person.id);
+      assert.ok(person.facts.length <= 3, person.id);
     }
   });
 });

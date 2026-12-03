@@ -1,18 +1,18 @@
 /** Textos de marca: hero, valores, diferenciais e metodologia. Conteúdo separado da apresentação. */
 
 export const HERO = {
-  headline: "Software que coloca o seu negócio na frente.",
-  subheadline: "Desenvolvemos produtos digitais, sistemas sob medida, inteligência artificial e automação para empresas.",
-  primaryCta: { label: "Conheça nossas soluções", href: "/#produtos" },
+  headline: "Seu negócio na frente.",
+  subheadline: "Integramos IA, automações e sistemas ao dia a dia da sua empresa, com engenharia de software por trás.",
+  primaryCta: { label: "Conheça os produtos", href: "/#produtos" },
   secondaryCta: { label: "Fale sobre seu projeto", href: "/#contato" },
   /** Deixa claro, na primeira dobra, que a empresa constrói tecnologia própria. */
-  proof: ["Produtos próprios", "Software sob medida", "IA aplicada"],
+  proof: ["Produtos próprios", "Sistemas sob medida", "IA integrada aos processos"],
 } as const;
 
 export const ABOUT = {
-  heading: "Engenharia de software com produto próprio e projeto sob medida.",
+  heading: "Engenharia de software para produtos e para clientes.",
   paragraphs: [
-    "A Falgrin desenvolve produtos como o HomeLab e o Mente Coletiva e aplica a mesma engenharia em sistemas sob medida, inteligência artificial e automação para empresas.",
+    "A Falgrin desenvolve produtos próprios e usa a mesma engenharia nos projetos dos clientes: sistemas, integrações, automações e inteligência artificial ligada à rotina de trabalho.",
   ],
 } as const;
 
@@ -49,33 +49,30 @@ export const DIFFERENTIALS: readonly Differential[] = [
   { title: "Visão estratégica", text: "Entendemos o seu negócio antes de escrever a primeira linha de código." },
   { title: "Foco em resultado", text: "Cada funcionalidade existe para ser usada e melhorar a sua operação." },
   { title: "Entregas contínuas", text: "Você acompanha o sistema funcionando e valida cada etapa." },
-  { title: "Arquitetura sólida", text: "Estrutura organizada e preparada para crescer com a sua empresa." },
-  { title: "IA com critério", text: "Aplicamos inteligência artificial onde ela melhora o processo." },
+  { title: "Arquitetura sólida", text: "Estrutura organizada e preparada para crescer junto com a operação." },
+  { title: "IA com critério", text: "Conectamos IA à rotina onde ela reduz esforço e erro." },
   { title: "Atendimento direto", text: "Você conversa com quem desenvolve, durante todo o projeto." },
 ];
 
 export interface MethodStep {
   id: string;
   name: string;
-  falconTrait: string;
-  text: string;
 }
 
 export const METHOD = {
-  heading: "Um processo claro, com validação em cada etapa.",
-  intro: "Nosso processo segue a lógica do falcão: enxergar o cenário, escolher o momento certo e agir com precisão.",
+  heading: "Método claro, validado a cada etapa.",
   steps: [
-    { id: "observar", name: "Observar", falconTrait: "A visão de longe", text: "Entender como o negócio funciona e onde estão os problemas." },
-    { id: "planejar", name: "Planejar", falconTrait: "A rota", text: "Combinar objetivos e requisitos e desenhar a arquitetura." },
-    { id: "executar", name: "Executar", falconTrait: "O mergulho", text: "Desenvolver em entregas curtas, que já podem ser testadas." },
-    { id: "validar", name: "Validar", falconTrait: "O ponto de contato", text: "Testar com você e conferir se o resultado atende ao combinado." },
-    { id: "evoluir", name: "Evoluir", falconTrait: "O voo contínuo", text: "Acompanhar o uso, corrigir o que falhar e seguir melhorando." },
+    { id: "observar", name: "Observar" },
+    { id: "planejar", name: "Planejar" },
+    { id: "executar", name: "Executar" },
+    { id: "validar", name: "Validar" },
+    { id: "evoluir", name: "Evoluir" },
   ] satisfies readonly MethodStep[],
 } as const;
 
 export const CTA_BAND = {
   heading: "Vamos conversar sobre o seu projeto.",
-  text: "Tem um sistema para criar, um processo para automatizar ou uma ideia para validar? Fale com a gente e receba uma proposta.",
+  text: "Tem um sistema para criar, uma rotina para automatizar ou uma ideia para validar? Fale com a gente e receba uma proposta.",
   primary: { label: "Solicitar uma proposta", href: "/#contato" },
   secondary: { label: "Chamar no WhatsApp", kind: "whatsapp" },
 } as const;

@@ -10,11 +10,11 @@ export interface FaqItem {
 export const FAQ: readonly FaqItem[] = [
   {
     question: "Quais soluções a Falgrin desenvolve?",
-    answer: "Produtos próprios (HomeLab e Mente Coletiva) e, para empresas, software sob medida, IA aplicada, automação, arquitetura e integração de sistemas.",
+    answer: "Produtos próprios (HomeLab e Mente Coletiva) e, para empresas, sistemas, automações, integrações, IA ligada à rotina de trabalho e consultoria de arquitetura.",
   },
   {
     question: "A Falgrin desenvolve sistemas personalizados?",
-    answer: "Sim. Começamos pelo processo real do seu negócio e entregamos em partes, para você validar cedo.",
+    answer: "Sim. Partimos do funcionamento real do seu negócio e entregamos em partes, para você validar cedo.",
   },
   {
     question: "É possível contratar apenas consultoria tecnológica?",
@@ -29,8 +29,8 @@ export const FAQ: readonly FaqItem[] = [
     answer: "Pelo formulário ou pelo WhatsApp, contando o que você precisa. Só fazemos proposta depois de entender o cenário.",
   },
   {
-    question: "A Falgrin trabalha com inteligência artificial?",
-    answer: "Sim, quando ajuda de verdade: leitura de documentos, resumos e automação. A IA pode errar, então revise o resultado antes de decisões importantes.",
+    question: "A Falgrin desenvolve inteligência artificial?",
+    answer: "Nosso trabalho é integrar IA aos processos da empresa, em tarefas como leitura de documentos, resumos e automações. Ela pode errar, então revise o resultado antes de decisões importantes.",
   },
   {
     question: "O HomeLab funciona em quais sistemas operacionais?",

@@ -1,32 +1,36 @@
 /**
- * Revelação ao entrar na tela. Elementos com `data-reveal` ganham `.is-visible` uma única vez.
- * Filhos de `[data-reveal-group]` recebem um índice (`--reveal-index`) para entrarem em sequência.
+ * Revelação ao entrar na tela. Elementos com `data-reveal` ganham `.is-visible` uma única vez; o CSS (styles/motion.css)
+ * faz a animação, sem JavaScript por quadro. Filhos de `[data-reveal-group]` recebem um índice (`--reveal-index`)
+ * para entrarem em sequência.
  */
-export function initReveal(root: ParentNode = document): void {
-  const items = Array.from(root.querySelectorAll<HTMLElement>("[data-reveal]"));
-  if (items.length === 0) return;
+let observer: IntersectionObserver | null = null;
 
-  root.querySelectorAll<HTMLElement>("[data-reveal-group]").forEach((group) => {
-    group.querySelectorAll<HTMLElement>(":scope > [data-reveal]").forEach((child, index) => {
-      child.style.setProperty("--reveal-index", String(index));
-    });
-  });
-
+/** Marca cada elemento como visível quando ele entra na tela (uma vez só). */
+export function watchReveal(elements: readonly Element[]): void {
+  if (elements.length === 0) return;
   if (!("IntersectionObserver" in window)) {
-    items.forEach((item) => item.classList.add("is-visible"));
+    elements.forEach((item) => item.classList.add("is-visible"));
     return;
   }
-
-  const observer = new IntersectionObserver(
+  observer ??= new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
+        observer?.unobserve(entry.target);
       }
     },
     // threshold 0: elementos recortados por clip-path (variante "dive") têm pouca área visível no início
     { threshold: 0, rootMargin: "0px 0px -8% 0px" },
   );
-  items.forEach((item) => observer.observe(item));
+  elements.forEach((item) => observer?.observe(item));
+}
+
+export function initReveal(root: ParentNode = document): void {
+  root.querySelectorAll<HTMLElement>("[data-reveal-group]").forEach((group) => {
+    group.querySelectorAll<HTMLElement>(":scope > [data-reveal]").forEach((child, index) => {
+      child.style.setProperty("--reveal-index", String(index));
+    });
+  });
+  watchReveal(Array.from(root.querySelectorAll<HTMLElement>("[data-reveal]")));
 }

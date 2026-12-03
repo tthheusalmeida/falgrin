@@ -4,6 +4,7 @@
  * Renderiza em metade da resolução (é névoa, não precisa de nitidez) e para quando a aba está oculta.
  */
 import * as THREE from "three";
+import { settingsFor, type Tier } from "../../lib/quality.ts";
 import type { Mood } from "../../lib/moods.ts";
 
 export interface Backdrop {
@@ -11,10 +12,14 @@ export interface Backdrop {
   /** Quanto a página já rolou (em alturas de tela), para a névoa andar junto. */
   setScroll(value: number): void;
   setActive(active: boolean): void;
+  /** Muda o nível de qualidade (resolução e ritmo do fundo). */
+  setTier(tier: Tier): void;
   dispose(): void;
 }
 
-export function createBackdrop(canvas: HTMLCanvasElement, options: { animate: boolean }): Backdrop {
+export function createBackdrop(canvas: HTMLCanvasElement, options: { animate: boolean; startTier?: Tier }): Backdrop {
+  const mobile = window.innerWidth < 768;
+  let quality = settingsFor(options.startTier ?? 0, mobile);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: "low-power" });
   renderer.setClearColor(0x050505, 1);
   const scene = new THREE.Scene();
@@ -67,14 +72,13 @@ export function createBackdrop(canvas: HTMLCanvasElement, options: { animate: bo
         float n2 = fbm(q * 2.1 - vec2(uTime * 0.018, uScroll * 0.6) + 5.0);
         float mist = smoothstep(0.32, 0.92, n1 * 0.68 + n2 * 0.32);
 
-        // luz: brilho radial e um facho inclinado que atravessa a névoa
+        // luz: brilho radial suave (sem facho, para não riscar a tela)
         vec2 lp = uLight * vec2(uRes.x / uRes.y, 1.0);
         vec2 d = p - lp;
         float r = length(d);
         float glow = exp(-r * 1.5);
-        float shaft = pow(max(0.0, 1.0 - abs(dot(normalize(d + 0.0001), vec2(0.62, -0.78)))), 6.0) * exp(-r * 0.9);
         vec3 col = vec3(0.016, 0.016, 0.02);
-        col += uColor * (glow * 0.85 + shaft * 0.55) * uIntensity * (0.45 + mist * 0.9);
+        col += uColor * (glow * 0.95) * uIntensity * (0.45 + mist * 0.9);
         col += uFog * mist * uFogAmount;
 
         // vinheta e grão leve
@@ -92,7 +96,7 @@ export function createBackdrop(canvas: HTMLCanvasElement, options: { animate: bo
   scene.add(mesh);
 
   const resize = (): void => {
-    const scale = window.innerWidth < 768 ? 0.4 : 0.5;
+    const scale = quality.backdropScale;
     const width = Math.max(1, Math.floor(window.innerWidth * scale));
     const height = Math.max(1, Math.floor(window.innerHeight * scale));
     renderer.setPixelRatio(1);
@@ -105,13 +109,12 @@ export function createBackdrop(canvas: HTMLCanvasElement, options: { animate: bo
   let active = true;
   let frameId = 0;
   let last = performance.now();
-  // a névoa é lenta: 30 quadros por segundo bastam e custam metade
-  const MIN_FRAME_MS = 30;
+  // a névoa é lenta: 30 quadros por segundo (ou menos, nos níveis leves) bastam e custam metade
   const frame = (): void => {
     frameId = requestAnimationFrame(frame);
     if (!active) return;
     const now = performance.now();
-    if (now - last < MIN_FRAME_MS) return;
+    if (now - last < quality.backdropMinMs) return;
     uniforms.uTime.value += Math.min((now - last) / 1000, 0.1);
     last = now;
     renderer.render(scene, camera);
@@ -135,6 +138,10 @@ export function createBackdrop(canvas: HTMLCanvasElement, options: { animate: bo
     setActive(value) {
       active = value;
       if (value) last = performance.now();
+    },
+    setTier(tier) {
+      quality = settingsFor(tier, mobile);
+      resize();
     },
     dispose() {
       cancelAnimationFrame(frameId);

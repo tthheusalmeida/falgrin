@@ -13,8 +13,6 @@ import Footer from "../components/layout/Footer.astro";
 import BackToTop from "../components/layout/BackToTop.astro";
 import WhatsAppFab from "../components/layout/WhatsAppFab.astro";
 import FalconStage from "../components/experience/FalconStage.astro";
-import FeatherVeil from "../components/experience/FeatherVeil.astro";
-import LabPanel from "../components/experience/LabPanel.astro";
 import Backdrop from "../components/experience/Backdrop.astro";
 import Preloader from "../components/experience/Preloader.astro";
 import { COMPANY, CONTACT, SOCIAL } from "../config/company.ts";
@@ -91,14 +89,12 @@ const organization = {
     <Preloader />
     <Backdrop />
     <FalconStage />
-    <FeatherVeil />
     <Header />
     <main id="conteudo">
       <slot />
     </main>
     <Footer />
     <BackToTop />
-    <LabPanel />
     <WhatsAppFab />
     <script>
       import "../scripts/main.ts";

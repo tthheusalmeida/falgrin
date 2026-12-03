@@ -150,6 +150,49 @@ const siteReady = !isPlaceholder(product.url);
   }
 
   @media (min-width: 64rem) {
+    /* Desktop: as animações seguem a rolagem pela linha do tempo do próprio bloco (--showcase); o bloco mantém 100dvh. */
+    @supports (animation-timeline: view()) {
+      :global(html.fx) .showcase {
+        view-timeline: --showcase block;
+        --spin: -18deg;
+      }
+      :global(html.fx) .showcase--reverse {
+        --spin: 18deg;
+      }
+      @keyframes showcase-copy {
+        from {
+          opacity: 0;
+          transform: translateY(3.5rem);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes showcase-media {
+        from {
+          opacity: 0.05;
+          transform: perspective(1400px) scale(0.78) rotateY(var(--spin)) rotateX(6deg);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      :global(html.fx) .showcase__copy > :global([data-reveal]) {
+        transition: none;
+        animation: showcase-copy ease-out both;
+        animation-timeline: --showcase;
+        animation-range: cover calc(22dvh + var(--reveal-index, 0) * 6dvh) cover calc(22dvh + var(--reveal-index, 0) * 6dvh + 26dvh);
+      }
+      :global(html.fx) .showcase__media:global([data-reveal]) {
+        transition: none;
+        clip-path: none;
+        animation: showcase-media ease-out both;
+        animation-timeline: --showcase;
+        animation-range: cover 18dvh cover 90dvh;
+      }
+    }
     .showcase__layout {
       grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
       gap: var(--space-8);

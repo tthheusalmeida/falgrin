@@ -9,21 +9,20 @@ export const COMPANY = {
   brandFullName: "Falgrin",
   /** Subtítulo da marca, exibido sob o nome no logotipo e na abertura. */
   brandSubtitle: "Tecnologia e Inovação",
-  legalName: "RAZAO_SOCIAL_DEFAULT",
+  legalName: "Matheus Henrique dos Santos Almeida",
   tradeName: "NOME_FANTASIA_DEFAULT",
-  cnpj: "CNPJ_DEFAULT",
-  address: "ENDERECO_DEFAULT",
+  cnpj: "70.411.378/0001-63",
+  address: "Rua Jair Afonso Inácio, 45, Dores, Ouro Preto, MG",
   /** Foro da cláusula de legislação aplicável (definir com orientação jurídica). */
   jurisdiction: "FORO_DEFAULT",
   /** Encarregado de dados (LGPD, art. 41): nome e canal. */
-  dataOfficer: "ENCARREGADO_DEFAULT",
+  dataOfficer: "Matheus Henrique dos Santos Almeida, falgrin.company@gmail.com",
   foundedYear: 2026,
 } as const;
 
 export const CONTACT = {
-  /** Provisório: trocar pelo e-mail da empresa quando existir. */
-  commercialEmail: "dev.almeida.matheus@gmail.com",
-  privacyEmail: "dev.almeida.matheus@gmail.com",
+  commercialEmail: "falgrin.company@gmail.com",
+  privacyEmail: "falgrin.company@gmail.com",
   /** Só dígitos, com país e DDD (usado em wa.me). */
   whatsapp: "5538999460104",
   whatsappDisplay: "(38) 99946-0104",

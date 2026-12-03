@@ -6,7 +6,7 @@ import { groupByLine, splitWordTokens } from "../src/lib/split-words.ts";
 import { MOODS, moodAt } from "../src/lib/moods.ts";
 import { NEUTRAL_RIG, dampRig, withRig } from "../src/lib/rig-state.ts";
 import { BEHAVIORS, DEFAULT_BEHAVIOR, HUNT, getBehavior, isBehaviorId } from "../src/lib/behaviors.ts";
-import { bandFlights, heroFlight, perchFlight, SCENE } from "../src/scripts/falcon/scenes.ts";
+import { bandFlights, heroFlight, perchFlight } from "../src/scripts/falcon/scenes.ts";
 import { bandOf, bandScroll, pageToNdc } from "../src/lib/bands.ts";
 import { ENTRY_APPEAR, ENTRY_SECONDS, ENTRY_SPLIT, cutPolygons, cutReach, entryState } from "../src/lib/entry.ts";
 
@@ -21,9 +21,6 @@ describe("falcon variants", () => {
     assert.equal(VARIANTS.filter((variant) => isDetailed(variant.id)).length, 1);
     assert.equal(DEFAULT_VARIANT, "peregrino");
     assert.equal(isVariantId("ouro"), false);
-  });
-  it("when listing the scenes, should keep only the cinema one, with no falling feathers", () => {
-    assert.equal(SCENE.veil, "feathers");
   });
   it("when the value is a known id, should recognise it", () => {
     assert.equal(isVariantId("peregrino"), true);
@@ -105,15 +102,6 @@ describe("moods", () => {
   it("when a section has no mood, should skip it instead of failing", () => {
     const withUnknown = [{ id: "inicio", center: 0 }, { id: "desconhecida", center: 500 }, { id: "sobre", center: 1000 }];
     assert.doesNotThrow(() => moodAt(withUnknown, 600));
-  });
-});
-
-describe("line grouping", () => {
-  it("when words share a height, should group them in one line, in reading order", () => {
-    assert.deepEqual(groupByLine([0, 1, 0, 30, 31, 61]), [[0, 1, 2], [3, 4], [5]]);
-  });
-  it("when there are no words, should return no lines", () => {
-    assert.deepEqual(groupByLine([]), []);
   });
 });
 
@@ -403,5 +391,14 @@ describe("heading", () => {
   it("when turning, should take the shortest way round", () => {
     assert.ok(Math.abs(angleDelta(3, -3) - (2 * Math.PI - 6)) < 1e-9);
     assert.equal(angleDelta(1, 1), 0);
+  });
+});
+
+describe("groupByLine", () => {
+  it("when words share almost the same height, should put them on the same line", () => {
+    assert.deepEqual(groupByLine([0, 1, 0, 30, 31, 61]), [[0, 1, 2], [3, 4], [5]]);
+  });
+  it("when there are no words, should return no lines", () => {
+    assert.deepEqual(groupByLine([]), []);
   });
 });

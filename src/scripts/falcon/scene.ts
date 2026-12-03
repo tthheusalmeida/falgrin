@@ -3,10 +3,10 @@
  * vem de fora via `setPose`; aqui só se desenha.
  */
 import * as THREE from "three";
+import { createQualityMeter, settingsFor, type Tier } from "../../lib/quality.ts";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import type { VariantId } from "../../lib/falcon-variants.ts";
-import { HUNT, getBehavior, type BehaviorId } from "../../lib/behaviors.ts";
-import { POSE_FIELDS, REST_POSE, clamp01, type Pose } from "../../lib/pose.ts";
+import { REST_POSE, clamp01, type Pose } from "../../lib/pose.ts";
 import { FalconAnimator } from "./animator.ts";
 import { PALETTE } from "./geometry.ts";
 import { buildDetailedFalcon } from "./model/falcon.ts";
@@ -22,14 +22,6 @@ export interface FalconScene {
   setPose(pose: Pose): void;
   /** Comportamento do falcão (lib/behaviors.ts) que a coreografia da página pede neste trecho. */
   setBehavior(id: string): void;
-  /** Mostra um comportamento isolado, na posição de abertura e com a orientação própria dele; `null` volta a obedecer a página. */
-  showcase(id: BehaviorId | null, home?: { x: number; y: number; f: number }): void;
-  /** Impõe um comportamento por alguns segundos (a decolagem na abertura) e depois volta ao que a página pede. */
-  pulse(id: string, seconds: number): void;
-  /** Toca a caçada completa na posição de abertura; `onEnd` quando termina. */
-  playHunt(onEnd?: () => void, home?: { x: number; y: number; f: number }): void;
-  /** Comportamento em exibição agora (o da sequência, se estiver tocando). */
-  activeBehavior(): string;
   /** Opacidade do falcão (0 a 1): na abertura ele surge do fundo, aos poucos. */
   setOpacity(value: number): void;
   /** Quanto o conteúdo está rolando (px/s). */
@@ -44,10 +36,12 @@ export interface FalconScene {
   dispose(): void;
 }
 
-export function createFalconScene(canvas: HTMLCanvasElement, options: { animate: boolean }): FalconScene {
+export function createFalconScene(canvas: HTMLCanvasElement, options: { animate: boolean; startTier?: Tier; onTier?: (tier: Tier) => void }): FalconScene {
   const mobile = window.innerWidth < 768;
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1.5 : 1.75));
+  const meter = createQualityMeter(options.startTier ?? 0);
+  let quality = settingsFor(meter.tier(), mobile);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile && meter.tier() === 0, alpha: true, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, quality.falconPixelRatio));
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -90,12 +84,8 @@ export function createFalconScene(canvas: HTMLCanvasElement, options: { animate:
   let rig: FalconRig | null = null;
   let variant: Exclude<VariantId, "original"> | null = null;
   let pose: Pose = { ...REST_POSE };
-  const shown: Pose = { ...REST_POSE }; // pose que vai para a tela (igual a `pose`, salvo no modo de demonstração)
   const animator = new FalconAnimator();
   let sceneBehavior = "display";
-  let showcaseId: BehaviorId | null = null;
-  let huntOn = false;
-  let home = { x: 0.45, y: 0, f: 0.4 };
   let intro = options.animate ? 0 : 1;
   const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
   let velocity = 0;
@@ -105,6 +95,8 @@ export function createFalconScene(canvas: HTMLCanvasElement, options: { animate:
   let frameId = 0;
   let elapsed = 0;
   let lastNow = performance.now();
+  let lastFrame = lastNow;
+  let lastDrawn = 0;
   let halfH = 1;
   let halfW = 1;
   const screen = { x: 0, y: 0, visible: false, size: 0 };
@@ -128,16 +120,7 @@ export function createFalconScene(canvas: HTMLCanvasElement, options: { animate:
     pointer.sx += (pointer.x - pointer.sx) * 0.05;
     pointer.sy += (pointer.y - pointer.sy) * 0.05;
 
-    // demonstração: a pose segue a orientação do comportamento (amortecida); senão, a que a página pediu
-    const showing = huntOn ? animator.activeId : showcaseId;
-    if (showing) {
-      const target: Pose = { ...REST_POSE, ...home, ...getBehavior(showing).view };
-      const k = options.animate ? 1 - Math.exp(-delta / 0.5) : 1;
-      for (const field of POSE_FIELDS) shown[field] += (target[field] - shown[field]) * k;
-    } else {
-      Object.assign(shown, pose);
-    }
-    const view = shown;
+    const view = pose;
     // fora da tela não há o que recalcular nem desenhar (ele só aparece nas faixas vazias e no pouso)
     const inView = rig !== null && Math.abs(view.x) < 1.7 && Math.abs(view.y) < 1.7 && view.z > -26 && view.z < 7;
 
@@ -153,11 +136,10 @@ export function createFalconScene(canvas: HTMLCanvasElement, options: { animate:
     pivot.rotation.z = view.rs;
     orient.rotation.set(view.rx + pointer.sy * 0.1 * settled, view.ry + pointer.sx * 0.22 * settled + (1 - eased) * 0.8, view.rz - pointer.sx * 0.1 * settled + Math.sin(time * 0.6) * 0.03 * settled);
 
-    // comportamento: o que o showcase/sequência manda, senão o da coreografia da página
+    // comportamento pedido pela coreografia da página
     if (!animator.playing) {
-      const wanted = showcaseId ?? sceneBehavior;
-      if (options.animate) animator.setBehavior(wanted);
-      else animator.snapTo(wanted);
+      if (options.animate) animator.setBehavior(sceneBehavior);
+      else animator.snapTo(sceneBehavior);
     }
     const base = animator.update(options.animate ? delta : 0, time);
     // a pose da página (abertura, mergulho, pouso) também age sobre as asas e as pernas
@@ -181,8 +163,25 @@ export function createFalconScene(canvas: HTMLCanvasElement, options: { animate:
 
   function frame(): void {
     frameId = requestAnimationFrame(frame);
-    if (!active) return;
+    if (!active) {
+      lastFrame = performance.now();
+      return;
+    }
     const now = performance.now();
+    // mede o ritmo real da tela (só enquanto o falcão aparece) e desce a qualidade se o aparelho não acompanhar
+    if (screen.visible) {
+      const next = meter.push(now - lastFrame);
+      if (next !== null) {
+        quality = settingsFor(next, mobile);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, quality.falconPixelRatio));
+        renderer.setSize(window.innerWidth, window.innerHeight, false);
+        options.onTier?.(next);
+      }
+    } else meter.reset();
+    lastFrame = now;
+    // teto de quadros nos níveis leves: pula este quadro sem recalcular nada
+    if (now - lastDrawn < quality.falconMinMs - 2) return;
+    lastDrawn = now;
     const delta = Math.min((now - lastNow) / 1000, 0.05);
     lastNow = now;
     elapsed += delta;
@@ -224,23 +223,6 @@ export function createFalconScene(canvas: HTMLCanvasElement, options: { animate:
       if (id === sceneBehavior) return;
       sceneBehavior = id;
     },
-    showcase(id, next) {
-      showcaseId = id;
-      if (next) home = next;
-      if (!options.animate) renderOnce();
-    },
-    pulse(id, seconds) {
-      animator.pulse(id, seconds);
-    },
-    playHunt(onEnd, next) {
-      if (next) home = next;
-      huntOn = true;
-      animator.playSequence(HUNT, () => {
-        huntOn = false;
-        onEnd?.();
-      });
-    },
-    activeBehavior: () => animator.activeId,
     setOpacity(value) {
       opacity = value;
       rig?.setOpacity(value);

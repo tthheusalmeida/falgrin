@@ -1,4 +1,4 @@
-# Experimento: falcão 3D e coreografia do site (GSAP)
+# Experimento: falcão 3D e coreografia do site
 
 Branch `experiment/3d-gsap`. Nada disso está na versão publicada. O painel **Laboratório** (canto inferior esquerdo) troca o falcão na hora; também vale pelo endereço: `/?falcao=original`. A escolha fica salva no navegador.
 
@@ -47,26 +47,27 @@ No painel, o seletor **Comportamento** mostra um deles isolado (o falcão fica n
 
 Fora do catálogo: o voo estacionário (item 7 do texto de referência) não entrou, porque o peregrino quase não o faz.
 
-## O resto do site (GSAP)
+## O resto do site (CSS, sem biblioteca de animação)
 
 - **Abertura:** tela preta com a marca e uma barra dourada que enche enquanto fontes e 3D carregam; a marca some e o falcão rasga a tela na horizontal (veja acima) antes de o título subir.
 - **Cenário de fundo** (`falcon/backdrop.ts`, `lib/moods.ts`): um canvas atrás do conteúdo com névoa e facho de luz (sem pontos fixos); a luz, a cor e a névoa mudam a cada seção (um "clima" por seção) e andam com a rolagem. Só nas versões 3D.
-- **Texto** (`text.ts`): títulos sobem letra por letra; parágrafos entram linha por linha; a frase de "Sobre" acende palavra por palavra com a rolagem; o fio dos rótulos se desenha e o espaçamento fecha; botões magnéticos (só com mouse); o cursor do sistema não é alterado.
-- **Esteira do voo** (`falcon/interactions.ts`): quando o falcão passa perto de um título ou parágrafo, as letras e palavras se afastam e inclinam, como se o ar deslocado as empurrasse, e depois voltam ao lugar.
-- **Cenas por seção** (`sections.ts`): a abertura se afasta enquanto o falcão mergulha; **Sobre** e cada **produto** ficam fixos (pin) enquanto a animação toca (palavras acendendo, valores subindo em profundidade, mockup girando para o lugar); serviços entram da esquerda, diferenciais alternam lados, o time entra em profundidade com a foto abrindo como íris, FAQ e contato entram em sequência. No celular não há pin.
-- **Transição ao navegar** pelo menu: penas.
+- **Texto** (`text.ts` + `styles/motion.css`): o JavaScript só prepara o HTML uma vez; as transições são de CSS. Títulos sobem palavra por palavra; parágrafos e rótulos usam a revelação comum (`data-reveal`, `reveal.ts`); a frase de "Sobre" acende palavra por palavra com a rolagem e o texto da abertura se afasta (`animation-timeline`, onde o navegador suporta; nos demais fica visível).
+- **Seções**: entram com `data-reveal` (CSS). Nada fica fixo, exceto a **Metodologia** no desktop com o falcão 3D (`position: sticky`, trecho `METHOD_PIN`).
+- **Navegação pelo menu**: rolagem suave nativa (`scroll-behavior`).
+- **Removidos por custo** (liam o layout a cada quadro ou mantinham seções fixas): esteira do voo nas letras, botões magnéticos, inclinação dos mockups, contagem de números e a transição de penas.
+- **Qualidade adaptável** (`lib/quality.ts`): o nível inicial vem de núcleos, memória e tela; se a média dos quadros passar de 25 ms, desce (resolução do falcão, teto de 45 e depois 30 quadros por segundo, fundo menor e mais lento). Nunca sobe de volta.
 
 ## Como o site se comporta
 
 - Sem WebGL, com economia de dados ou na versão `original`, a página é a de sempre (falcão em SVG, voo da Metodologia como antes).
 - Com "reduzir movimento": falcão 3D parado, sem coreografia, sem efeitos.
-- O Three.js (~145 KB gzip) só carrega quando há uma versão 3D; o GSAP (~50 KB gzip) carrega depois da página. Texto e cenas por seção funcionam também sem 3D (versão `original`).
+- O Three.js (~145 KB gzip) só carrega quando há uma versão 3D; a abertura e a coreografia (`experience.ts`, ~6 KB gzip) carregam depois da página, sem GSAP. Texto e seções funcionam também sem 3D (versão `original`).
 
 ## Para ficar com uma versão
 
 1. Escolha o falcão.
 2. Remova do código as versões descartadas (`STYLES` em `model/styles.ts` e `VARIANTS` em `lib/falcon-variants.ts`) e o `LabPanel`.
-3. Atualize o `CLAUDE.md`: a regra "evitar gradientes, neon e efeitos pesados" e "sem scripts de terceiros" precisam citar o 3D e o GSAP (empacotados pelo npm, sem CDN).
+3. Atualize o `CLAUDE.md`: a regra "evitar gradientes, neon e efeitos pesados" e "sem scripts de terceiros" precisam citar o 3D (Three.js empacotado pelo npm, sem CDN).
 
 ## Testar
 

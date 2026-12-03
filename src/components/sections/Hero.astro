@@ -1,6 +1,6 @@
 ---
 /**
- * Primeira dobra: deixa claro que a Falgrin constrói tecnologia (produtos próprios e sob medida).
+ * Primeira dobra: deixa claro que a Falgrin constrói tecnologia (produtos próprios e projetos para clientes).
  * O falcão plana à direita.
  */
 import FalconMark from "../falcon/FalconMark.astro";
@@ -12,12 +12,12 @@ import { HERO } from "../../data/brand.ts";
   <div class="hero__grid container">
     <div class="hero__copy">
       <h1 class="hero__title" id="hero-title" data-reveal="rise" style="--reveal-index:1">
-        Software que<br />coloca o seu<br />negócio <em>na frente</em>.
+        Seu negócio<br /><em>na frente</em>.
       </h1>
       <p class="hero__lede lede" data-reveal="rise" style="--reveal-index:2">{HERO.subheadline}</p>
       <div class="hero__actions" data-reveal="rise" style="--reveal-index:3">
-        <Button href={HERO.primaryCta.href} size="lg">{HERO.primaryCta.label}</Button>
-        <Button href={HERO.secondaryCta.href} variant="ghost" size="lg" arrow={false}>{HERO.secondaryCta.label}</Button>
+        <Button href={HERO.primaryCta.href}>{HERO.primaryCta.label}</Button>
+        <Button href={HERO.secondaryCta.href} variant="ghost">{HERO.secondaryCta.label}</Button>
       </div>
       <ul class="hero__proof" data-reveal="rise" style="--reveal-index:4">
         {HERO.proof.map((item) => <li>{item}</li>)}

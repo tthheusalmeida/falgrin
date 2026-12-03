@@ -1,19 +1,17 @@
 ---
 /**
- * Quem está por trás: as pessoas da empresa. Como a empresa é nova, a credibilidade vem das pessoas
- * e do trabalho real. Dados em data/founder.ts (tirados dos portfólios públicos); cada pessoa leva ao seu portfólio.
+ * Quem está por trás: as pessoas da empresa. A credibilidade vem delas: foto, nome, frase própria e três credenciais.
+ * Dados em data/founder.ts (tirados dos portfólios públicos); cada pessoa leva ao seu portfólio.
  */
 import { Image } from "astro:assets";
 import SectionHeading from "../ui/SectionHeading.astro";
-import { TEAM, TEAM_HEADING, TEAM_LEDE, initials } from "../../data/founder.ts";
+import { TEAM, TEAM_HEADING, initials } from "../../data/founder.ts";
 import { resolveAsset } from "../../lib/assets.ts";
 ---
 
 <section class="founder section" id="fundador" aria-labelledby="fundador-titulo">
   <div class="container founder__layout">
-    <SectionHeading id="fundador-titulo" index="06" eyebrow="Quem está por trás" title={TEAM_HEADING} size="md">
-      <p class="lede">{TEAM_LEDE}</p>
-    </SectionHeading>
+    <SectionHeading id="fundador-titulo" index="06" eyebrow="Quem está por trás" title={TEAM_HEADING} size="md" />
 
     <ul class="team" data-reveal-group>
       {
@@ -45,8 +43,6 @@ import { resolveAsset } from "../../lib/assets.ts";
 
             <div class="person__body">
               <blockquote class="person__intro">{person.intro}</blockquote>
-              <p class="person__bio">{person.bio}</p>
-
               <dl class="person__facts">
                 {
                   person.facts.map((fact) => (
@@ -102,7 +98,7 @@ import { resolveAsset } from "../../lib/assets.ts";
   }
   .person__figure {
     flex: none;
-    inline-size: 5.5rem;
+    inline-size: 7rem;
     margin: 0;
   }
   .person__figure :global(.person__img--photo) {
@@ -139,7 +135,7 @@ import { resolveAsset } from "../../lib/assets.ts";
     font-size: var(--text-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--text-muted);
+    color: var(--gold);
   }
   .person__intro {
     margin: var(--space-2) 0 0;
@@ -149,10 +145,6 @@ import { resolveAsset } from "../../lib/assets.ts";
     font-size: var(--text-md);
     line-height: 1.3;
     color: var(--text-strong);
-  }
-  .person__bio {
-    max-inline-size: 36rem;
-    color: var(--text);
   }
 
   /* credenciais como rótulos curtos, não como lista de texto */
@@ -185,12 +177,15 @@ import { resolveAsset } from "../../lib/assets.ts";
   .person__links {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-5);
+    gap: var(--space-2);
+    font-size: var(--text-sm);
     font-weight: 600;
   }
   .person__links a {
-    border-block-end: 1px solid var(--gold-35);
-    padding-block-end: 0.125rem;
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--gold-35);
+    border-radius: var(--radius-pill);
     transition:
       color var(--dur-fast) var(--ease-out),
       border-color var(--dur-fast) var(--ease-out);
@@ -198,6 +193,7 @@ import { resolveAsset } from "../../lib/assets.ts";
   .person__links a:hover {
     color: var(--gold);
     border-color: var(--gold);
+    background: var(--gold-12);
   }
 
   @media (min-width: 64rem) {

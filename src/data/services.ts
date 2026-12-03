@@ -1,6 +1,6 @@
 /**
  * Áreas de atuação. Nenhuma tecnologia específica é anunciada como serviço aqui:
- * o que se promete é a capacidade (arquitetura, integração, IA aplicada), nunca um resultado garantido.
+ * o que se promete é a capacidade (arquitetura, integração, IA ligada aos processos), nunca um resultado garantido.
  */
 import type { Interest } from "../lib/contact-form.ts";
 
@@ -15,26 +15,26 @@ export interface Service {
   benefits: readonly string[];
 }
 
-export const SERVICES_HEADING = "Tecnologia sob medida para a sua empresa.";
+export const SERVICES_HEADING = "Como entramos na sua operação.";
 
 export const SERVICES: readonly Service[] = [
   {
     id: "software-sob-medida",
     interest: "Desenvolvimento de software",
-    title: "Desenvolvimento de software sob medida",
-    summary: "Sistemas e plataformas desenhados para o seu negócio.",
+    title: "Desenvolvimento de sistemas",
+    summary: "Plataformas e aplicativos criados a partir do seu fluxo de trabalho.",
     problem: "Ferramentas prontas nem sempre se encaixam no jeito como sua empresa trabalha.",
-    solution: "Sistema criado a partir do seu processo, entregue em partes.",
-    benefits: ["Encaixa no seu processo", "Entregas parciais para validar cedo", "Pronto para crescer"],
+    solution: "Sistema desenhado em cima do seu fluxo, entregue em partes.",
+    benefits: ["Encaixa no seu fluxo", "Entregas parciais para validar cedo", "Pronto para crescer"],
   },
   {
     id: "ia-aplicada",
     interest: "Inteligência artificial",
-    title: "Inteligência artificial aplicada",
-    summary: "IA para ler documentos, organizar informações e automatizar tarefas.",
+    title: "IA integrada aos processos",
+    summary: "Ligamos IA ao seu fluxo de trabalho para ler, classificar e resumir informações.",
     problem: "Tem muita informação em documentos e pouco tempo para ler tudo.",
-    solution: "IA nos pontos em que ajuda, sempre com revisão humana e franqueza sobre o que ela não faz bem.",
-    benefits: ["Menos tempo lendo à mão", "Informação mais fácil de achar", "IA só onde faz sentido"],
+    solution: "Conectamos modelos de IA aos sistemas que você já usa, com revisão humana e franqueza sobre os limites.",
+    benefits: ["Menos tempo lendo à mão", "Informação mais fácil de achar", "IA só onde faz diferença"],
   },
   {
     id: "automacao",

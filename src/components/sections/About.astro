@@ -13,6 +13,7 @@ const facts = [
 ---
 
 <section class="about section" id="sobre" aria-labelledby="sobre-titulo">
+  <div class="about__stage">
   <div class="container about__layout">
     <SectionHeading id="sobre-titulo" index="01" eyebrow="Sobre nós" title={ABOUT.heading} />
 
@@ -22,7 +23,7 @@ const facts = [
         {
           facts.map((fact) => (
             <div>
-              <dd data-count={fact.value}>{fact.value}</dd>
+              <dd>{fact.value}</dd>
               <dt>{fact.label}</dt>
             </div>
           ))
@@ -35,7 +36,7 @@ const facts = [
     <ul class="values" data-reveal-group aria-label="Nossos valores">
       {
         VALUES.map((value, index) => (
-          <li class="value" data-reveal="rise">
+          <li class="value" data-reveal="rise" style={`--vi:${index}`}>
             <span class="value__index">{String(index + 1).padStart(2, "0")}</span>
             <h3 class="value__name">{value.name}</h3>
             <p class="value__trait">{value.trait}</p>
@@ -44,10 +45,15 @@ const facts = [
       }
     </ul>
   </div>
+  </div>
 </section>
 
 <style>
   .about {
+    align-content: center;
+  }
+  .about__stage {
+    display: grid;
     gap: var(--space-8);
     align-content: center;
   }
@@ -145,6 +151,49 @@ const facts = [
     }
   }
   @media (min-width: 64rem) {
+    /* Desktop: as animações seguem a rolagem pela linha do tempo da própria seção (--about); a seção mantém 100dvh. */
+    @supports (animation-timeline: view()) {
+      :global(html.fx) .about {
+        view-timeline: --about block;
+      }
+      @keyframes values-in {
+        from {
+          opacity: 0;
+          transform: perspective(900px) translateY(5.5rem) rotateX(-32deg);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes facts-in {
+        from {
+          opacity: 0;
+          transform: translateY(1.5rem);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      :global(html.fx) .about :global(.split-scrub .wi) {
+        animation: word-light linear both;
+        animation-timeline: --about;
+        animation-range: cover calc(20dvh + min(var(--i, 0), 40) * 0.9dvh) cover calc(20dvh + min(var(--i, 0), 40) * 0.9dvh + 10dvh);
+      }
+      :global(html.fx) .about .facts {
+        animation: facts-in ease-out both;
+        animation-timeline: --about;
+        animation-range: cover 50dvh cover 72dvh;
+      }
+      :global(html.fx) .about .value:global([data-reveal]) {
+        transition: none;
+        animation: values-in ease-out both;
+        animation-timeline: --about;
+        transform-origin: 50% 100%;
+        animation-range: cover calc(50dvh + var(--vi, 0) * 8dvh) cover calc(50dvh + var(--vi, 0) * 8dvh + 22dvh);
+      }
+    }
     .about__layout {
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
       gap: var(--space-8);

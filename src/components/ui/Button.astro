@@ -8,7 +8,6 @@ import Icon from "./Icon.astro";
 interface Props {
   href?: string;
   variant?: "primary" | "ghost";
-  size?: "md" | "lg";
   external?: boolean;
   disabled?: boolean;
   type?: "button" | "submit";
@@ -16,9 +15,9 @@ interface Props {
   class?: string;
 }
 
-const { href, variant = "primary", size = "md", external = false, disabled = false, type = "button", arrow = true, class: className } = Astro.props;
+const { href, variant = "primary", external = false, disabled = false, type = "button", arrow = true, class: className } = Astro.props;
 const isLink = Boolean(href) && !disabled;
-const classes = ["btn", `btn--${variant}`, `btn--${size}`, className];
+const classes = ["btn", `btn--${variant}`, className];
 const externalAttrs = external ? { target: "_blank", rel: "noopener noreferrer" } : {};
 ---
 
@@ -45,11 +44,12 @@ const externalAttrs = external ? { target: "_blank", rel: "noopener noreferrer" 
     align-items: center;
     justify-content: center;
     gap: 0.65rem;
-    padding: 0.85rem 1.5rem;
+    min-block-size: 2.5rem;
+    padding: 0.4rem 1.25rem;
     border: 1px solid transparent;
     border-radius: var(--radius-pill);
     font-family: var(--font-body);
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: 600;
     letter-spacing: 0.01em;
     line-height: 1.2;
@@ -57,11 +57,6 @@ const externalAttrs = external ? { target: "_blank", rel: "noopener noreferrer" 
     transition:
       color var(--dur) var(--ease-out),
       border-color var(--dur) var(--ease-out);
-  }
-
-  .btn--lg {
-    padding: 1.05rem 1.9rem;
-    font-size: 1rem;
   }
 
   /* a faixa que varre o botão */
@@ -117,5 +112,13 @@ const externalAttrs = external ? { target: "_blank", rel: "noopener noreferrer" 
 
   .btn:disabled::before {
     display: none;
+  }
+
+  /* celular: um tamanho só, na largura da coluna (grupos de botões empilham com a mesma largura) */
+  @media (max-width: 35.99rem) {
+    .btn {
+      display: flex;
+      inline-size: 100%;
+    }
   }
 </style>
