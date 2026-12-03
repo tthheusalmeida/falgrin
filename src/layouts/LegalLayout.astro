@@ -5,6 +5,8 @@
  */
 import BaseLayout from "./BaseLayout.astro";
 import { FOOTER_LEGAL } from "../data/navigation.ts";
+import { breadcrumbSchema } from "../lib/seo.ts";
+import { COMPANY } from "../config/company.ts";
 
 interface Props {
   title: string;
@@ -17,10 +19,14 @@ interface Props {
 const { title, description, updated, headings, current } = Astro.props;
 const toc = headings.filter((heading) => heading.depth === 2);
 const updatedLabel = new Date(`${updated}T12:00:00`).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
+const breadcrumb = breadcrumbSchema([
+  { name: COMPANY.brandName, url: new URL("/", Astro.site).href },
+  { name: title, url: new URL(current, Astro.site).href },
+]);
 const others = FOOTER_LEGAL.filter((item) => item.href !== current);
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} schemas={[breadcrumb]}>
   <article class="legal container container--narrow" aria-labelledby="legal-titulo">
     <header class="legal__head">
       <p class="eyebrow">Documentos legais</p>

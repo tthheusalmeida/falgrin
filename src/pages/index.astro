@@ -9,9 +9,13 @@ import Differentials from "../components/sections/Differentials.astro";
 import Founder from "../components/sections/Founder.astro";
 import Faq from "../components/sections/Faq.astro";
 import Contact from "../components/sections/Contact.astro";
+import { FAQ } from "../data/faq.ts";
+import { faqPageSchema } from "../lib/seo.ts";
+
+const faqSchema = faqPageSchema(FAQ);
 ---
 
-<BaseLayout>
+<BaseLayout schemas={faqSchema ? [faqSchema] : []}>
   <Hero />
   <About />
   <Products />

@@ -19,6 +19,7 @@ import Preloader from "../components/experience/Preloader.astro";
 import { COMPANY, CONTACT, SOCIAL } from "../config/company.ts";
 import { SITE } from "../config/site.ts";
 import { isPlaceholder } from "../lib/placeholder.ts";
+import { serializeSchema, webSiteSchema } from "../lib/seo.ts";
 
 interface Props {
   /** Título curto da página; o sufixo da marca é acrescentado. Sem ele vale o título da home. */
@@ -26,13 +27,20 @@ interface Props {
   description?: string;
   /** Imagem de compartilhamento (caminho a partir da raiz do site). */
   image?: string;
+  /** Texto alternativo da imagem de compartilhamento. */
+  imageAlt?: string;
   noindex?: boolean;
+  /** Dados estruturados extras da página (FAQ, breadcrumb...). */
+  schemas?: Record<string, unknown>[];
 }
 
-const { title, description = SITE.description, image = "/og/og-default.png", noindex = false } = Astro.props;
+const { title, description = SITE.description, image = "/og/og-default.png", imageAlt = SITE.imageAlt, noindex = false, schemas = [] } = Astro.props;
 const pageTitle = SITE.titleTemplate(title);
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const imageUrl = new URL(image, Astro.site).href;
+
+const home = new URL("/", Astro.site).href;
+const isHome = Astro.url.pathname === "/";
 
 const sameAs = [SOCIAL.linkedin, SOCIAL.instagram, SOCIAL.github].filter((url) => !isPlaceholder(url));
 const organization = {
@@ -46,6 +54,7 @@ const organization = {
   email: CONTACT.commercialEmail,
   ...(sameAs.length > 0 && { sameAs }),
 };
+const structured = [organization, ...(isHome ? [webSiteSchema(COMPANY.brandName, home, SITE.locale)] : []), ...schemas];
 ---
 
 <!doctype html>
@@ -57,7 +66,14 @@ const organization = {
     <meta name="description" content={description} />
     <meta name="theme-color" content={SITE.themeColor} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="author" content={COMPANY.brandName} />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex, nofollow" />
+      ) : (
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+      )
+    }
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
@@ -72,18 +88,21 @@ const organization = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
     <script is:inline>
       document.documentElement.classList.add("js");
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("fx");
     </script>
-    <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+    {structured.map((data) => <script type="application/ld+json" set:html={serializeSchema(data)} />)}
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>

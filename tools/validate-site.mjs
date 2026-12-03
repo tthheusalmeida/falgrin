@@ -51,6 +51,11 @@ for (const [url, html] of pageHtml) {
   if (!/<title>[^<]{5,}<\/title>/.test(html)) fail(here, "sem <title>");
   if (!/<meta name="description" content="[^"]{20,}"/.test(html)) fail(here, "sem meta description");
   if (!/<link rel="canonical"/.test(html)) fail(here, "sem canonical");
+  if (!/<meta property="og:image" content="https?:\/\/[^"]+"/.test(html)) fail(here, "sem og:image absoluta");
+  if (!/<meta property="og:image:alt" content="[^"]{10,}"/.test(html)) fail(here, "sem og:image:alt");
+  for (const block of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try { JSON.parse(block[1]); } catch { fail(here, "JSON-LD inválido"); }
+  }
   if (!/<html lang="pt-BR"/.test(html)) fail(here, "sem lang=pt-BR");
   const h1s = (html.match(/<h1[\s>]/g) ?? []).length;
   if (h1s !== 1) fail(here, `esperava 1 <h1>, achou ${h1s}`);

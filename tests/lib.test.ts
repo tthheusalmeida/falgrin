@@ -86,3 +86,25 @@ describe("scroll progress", () => {
     assert.equal(computeScrollState(0, 800, 1000).progress, 0);
   });
 });
+
+import { breadcrumbSchema, faqPageSchema, serializeSchema, webSiteSchema } from "../src/lib/seo.ts";
+
+describe("seo", () => {
+  it("when there are no questions, should return no FAQPage", () => {
+    assert.equal(faqPageSchema([]), null);
+  });
+  it("when questions exist, should map each one to a Question with its answer", () => {
+    const schema = faqPageSchema([{ question: "A?", answer: "B" }]) as { mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
+    assert.equal(schema.mainEntity[0].name, "A?");
+    assert.equal(schema.mainEntity[0].acceptedAnswer.text, "B");
+  });
+  it("when building a breadcrumb, should number the steps from 1", () => {
+    const schema = breadcrumbSchema([{ name: "Início", url: "https://x/" }, { name: "Termos", url: "https://x/termos/" }]) as {
+      itemListElement: { position: number }[];
+    };
+    assert.deepEqual(schema.itemListElement.map((step) => step.position), [1, 2]);
+  });
+  it("when the text contains a closing script tag, should escape the angle bracket", () => {
+    assert.ok(!serializeSchema(webSiteSchema("</script>", "https://x/", "pt-BR")).includes("<"));
+  });
+});
