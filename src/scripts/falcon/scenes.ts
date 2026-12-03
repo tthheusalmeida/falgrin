@@ -35,10 +35,10 @@ const RIGHT = -1.4;
 /** Atalho: tempo, posição (x, y, z), envergadura, lado para onde anda, comportamento e ajustes. */
 const at = (t: number, x: number, y: number, z: number, f: number, ry: number, behavior: string, extra: Partial<Keyframe> = {}): Keyframe => key(t, { x, y, z, f, ry, rx: 0.1, behavior, ...extra });
 
-/** Abertura da página: de lado, olhando para a direita, de três quartos para o rosto aparecer, batendo as asas (depois de chegar em preparação de ataque). */
-export const HERO_VIEW = { ry: -1.9, rx: 0.1, rz: 0 };
+/** Abertura da página: em diagonal, de bico para a frente (direita e para a câmera), de três quartos para o rosto aparecer, batendo as asas (depois de chegar em preparação de ataque). */
+export const HERO_VIEW = { ry: -2.5, rx: 0.15, rz: 0.12 };
 /** De lado as asas aparecem encurtadas: a abertura usa uma envergadura maior que a das outras poses. */
-export const heroSpan = (a: Anchor): number => Math.min(a.f * 1.6, 0.9);
+export const heroSpan = (a: Anchor): number => Math.min(a.f * 1.35, 0.9);
 
 /** Na abertura vale a pose escrita; o bico só passa a guiar o voo depois que ele sai do lugar. */
 const followAfterStart = (progress: number): number => smoothstep((progress - 0.08) / 0.3);
@@ -51,7 +51,7 @@ const followUntilPerch = (progress: number): number => 1 - smoothstep((progress 
  */
 export const heroFlight = (a: Anchor): Flight => ({
   follow: followAfterStart,
-  frames: [at(0, a.x, 0, 0, heroSpan(a), HERO_VIEW.ry, "flapping", { rx: HERO_VIEW.rx }), at(0.45, Math.min(1.1, a.x + 0.55), 0.3, -1, a.f, RIGHT, "flapping"), at(1, 1.8, 0.9, -3, a.f * 0.8, RIGHT, "flapping")],
+  frames: [at(0, a.x, 0, 0, heroSpan(a), HERO_VIEW.ry, "flapping", { rx: HERO_VIEW.rx, rz: HERO_VIEW.rz }), at(0.45, Math.min(1.1, a.x + 0.55), 0.3, -1, a.f, RIGHT, "flapping"), at(1, 1.8, 0.9, -3, a.f * 0.8, RIGHT, "flapping")],
 });
 
 /**

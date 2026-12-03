@@ -229,10 +229,10 @@ describe("flight script", () => {
     const sides = bandFlights(false).map((flight) => Math.sign(flight.frames.at(-1)!.x - flight.frames[0].x));
     assert.ok(sides.includes(1) && sides.includes(-1));
   });
-  it("when opening the page, should show the falcon facing right, three-quarter so the face shows, beating the wings", () => {
+  it("when opening the page, should show the falcon diagonal, beak forward to the right and towards the camera, beating the wings", () => {
     const first = heroFlight(anchor).frames[0];
     assert.equal(first.behavior, "flapping", "depois da entrada fica batendo as asas");
-    assert.ok(first.ry < -1.4 && first.ry > -2.4, "virado para a direita, com o rosto à vista");
+    assert.ok(first.ry < -2.2 && first.ry > -2.9, "em diagonal: bico para a direita e para a câmera, rosto à vista");
     assert.ok(getBehavior("flapping").rig.flap >= 0.7, "batida firme e constante");
     assert.ok(heroFlight(anchor).frames.at(-1)!.x > 1.5, "sai pela direita ao rolar");
   });
@@ -296,8 +296,8 @@ describe("opening", () => {
     }
     assert.ok(previous > 1.4, "passa por inteiro, até sumir na direita");
   });
-  it("when crossing, should be quick (about twice as fast as before) and speed up", () => {
-    assert.ok(ENTRY_SPLIT * ENTRY_SECONDS < 1.1, "o cruzamento dura cerca de um segundo");
+  it("when crossing, should be very quick (about half a second) and speed up", () => {
+    assert.ok(ENTRY_SPLIT * ENTRY_SECONDS < 0.6, "o cruzamento dura cerca de meio segundo");
     const first = entryState(ENTRY_SPLIT * 0.01, base).x - entryState(0, base).x;
     const last = entryState(ENTRY_SPLIT * 0.999, base).x - entryState(ENTRY_SPLIT * 0.989, base).x;
     assert.ok(last > first, "acelera no mergulho");

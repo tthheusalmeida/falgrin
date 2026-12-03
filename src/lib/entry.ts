@@ -12,11 +12,11 @@
 import { clamp01, smoothstep } from "./pose.ts";
 
 /** Quando o falcão termina de cruzar a tela. */
-export const ENTRY_SPLIT = 0.2;
+export const ENTRY_SPLIT = 0.11;
 /** Quando ele começa a surgir do fundo (entre um momento e outro ele fica fora de cena). */
-export const ENTRY_APPEAR = 0.3;
-/** Duração total da abertura, em segundos: o cruzamento é rápido e a volta do fundo é longa. */
-export const ENTRY_SECONDS = 4.8;
+export const ENTRY_APPEAR = 0.2;
+/** Duração total da abertura, em segundos: o cruzamento dura cerca de meio segundo e a volta do fundo é longa. */
+export const ENTRY_SECONDS = 4.5;
 
 export interface EntryState {
   x: number;
@@ -36,7 +36,7 @@ export function entryState(e: number, base: { x: number; y: number }): EntryStat
   if (t < ENTRY_SPLIT) {
     const u = t / ENTRY_SPLIT;
     // acelera no mergulho: começa mais devagar e sai muito rápido; vai de fora da tela a fora da tela, pela linha do meio
-    return { x: -1.5 + 3.1 * Math.pow(u, 1.4), y: 0, z: 0, opacity: 1, behavior: u < 0.22 ? "stoop-start" : "dive", crossing: true, turn: 1 };
+    return { x: -1.5 + 3.1 * Math.pow(u, 1.8), y: 0, z: 0, opacity: 1, behavior: u < 0.22 ? "stoop-start" : "dive", crossing: true, turn: 1 };
   }
   if (t < ENTRY_APPEAR) return { x: 1.6, y: 0, z: 0, opacity: 0, behavior: "dive", crossing: true, turn: 1 };
   const u = (t - ENTRY_APPEAR) / (1 - ENTRY_APPEAR);
