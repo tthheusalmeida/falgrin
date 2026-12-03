@@ -5,6 +5,7 @@
  * Só existe com JavaScript e movimento. Se o script falhar, o CSS a
  * esconde sozinho depois de alguns segundos.
  */
+import { COMPANY } from "../../config/company.ts";
 ---
 
 <div class="preloader" data-preloader aria-hidden="true">
@@ -12,7 +13,7 @@
   <i class="preloader__half preloader__half--top" data-pre-top></i>
   <i class="preloader__half preloader__half--bottom" data-pre-bottom></i>
   <p class="preloader__name">FALGRIN</p>
-  <p class="preloader__sub">de falcão peregrino</p>
+  <p class="preloader__sub">{COMPANY.brandSubtitle}</p>
   <span class="preloader__bar"><i data-preloader-bar></i></span>
 </div>
 

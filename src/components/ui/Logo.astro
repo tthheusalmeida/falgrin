@@ -1,10 +1,10 @@
 ---
-/** Assinatura da marca: símbolo + nome. O nome completo aparece como legenda em telas maiores. */
+/** Assinatura da marca: símbolo + nome. O subtítulo aparece como legenda em telas maiores. */
 import FalconMark from "../falcon/FalconMark.astro";
 import { COMPANY } from "../../config/company.ts";
 
 interface Props {
-  /** Esconde a legenda "de Falcão Peregrino" (rodapé compacto, por exemplo). */
+  /** Esconde a legenda "Tecnologia e Inovação" (rodapé compacto, por exemplo). */
   compact?: boolean;
 }
 
@@ -15,7 +15,7 @@ const { compact = false } = Astro.props;
   <FalconMark class="logo__mark" />
   <span class="logo__text">
     <span class="logo__name">{COMPANY.brandName.toUpperCase()}</span>
-    {!compact && <span class="logo__caption">de Falcão Peregrino</span>}
+    {!compact && <span class="logo__caption">{COMPANY.brandSubtitle}</span>}
   </span>
 </a>
 

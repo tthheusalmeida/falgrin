@@ -1,6 +1,6 @@
 # Falgrin
 
-Site institucional da **Falgrin de Falcão Peregrino**: produtos próprios (HomeLab e Mente Coletiva), serviços de software, IA aplicada e consultoria.
+Site institucional da **Falgrin**: produtos próprios (HomeLab e Mente Coletiva), serviços de software, IA aplicada e consultoria.
 
 **Astro 7, saída 100% estática** (`dist/`), pronta para subir por FTP na Hostinger. Sem framework de UI: CSS próprio com tokens em `rem`, ~10 KB de JavaScript no total e build de ~2 s.
 

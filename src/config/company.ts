@@ -6,7 +6,9 @@
 export const COMPANY = {
   /** Marca exibida no site. */
   brandName: "Falgrin",
-  brandFullName: "Falgrin de Falcão Peregrino",
+  brandFullName: "Falgrin",
+  /** Subtítulo da marca, exibido sob o nome no logotipo e na abertura. */
+  brandSubtitle: "Tecnologia e Inovação",
   legalName: "RAZAO_SOCIAL_DEFAULT",
   tradeName: "NOME_FANTASIA_DEFAULT",
   cnpj: "CNPJ_DEFAULT",
