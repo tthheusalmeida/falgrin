@@ -10,7 +10,6 @@ export const COMPANY = {
   /** Subtítulo da marca, exibido sob o nome no logotipo e na abertura. */
   brandSubtitle: "Tecnologia e Inovação",
   legalName: "Matheus Henrique dos Santos Almeida",
-  tradeName: "NOME_FANTASIA_DEFAULT",
   cnpj: "70.411.378/0001-63",
   address: "Rua Jair Afonso Inácio, 45, Dores, Ouro Preto, MG",
   /** Foro da cláusula de legislação aplicável (definir com orientação jurídica). */

@@ -8,7 +8,7 @@ Cada produto da {{brandName}} tem condições próprias de contratação. Este d
 
 ## 1. Fornecedor
 
-**{{legalName}}** (nome fantasia: {{tradeName}}), CNPJ {{cnpj}}, endereço {{address}}. Contato: {{commercialEmail}}.
+**{{legalName}}**, CNPJ {{cnpj}}, endereço {{address}}. Contato: {{commercialEmail}}.
 
 ## 2. Descrição dos serviços
 

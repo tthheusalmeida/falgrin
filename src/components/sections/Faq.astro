@@ -45,7 +45,7 @@ import { FAQ } from "../../data/faq.ts";
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
-    padding-block: var(--space-4);
+    padding: var(--space-4) var(--space-3);
     cursor: pointer;
     list-style: none;
     font-weight: 600;
@@ -62,9 +62,29 @@ import { FAQ } from "../../data/faq.ts";
     transform: rotate(45deg);
   }
   .faq__item p {
-    padding-block-end: var(--space-5);
+    padding: 0 var(--space-3) var(--space-5);
     max-inline-size: 42rem;
     color: var(--text-muted);
+  }
+
+  /* abre e fecha com altura animada onde o navegador permite; nos demais, abre direto */
+  @supports (interpolate-size: allow-keywords) {
+    .faq__item {
+      interpolate-size: allow-keywords;
+    }
+    .faq__item::details-content {
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        block-size var(--dur) var(--ease-out),
+        opacity var(--dur) var(--ease-out),
+        content-visibility var(--dur) allow-discrete;
+    }
+    .faq__item[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
   }
 
   @media (min-width: 64rem) {
@@ -72,7 +92,7 @@ import { FAQ } from "../../data/faq.ts";
       grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
       gap: var(--space-8);
     }
-    .faq__layout > :first-child {
+    .faq__layout > :global(:first-child) {
       position: sticky;
       inset-block-start: calc(var(--header-h) + var(--space-6));
     }

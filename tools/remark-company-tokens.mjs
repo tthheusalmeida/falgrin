@@ -8,7 +8,6 @@ const TOKENS = {
   brandName: COMPANY.brandName,
   brandFullName: COMPANY.brandFullName,
   legalName: COMPANY.legalName,
-  tradeName: COMPANY.tradeName,
   cnpj: COMPANY.cnpj,
   address: COMPANY.address,
   jurisdiction: COMPANY.jurisdiction,

@@ -8,7 +8,7 @@ Esta política explica como tratamos dados pessoais no **site institucional** da
 
 ## 1. Quem é o controlador
 
-O controlador dos dados tratados neste site é a **{{legalName}}** (nome fantasia: {{tradeName}}), inscrita no CNPJ {{cnpj}}, com endereço em {{address}}.
+O controlador dos dados tratados neste site é a **{{legalName}}**, inscrita no CNPJ {{cnpj}}, com endereço em {{address}}.
 
 Encarregado pelo tratamento de dados pessoais: **{{dataOfficer}}**. Canal de privacidade: {{privacyEmail}}.
 

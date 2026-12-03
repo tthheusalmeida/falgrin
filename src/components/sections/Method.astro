@@ -110,11 +110,16 @@ const pathData = points.reduce((path, point, index) => {
     inline-size: 3rem;
     block-size: 3rem;
     border: 1px solid var(--line-strong);
-    border-radius: 50%;
-    background: var(--black);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: 0.08em;
+    border-radius: var(--radius-md);
+    /* textura de barbas de pena: fios finos e inclinados sobre o fundo */
+    background:
+      repeating-linear-gradient(115deg, transparent 0 0.28rem, rgb(255 255 255 / 0.05) 0.28rem 0.32rem),
+      var(--black);
+    font-family: var(--font-display);
+    font-size: var(--text-md);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
     color: var(--text-muted);
     transition:
       color var(--dur) var(--ease-out),
@@ -124,7 +129,9 @@ const pathData = points.reduce((path, point, index) => {
   }
   .step.is-reached .step__node {
     border-color: var(--gold);
-    background: var(--gold);
+    background:
+      repeating-linear-gradient(115deg, transparent 0 0.28rem, rgb(0 0 0 / 0.14) 0.28rem 0.32rem),
+      var(--gold);
     color: var(--black);
     box-shadow: 0 0 0 0.35rem var(--gold-12);
   }
@@ -135,8 +142,23 @@ const pathData = points.reduce((path, point, index) => {
   }
   .step__name {
     font-size: var(--text-lg);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  /* filete dourado curto sob o nome, como a ponta de uma pena */
+  .step__name::after {
+    content: "";
+    display: block;
+    inline-size: 1.5rem;
+    block-size: 2px;
+    margin-block-start: var(--space-2);
+    background: var(--gold);
+    transform-origin: left;
+    transform: scaleX(0.4);
+    transition: transform var(--dur-slow) var(--ease-out);
+  }
+  .step.is-reached .step__name::after {
+    transform: scaleX(1);
   }
   /* com JS, as etapas começam apagadas e acendem conforme o falcão passa */
   :global(.js) .step:not(.is-reached) .step__body {
@@ -241,6 +263,10 @@ const pathData = points.reduce((path, point, index) => {
     }
     .step__body {
       justify-items: center;
+    }
+    .step__name::after {
+      margin-inline: auto;
+      transform-origin: center;
     }
   }
 </style>

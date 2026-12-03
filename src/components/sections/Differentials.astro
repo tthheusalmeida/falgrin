@@ -65,7 +65,7 @@ import { DIFFERENTIALS, DIFFERENTIALS_HEADING } from "../../data/brand.ts";
       grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
       gap: var(--space-8);
     }
-    .differentials__layout > :first-child {
+    .differentials__layout > :global(:first-child) {
       position: sticky;
       inset-block-start: calc(var(--header-h) + var(--space-6));
     }

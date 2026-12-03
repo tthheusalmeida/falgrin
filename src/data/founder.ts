@@ -11,7 +11,7 @@ export interface Person {
   /** Frase de apresentação, nas palavras da própria pessoa. */
   intro: string;
   facts: readonly { label: string; value: string }[];
-  links: readonly { label: string; href: string }[];
+  links: readonly { label: string; href: string; icon: "globe" | "linkedin" | "github" }[];
   /** `photo` é recortada em círculo; `illustration` aparece inteira. */
   image?: { src: string; alt: string; kind: "photo" | "illustration" };
 }
@@ -22,7 +22,7 @@ export const TEAM: readonly Person[] = [
   {
     id: "matheus",
     name: "Matheus Almeida",
-    role: "Fundador e desenvolvedor",
+    role: "Fundador e Engenheiro de Software",
     intro: "Construo, entrego, opero e monitoro software, com visão de design e negócio.",
     facts: [
       { label: "Experiência", value: "Stilingue, Blip e Convenia" },
@@ -30,11 +30,11 @@ export const TEAM: readonly Person[] = [
       { label: "Certificação", value: "Vue.js Pleno, Certificates.dev" },
     ],
     links: [
-      { label: "Portfólio", href: "https://almeida-matheus.com/" },
-      { label: "LinkedIn", href: "https://www.linkedin.com/in/dev-almeida-matheus/" },
-      { label: "GitHub", href: "https://github.com/tthheusalmeida" },
+      { label: "Portfólio", icon: "globe", href: "https://almeida-matheus.com/" },
+      { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/in/dev-almeida-matheus/" },
+      { label: "GitHub", icon: "github", href: "https://github.com/tthheusalmeida" },
     ],
-    image: { src: "founder/me.webp", alt: "Ilustração de Matheus Almeida, de óculos e fones de ouvido, programando em um notebook.", kind: "illustration" },
+    image: { src: "founder/matheus.jpg", alt: "Matheus Almeida sorrindo, de braços cruzados, com camisa polo azul-marinho.", kind: "photo" },
   },
   {
     id: "gabriela",
@@ -47,8 +47,8 @@ export const TEAM: readonly Person[] = [
       { label: "Formação", value: "Turismo, UFOP" },
     ],
     links: [
-      { label: "Portfólio", href: "https://gabrielaproducoes.com.br/" },
-      { label: "LinkedIn", href: "https://www.linkedin.com/in/gabriela-rodrigues-6bb243160/" },
+      { label: "Portfólio", icon: "globe", href: "https://gabrielaproducoes.com.br/" },
+      { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/in/gabriela-rodrigues-6bb243160/" },
     ],
     image: { src: "founder/gabriela.webp", alt: "Gabriela Rodrigues sorrindo, de blazer.", kind: "photo" },
   },

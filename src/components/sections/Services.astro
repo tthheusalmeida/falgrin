@@ -79,7 +79,7 @@ const proposalHref = (interest: string) => `/?interesse=${encodeURIComponent(int
     grid-template-columns: 2.5rem minmax(0, 1fr) auto;
     gap: var(--space-3);
     align-items: center;
-    padding-block: var(--space-5);
+    padding: var(--space-5) var(--space-3);
     cursor: pointer;
     list-style: none;
   }
@@ -120,7 +120,7 @@ const proposalHref = (interest: string) => `/?interesse=${encodeURIComponent(int
   .row__content {
     display: grid;
     gap: var(--space-5);
-    padding: 0 0 var(--space-6) calc(2.5rem + var(--space-3));
+    padding: 0 var(--space-3) var(--space-6) calc(2.5rem + 2 * var(--space-3));
     justify-items: start;
   }
   .row__heading {
@@ -186,7 +186,7 @@ const proposalHref = (interest: string) => `/?interesse=${encodeURIComponent(int
       grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
       gap: var(--space-8);
     }
-    .services__layout > :first-child {
+    .services__layout > :global(:first-child) {
       position: sticky;
       inset-block-start: calc(var(--header-h) + var(--space-6));
     }

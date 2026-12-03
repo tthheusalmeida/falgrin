@@ -2,7 +2,7 @@
 
 export const HERO = {
   headline: "Seu negócio na frente.",
-  subheadline: "Integramos IA, automações e sistemas ao dia a dia da sua empresa, com engenharia de software por trás.",
+  subheadline: "Criamos sistemas sob medida e usamos IA e automação para tirar o trabalho repetitivo da rotina da sua empresa.",
   primaryCta: { label: "Conheça os produtos", href: "/#produtos" },
   secondaryCta: { label: "Fale sobre seu projeto", href: "/#contato" },
   /** Deixa claro, na primeira dobra, que a empresa constrói tecnologia própria. */
@@ -43,7 +43,7 @@ export interface Differential {
   text: string;
 }
 
-export const DIFFERENTIALS_HEADING = "Por que escolher a Falgrin.";
+export const DIFFERENTIALS_HEADING = "Por que escolher a Falgrin?";
 
 export const DIFFERENTIALS: readonly Differential[] = [
   { title: "Visão estratégica", text: "Entendemos o seu negócio antes de escrever a primeira linha de código." },
