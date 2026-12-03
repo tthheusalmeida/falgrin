@@ -14,7 +14,7 @@ export const FAQ: readonly FaqItem[] = [
   },
   {
     question: "A Falgrin desenvolve sistemas personalizados?",
-    answer: "Sim. Partimos do processo real do seu negócio e entregamos de forma incremental, para validar cedo.",
+    answer: "Sim. Começamos pelo processo real do seu negócio e entregamos em partes, para você validar cedo.",
   },
   {
     question: "É possível contratar apenas consultoria tecnológica?",
@@ -22,15 +22,15 @@ export const FAQ: readonly FaqItem[] = [
   },
   {
     question: "Como funciona o desenvolvimento de um projeto?",
-    answer: "Em cinco etapas: observar, planejar, executar em entregas incrementais, validar e evoluir.",
+    answer: "Em cinco etapas: observar, planejar, executar em entregas curtas, validar e evoluir.",
   },
   {
     question: "Como solicitar uma proposta?",
-    answer: "Pelo formulário ou pelo WhatsApp, descrevendo a necessidade. Entendemos o cenário antes de qualquer proposta.",
+    answer: "Pelo formulário ou pelo WhatsApp, contando o que você precisa. Só fazemos proposta depois de entender o cenário.",
   },
   {
     question: "A Falgrin trabalha com inteligência artificial?",
-    answer: "Sim, onde ela agrega valor: leitura de documentos, resumos e automação. Resultados de IA podem ter imprecisões e devem ser revisados em decisões relevantes.",
+    answer: "Sim, quando ajuda de verdade: leitura de documentos, resumos e automação. A IA pode errar, então revise o resultado antes de decisões importantes.",
   },
   {
     question: "O HomeLab funciona em quais sistemas operacionais?",
@@ -38,7 +38,7 @@ export const FAQ: readonly FaqItem[] = [
   },
   {
     question: "O Mente Coletiva substitui os profissionais responsáveis pela avaliação de riscos?",
-    answer: "Não. É apoio tecnológico: não faz diagnóstico clínico individual nem garante, sozinho, conformidade legal. As decisões continuam com os profissionais responsáveis.",
+    answer: "Não. É uma ferramenta de apoio: não faz diagnóstico clínico individual nem garante, sozinha, conformidade legal. A decisão continua com os profissionais responsáveis.",
   },
   {
     question: "Como funciona a contratação dos produtos?",

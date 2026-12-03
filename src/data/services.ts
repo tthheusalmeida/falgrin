@@ -15,52 +15,52 @@ export interface Service {
   benefits: readonly string[];
 }
 
-export const SERVICES_HEADING = "Além dos produtos, soluções para o seu negócio.";
+export const SERVICES_HEADING = "Além dos produtos, trabalhamos para a sua empresa.";
 
 export const SERVICES: readonly Service[] = [
   {
     id: "software-sob-medida",
     interest: "Desenvolvimento de software",
     title: "Desenvolvimento de software sob medida",
-    summary: "Sistemas e plataformas feitos sob medida para o seu negócio.",
-    problem: "Ferramentas prontas nem sempre acompanham o jeito como o negócio realmente funciona.",
-    solution: "Sistemas desenhados a partir do processo da empresa, entregues de forma incremental.",
-    benefits: ["Aderência ao processo real", "Entregas parciais para validar cedo", "Base preparada para evoluir"],
+    summary: "Sistemas e plataformas desenhados para o seu negócio.",
+    problem: "Ferramentas prontas nem sempre se encaixam no jeito como sua empresa trabalha.",
+    solution: "Sistema criado a partir do seu processo, entregue em partes.",
+    benefits: ["Encaixa no seu processo", "Entregas parciais para validar cedo", "Pronto para crescer"],
   },
   {
     id: "ia-aplicada",
     interest: "Inteligência artificial",
     title: "Inteligência artificial aplicada",
-    summary: "IA para ler documentos, analisar informações e automatizar tarefas.",
-    problem: "Há muita informação em documentos e textos, e pouco tempo para lê-la, organizá-la e usá-la.",
-    solution: "IA aplicada onde agrega valor, com revisão humana e clareza sobre os limites da tecnologia.",
-    benefits: ["Menos trabalho manual em tarefas de leitura", "Informação mais fácil de consultar", "Uso criterioso, sem modismo"],
+    summary: "IA para ler documentos, organizar informações e automatizar tarefas.",
+    problem: "Tem muita informação em documentos e pouco tempo para ler tudo.",
+    solution: "IA nos pontos em que ajuda, sempre com revisão humana e franqueza sobre o que ela não faz bem.",
+    benefits: ["Menos tempo lendo à mão", "Informação mais fácil de achar", "IA só onde faz sentido"],
   },
   {
     id: "automacao",
     interest: "Automação",
     title: "Automação de processos",
-    summary: "Menos trabalho manual, com as tarefas repetitivas automatizadas.",
-    problem: "Rotinas repetitivas ocupam o tempo da equipe e abrem espaço para erros.",
-    solution: "Mapeamento do processo e automação do que se repete, mantendo o controle nas mãos de quem opera.",
-    benefits: ["Tempo da equipe para o que importa", "Menos retrabalho", "Processos mais previsíveis"],
+    summary: "Tarefas repetitivas passam a rodar sozinhas.",
+    problem: "Tarefas repetitivas tomam o tempo da equipe e dão margem a erro.",
+    solution: "Mapeamos o processo e automatizamos o que se repete, com o controle na mão de quem opera.",
+    benefits: ["Equipe livre para o trabalho que exige gente", "Menos retrabalho", "Processos mais previsíveis"],
   },
   {
     id: "arquitetura",
     interest: "Consultoria tecnológica",
     title: "Arquitetura e engenharia de software",
-    summary: "Consultoria técnica e arquitetura para sistemas novos e existentes.",
-    problem: "Sistemas que crescem sem estrutura ficam difíceis de manter, de entender e de evoluir.",
-    solution: "Diagnóstico técnico, definição de arquitetura e melhoria progressiva do que já existe.",
-    benefits: ["Código e infraestrutura mais organizados", "Evolução com menos risco", "Decisões técnicas documentadas"],
+    summary: "Consultoria técnica para sistemas novos e antigos.",
+    problem: "Sistema que cresce sem estrutura fica difícil de entender e de mexer.",
+    solution: "Diagnóstico técnico, arquitetura e melhorias aos poucos no que já existe.",
+    benefits: ["Código e infraestrutura mais organizados", "Mudanças com menos risco", "Decisões técnicas documentadas"],
   },
   {
     id: "integracao",
     interest: "Desenvolvimento de software",
     title: "Integração de sistemas",
-    summary: "APIs que fazem suas ferramentas e bancos de dados conversarem.",
-    problem: "Ferramentas que não conversam entre si obrigam a digitar o mesmo dado várias vezes.",
-    solution: "APIs e integrações que ligam os sistemas e mantêm a informação consistente.",
-    benefits: ["Dados consistentes entre ferramentas", "Menos digitação duplicada", "Visão mais integrada da operação"],
+    summary: "APIs para suas ferramentas e bancos de dados trocarem informação.",
+    problem: "Quando as ferramentas não se falam, alguém digita o mesmo dado duas vezes.",
+    solution: "Integrações que ligam os sistemas e mantêm a informação igual em todos.",
+    benefits: ["Dados iguais em todas as ferramentas", "Fim da digitação duplicada", "Visão única da operação"],
   },
 ];

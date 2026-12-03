@@ -18,8 +18,8 @@ export interface Person {
   image?: { src: string; alt: string; kind: "photo" | "illustration" };
 }
 
-export const TEAM_HEADING = "Duas pessoas, uma só empresa.";
-export const TEAM_LEDE = "Tecnologia, criação e negócios andam juntos na Falgrin.";
+export const TEAM_HEADING = "Quem está por trás.";
+export const TEAM_LEDE = "Aqui, quem desenvolve e quem cuida do negócio trabalham lado a lado.";
 
 export const TEAM: readonly Person[] = [
   {

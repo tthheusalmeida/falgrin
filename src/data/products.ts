@@ -42,9 +42,9 @@ export const PRODUCTS: readonly Product[] = [
     status: "launching",
     statusLabel: "Lançamento em breve",
     accent: "#22D3EE",
-    headline: "Transforme conteúdo em conhecimento.",
+    headline: "Vídeo, aula e PDF viram resumo para estudar.",
     description:
-      "Aplicativo desktop que usa inteligência artificial para transformar vídeos, aulas e PDFs em resumos e uma biblioteca de estudo organizada.",
+      "Aplicativo para desktop que usa IA para resumir vídeos, aulas e PDFs e guardar tudo numa biblioteca de estudo.",
     url: "HOMELAB_URL_DEFAULT",
     ctaLabel: "Conheça o HomeLab",
     features: [
@@ -86,9 +86,9 @@ export const PRODUCTS: readonly Product[] = [
     status: "beta",
     statusLabel: "Versão beta",
     accent: "#0AA652",
-    headline: "Ambientes de trabalho mais saudáveis, com dados.",
+    headline: "Veja os riscos psicossociais da sua empresa em números.",
     description:
-      "Plataforma que apoia consultorias e empresas na avaliação de fatores psicossociais no trabalho e na gestão de riscos ocupacionais (NR-1).",
+      "Plataforma para consultorias e empresas avaliarem fatores psicossociais no trabalho e acompanharem os riscos ocupacionais (NR-1).",
     url: "MENTE_COLETIVA_URL_DEFAULT",
     ctaLabel: "Conheça o Mente Coletiva",
     features: [
