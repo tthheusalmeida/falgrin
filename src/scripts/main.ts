@@ -6,8 +6,10 @@ import { initBackToTop } from "./back-to-top.ts";
 import { initHeroParallax } from "./hero.ts";
 import { initFlightPath } from "./flight-path.ts";
 import { initMediaTabs } from "./media-tabs.ts";
+import { initSelects } from "./select.ts";
 import { initContactForm } from "./contact-form.ts";
 
+initSelects();
 initContactForm();
 initMediaTabs();
 initFlightPath();

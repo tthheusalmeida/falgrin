@@ -1,6 +1,8 @@
 ---
 /** Rodapé institucional em colunas, com a identificação legal da empresa (dados pendentes aparecem como *_DEFAULT). */
 import Logo from "../ui/Logo.astro";
+import Icon from "../ui/Icon.astro";
+import SocialLink from "../ui/SocialLink.astro";
 import { COMPANY, CONTACT, SOCIAL } from "../../config/company.ts";
 import { FOOTER_LEGAL } from "../../data/navigation.ts";
 import { PRODUCTS } from "../../data/products.ts";
@@ -16,10 +18,9 @@ const institutional = [
   { label: "Contato", href: "/#contato" },
 ];
 
-const socials = [
-  { label: "LinkedIn", href: SOCIAL.linkedin },
-  { label: "Instagram", href: SOCIAL.instagram },
-  { label: "GitHub", href: SOCIAL.github },
+const socials: { label: string; icon: "linkedin" | "instagram"; href: string }[] = [
+  { label: "LinkedIn", icon: "linkedin" as const, href: SOCIAL.linkedin },
+  { label: "Instagram", icon: "instagram" as const, href: SOCIAL.instagram },
 ].filter((social) => !isPlaceholder(social.href));
 ---
 
@@ -65,22 +66,24 @@ const socials = [
     <div class="footer__col">
       <h2 class="footer__title">Contato</h2>
       <ul>
-        <li><a href={`mailto:${CONTACT.commercialEmail}`}>{CONTACT.commercialEmail}</a></li>
-        <li><a href={buildWhatsAppUrl(CONTACT.whatsapp)} target="_blank" rel="noopener noreferrer">WhatsApp {CONTACT.whatsappDisplay}</a></li>
+        <li class="footer__channel"><Icon name="mail" size={1.5} /><a href={`mailto:${CONTACT.commercialEmail}`}>{CONTACT.commercialEmail}</a></li>
+        <li class="footer__channel"><Icon name="whatsapp" size={1.5} /><a href={buildWhatsAppUrl(CONTACT.whatsapp)} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${CONTACT.whatsappDisplay}`}>{CONTACT.whatsappDisplay}</a></li>
         <li class="footer__muted">{COMPANY.address}</li>
-        {
-          socials.map((social) => (
-            <li><a href={social.href} target="_blank" rel="noopener noreferrer">{social.label}</a></li>
-          ))
-        }
       </ul>
+      {
+        socials.length > 0 && (
+          <ul class="footer__socials" aria-label="Redes sociais">
+            {socials.map((social) => <li><SocialLink href={social.href} icon={social.icon} label={social.label} /></li>)}
+          </ul>
+        )
+      }
     </div>
   </div>
 
   <div class="footer__legal container">
     <p>© {year} {COMPANY.brandFullName}. Todos os direitos reservados.</p>
     <p class="footer__muted">
-      <span>{COMPANY.legalName}</span> · <span>Nome fantasia: {COMPANY.tradeName}</span> · <span>CNPJ: {COMPANY.cnpj}</span>
+      <span>{COMPANY.legalName}</span> · <span>CNPJ: {COMPANY.cnpj}</span>
     </p>
   </div>
 </footer>
@@ -128,6 +131,20 @@ const socials = [
   .footer__col a:hover {
     color: var(--gold);
   }
+  .footer__channel {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .footer__channel :global(.icon) {
+    color: var(--gold);
+  }
+  .footer__socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block-start: var(--space-4);
+  }
   .footer__muted {
     color: var(--text-muted);
   }
@@ -147,7 +164,7 @@ const socials = [
   }
   @media (min-width: 64rem) {
     .footer__inner {
-      grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr));
+      grid-template-columns: 1.2fr repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr);
     }
     .footer__brand {
       grid-column: auto;

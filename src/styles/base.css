@@ -18,6 +18,12 @@ html {
   }
 }
 
+/* barras de rolagem na cor de destaque (dourado) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) var(--surface);
+}
+
 body {
   margin: 0;
   min-block-size: 100vh;

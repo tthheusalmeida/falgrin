@@ -1,0 +1,47 @@
+---
+/**
+ * Link de rede social só com o ícone (rótulo para leitores de tela), na moldura de pena do site.
+ * Os ícones de marca ficam em ui/Icon.astro.
+ */
+import Icon from "./Icon.astro";
+import Tooltip from "./Tooltip.astro";
+import type { IconName } from "./Icon.astro";
+
+interface Props {
+  href: string;
+  icon: IconName;
+  /** Nome do destino, ex.: "LinkedIn de Matheus Almeida". */
+  label: string;
+}
+
+const { href, icon, label } = Astro.props;
+---
+
+<Tooltip text={label}>
+  <a class="social" href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} (abre em nova aba)`}>
+    <Icon name={icon} size={1.25} />
+  </a>
+</Tooltip>
+
+<style>
+  .social {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border: 1px solid var(--gold-35);
+    border-radius: var(--radius-md);
+    color: var(--gold);
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
+  }
+  .social:hover {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: var(--black);
+    transform: translateY(-0.125rem);
+  }
+</style>

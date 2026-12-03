@@ -25,11 +25,11 @@ const whatsappHref = buildWhatsAppUrl(CONTACT.whatsapp, CONTACT.whatsappGreeting
 
       <ul class="contact__channels" data-reveal="rise" style="--reveal-index:2">
         <li>
-          <Icon name="whatsapp" size={1.25} />
-          <a href={whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp {CONTACT.whatsappDisplay}</a>
+          <Icon name="whatsapp" size={1.5} />
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${CONTACT.whatsappDisplay}`}>{CONTACT.whatsappDisplay}</a>
         </li>
         <li>
-          <Icon name="mail" size={1.25} />
+          <Icon name="mail" size={1.5} />
           <a href={`mailto:${CONTACT.commercialEmail}`}>{CONTACT.commercialEmail}</a>
         </li>
       </ul>

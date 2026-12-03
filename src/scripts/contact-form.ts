@@ -131,7 +131,10 @@ function setText(scope: HTMLElement, selector: string, text: string): void {
 function prefillInterest(form: HTMLFormElement): void {
   const wanted = new URLSearchParams(window.location.search).get("interesse");
   const select = form.elements.namedItem("interest") as HTMLSelectElement | null;
-  if (wanted && select && (INTEREST_OPTIONS as readonly string[]).includes(wanted)) select.value = wanted;
+  if (wanted && select && (INTEREST_OPTIONS as readonly string[]).includes(wanted)) {
+    select.value = wanted;
+    select.dispatchEvent(new Event("change", { bubbles: true })); // atualiza o seletor personalizado
+  }
 }
 
 function updateCounter(form: HTMLFormElement): void {

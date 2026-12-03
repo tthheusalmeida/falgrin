@@ -8,7 +8,7 @@ const href = buildWhatsAppUrl(CONTACT.whatsapp, CONTACT.whatsappGreeting);
 ---
 
 <a class="fab" href={href} target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp (abre em nova aba)">
-  <Icon name="whatsapp" size={1.6} />
+  <Icon name="whatsapp" size={1.5} />
 </a>
 
 <style>
@@ -19,16 +19,16 @@ const href = buildWhatsAppUrl(CONTACT.whatsapp, CONTACT.whatsappGreeting);
     z-index: var(--z-top);
     display: grid;
     place-items: center;
-    inline-size: 3.25rem;
-    block-size: 3.25rem;
-    border-radius: 50%;
+    inline-size: 3rem;
+    block-size: 3rem;
+    border-radius: var(--radius-md);
     background: var(--gold);
     color: var(--black);
     box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.5);
     transition: transform var(--dur) var(--ease-out);
   }
   .fab:hover {
-    transform: translateY(-0.2rem) scale(1.04);
+    transform: translateY(-0.15rem);
   }
   @media (max-width: 47.99rem) {
     .fab {

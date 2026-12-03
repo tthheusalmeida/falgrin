@@ -4,29 +4,32 @@
  * e, perto do fim, o botão se preenche de dourado. A lógica fica em scripts/back-to-top.ts.
  */
 import Icon from "../ui/Icon.astro";
+
+/** Contorno em formato de pena (cantos opostos quase retos, os outros arredondados), o mesmo do botão de WhatsApp. */
+const OUTLINE = "M4.7 1.5H34.5A12 12 0 0 1 46.5 13.5V43.3A3.2 3.2 0 0 1 43.3 46.5H13.5A12 12 0 0 1 1.5 34.5V4.7A3.2 3.2 0 0 1 4.7 1.5Z";
 ---
 
 <button class="top" type="button" data-back-to-top aria-label="Voltar ao topo" tabindex="-1">
-  <svg class="top__ring" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
-    <circle class="top__track" cx="22" cy="22" r="20"></circle>
-    <circle class="top__progress" data-progress-ring cx="22" cy="22" r="20"></circle>
+  <svg class="top__ring" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+    <path class="top__track" d={OUTLINE} pathLength="100"></path>
+    <path class="top__progress" data-progress-ring d={OUTLINE} pathLength="100"></path>
   </svg>
-  <Icon name="chevron-up" size={1.1} class="top__icon" />
+  <Icon name="chevron-up" size={1.5} class="top__icon" />
 </button>
 
 <style>
   .top {
     position: fixed;
-    inset-block-end: 5.5rem;
-    inset-inline-end: 1.75rem;
+    inset-block-end: 5.25rem;
+    inset-inline-end: 1.5rem;
     z-index: var(--z-top);
     display: grid;
     place-items: center;
-    inline-size: 2.75rem;
-    block-size: 2.75rem;
+    inline-size: 3rem;
+    block-size: 3rem;
     padding: 0;
     border: 0;
-    border-radius: 50%;
+    border-radius: var(--radius-md);
     background: var(--graphite);
     color: var(--gold);
     box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.5);
@@ -60,19 +63,19 @@ import Icon from "../ui/Icon.astro";
     inset: 0;
     inline-size: 100%;
     block-size: 100%;
-    transform: rotate(-90deg);
+    overflow: visible;
   }
   .top__track,
   .top__progress {
     fill: none;
-    stroke-width: 3;
+    stroke-width: 2.5;
   }
   .top__track {
     stroke: var(--line-strong);
   }
   .top__progress {
     stroke: var(--gold);
-    stroke-linecap: round;
+    stroke-linecap: butt;
     transition:
       stroke-dashoffset 0.15s linear,
       stroke var(--dur) var(--ease-out);
@@ -87,7 +90,7 @@ import Icon from "../ui/Icon.astro";
   @media (max-width: 47.99rem) {
     .top {
       inset-inline-end: 1rem;
-      inset-block-end: 5rem;
+      inset-block-end: 4.75rem;
     }
   }
 </style>

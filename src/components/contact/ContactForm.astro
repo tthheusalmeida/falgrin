@@ -35,7 +35,7 @@ import { INTEREST_OPTIONS, MESSAGE_LIMITS } from "../../lib/contact-form.ts";
 
     <div class="field field--full">
       <label for="cf-interest">Tipo de interesse</label>
-      <select id="cf-interest" name="interest" required aria-describedby="cf-interest-error">
+      <select id="cf-interest" name="interest" data-custom-select required aria-describedby="cf-interest-error">
         <option value="" selected disabled>Escolha uma opção</option>
         {INTEREST_OPTIONS.map((option) => <option value={option}>{option}</option>)}
       </select>
