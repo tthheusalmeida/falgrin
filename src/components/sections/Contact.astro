@@ -82,6 +82,15 @@ const whatsappHref = buildWhatsAppUrl(CONTACT.whatsapp, CONTACT.whatsappGreeting
       color var(--dur-fast) var(--ease-out),
       border-color var(--dur-fast) var(--ease-out);
   }
+  .contact__channels a {
+    position: relative;
+  }
+  /* toque: aumenta a área de acerto sem mexer no sublinhado */
+  .contact__channels a::after {
+    content: "";
+    position: absolute;
+    inset: -0.8rem -0.5rem;
+  }
   .contact__channels a:hover {
     color: var(--gold);
     border-color: var(--gold);

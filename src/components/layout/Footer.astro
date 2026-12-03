@@ -131,6 +131,19 @@ const socials: { label: string; icon: "linkedin" | "instagram"; href: string }[]
   .footer__col a:hover {
     color: var(--gold);
   }
+  /* toque: área de acerto de pelo menos 44px, sem mudar o visual no desktop */
+  @media (pointer: coarse) {
+    .footer__col ul {
+      gap: 0;
+    }
+    .footer__col a {
+      display: inline-block;
+      padding-block: 0.8rem;
+    }
+    .footer__muted {
+      padding-block: 0.4rem;
+    }
+  }
   .footer__channel {
     display: flex;
     align-items: center;

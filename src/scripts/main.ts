@@ -9,6 +9,7 @@ import { initMediaTabs } from "./media-tabs.ts";
 import { initSelects } from "./select.ts";
 import { initContactForm } from "./contact-form.ts";
 import { initAnchors } from "./anchors.ts";
+import { initFab } from "./fab.ts";
 
 initSelects();
 initContactForm();
@@ -16,6 +17,7 @@ initMediaTabs();
 initFlightPath();
 initHeader();
 initAnchors();
+initFab();
 initHeroParallax();
 initBackToTop();
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) initText();

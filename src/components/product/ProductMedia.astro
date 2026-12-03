@@ -189,6 +189,12 @@ const hasTabs = items.length > 1;
     backdrop-filter: blur(0.5rem);
     color: var(--text-strong);
   }
+  @media (pointer: coarse) {
+    .shot__toggle {
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+    }
+  }
   .shot__toggle::before,
   .shot__toggle::after {
     content: "";

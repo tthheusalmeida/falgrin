@@ -206,6 +206,15 @@ import { resolveAsset } from "../../lib/assets.ts";
       gap: var(--space-4);
     }
   }
+  /* telas bem estreitas (320px): a foto passa para cima do texto, que senão ficaria espremido */
+  @media (max-width: 25rem) {
+    .person {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .person__figure {
+      inline-size: 6.5rem;
+    }
+  }
   @media (min-width: 48rem) {
     .person {
       grid-template-columns: 9rem minmax(0, 1fr);

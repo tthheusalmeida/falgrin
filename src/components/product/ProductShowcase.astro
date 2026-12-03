@@ -81,6 +81,7 @@ const siteReady = !isPlaceholder(product.url);
   }
   .showcase__layout {
     display: grid;
+    grid-template-columns: minmax(0, 1fr); /* sem isso o conteúdo mais largo (abas, texto longo) alarga a coluna no celular */
     gap: var(--space-7);
     align-items: center;
   }

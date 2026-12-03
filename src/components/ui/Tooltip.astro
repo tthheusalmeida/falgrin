@@ -49,6 +49,12 @@ const { text } = Astro.props;
     visibility: visible;
     transform: translate(-50%, 0);
   }
+  /* sem mouse a dica não existe (o toque a deixaria presa) e o balão invisível alargaria a página no celular */
+  @media (hover: none) {
+    .tip__bubble {
+      display: none;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .tip__bubble {
       transition: none;

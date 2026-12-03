@@ -7,7 +7,7 @@ import { buildWhatsAppUrl } from "../../lib/whatsapp.ts";
 const href = buildWhatsAppUrl(CONTACT.whatsapp, CONTACT.whatsappGreeting);
 ---
 
-<a class="fab" href={href} target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp (abre em nova aba)">
+<a class="fab" data-whatsapp-fab href={href} target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp (abre em nova aba)">
   <Icon name="whatsapp" size={1.5} />
 </a>
 
@@ -30,10 +30,25 @@ const href = buildWhatsAppUrl(CONTACT.whatsapp, CONTACT.whatsappGreeting);
   .fab:hover {
     transform: translateY(-0.15rem);
   }
+  /* some enquanto o formulário de contato está na tela: ali já há WhatsApp e o botão cobriria os campos */
+  .fab[data-away] {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(0.65rem);
+  }
+  .fab {
+    transition:
+      transform var(--dur) var(--ease-out),
+      opacity var(--dur) var(--ease-out),
+      visibility var(--dur);
+  }
   @media (max-width: 47.99rem) {
     .fab {
-      inset-inline-end: 0.9rem;
-      inset-block-end: 1rem;
+      inset-inline-end: max(0.9rem, env(safe-area-inset-right));
+      inset-block-end: max(1rem, env(safe-area-inset-bottom));
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
     }
   }
 </style>
