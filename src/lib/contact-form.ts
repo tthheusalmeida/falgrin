@@ -4,6 +4,7 @@
  */
 export const INTEREST_OPTIONS = [
   "Desenvolvimento de software",
+  "Landing page",
   "Inteligência artificial",
   "Automação",
   "Consultoria tecnológica",

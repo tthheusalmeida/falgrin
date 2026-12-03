@@ -10,7 +10,7 @@ export interface FaqItem {
 export const FAQ: readonly FaqItem[] = [
   {
     question: "Quais soluções a Falgrin desenvolve?",
-    answer: "Produtos próprios (HomeLab e Mente Coletiva) e, para empresas, sistemas, automações, integrações, IA ligada à rotina de trabalho e consultoria de arquitetura.",
+    answer: "Produtos próprios (HomeLab e Mente Coletiva) e, para empresas, sistemas, landing pages, automações, integrações, IA ligada à rotina de trabalho e consultoria de arquitetura.",
   },
   {
     question: "A Falgrin desenvolve sistemas personalizados?",

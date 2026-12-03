@@ -28,6 +28,15 @@ export const SERVICES: readonly Service[] = [
     benefits: ["Encaixa no seu fluxo", "Entregas parciais para validar cedo", "Pronto para crescer"],
   },
   {
+    id: "landing-pages",
+    interest: "Landing page",
+    title: "Landing pages",
+    summary: "Páginas de apresentação e captação, rápidas e feitas sob medida.",
+    problem: "Uma página genérica não explica bem o que você vende e perde quem chega interessado.",
+    solution: "Página única, desenhada para a sua oferta, leve no celular e preparada para buscadores e redes sociais.",
+    benefits: ["Mensagem direta para a sua oferta", "Carrega rápido em qualquer aparelho", "Pronta para aparecer em buscas e compartilhamentos"],
+  },
+  {
     id: "ia-aplicada",
     interest: "Inteligência artificial",
     title: "IA integrada aos processos",
