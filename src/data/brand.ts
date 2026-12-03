@@ -1,9 +1,8 @@
 /** Textos de marca: hero, valores, diferenciais e metodologia. Conteúdo separado da apresentação. */
 
 export const HERO = {
-  eyebrow: "Falcão-peregrino · engenharia de software",
-  headline: "Software feito com calma, entregue com firmeza.",
-  subheadline: "Criamos produtos próprios e sistemas sob medida, com IA e automação quando fazem sentido.",
+  headline: "Software que coloca o seu negócio na frente.",
+  subheadline: "Desenvolvemos produtos digitais, sistemas sob medida, inteligência artificial e automação para empresas.",
   primaryCta: { label: "Conheça nossas soluções", href: "/#produtos" },
   secondaryCta: { label: "Fale sobre seu projeto", href: "/#contato" },
   /** Deixa claro, na primeira dobra, que a empresa constrói tecnologia própria. */
@@ -11,9 +10,9 @@ export const HERO = {
 } as const;
 
 export const ABOUT = {
-  heading: "Somos uma empresa pequena que constrói software.",
+  heading: "Engenharia de software com produto próprio e projeto sob medida.",
   paragraphs: [
-    "A Falgrin tem dois produtos próprios, o HomeLab e o Mente Coletiva. A mesma equipe também faz software sob medida, IA e automação para outras empresas.",
+    "A Falgrin desenvolve produtos como o HomeLab e o Mente Coletiva e aplica a mesma engenharia em sistemas sob medida, inteligência artificial e automação para empresas.",
   ],
 } as const;
 
@@ -44,15 +43,15 @@ export interface Differential {
   text: string;
 }
 
-export const DIFFERENTIALS_HEADING = "Como a gente trabalha.";
+export const DIFFERENTIALS_HEADING = "Por que escolher a Falgrin.";
 
 export const DIFFERENTIALS: readonly Differential[] = [
-  { title: "Problema primeiro", text: "Entendemos o que você precisa antes de falar em tecnologia." },
-  { title: "Foco no que é útil", text: "Construímos o que vai ser usado, não o que só fica bonito na proposta." },
-  { title: "Entregas curtas", text: "Você vê o sistema funcionando aos poucos e pode corrigir o rumo cedo." },
-  { title: "Código que dá para manter", text: "Estrutura organizada, para o sistema crescer sem virar um emaranhado." },
-  { title: "IA só onde ajuda", text: "Se uma regra simples resolve, usamos a regra simples." },
-  { title: "Conversa direta", text: "Você fala com quem desenvolve, do começo ao fim do projeto." },
+  { title: "Visão estratégica", text: "Entendemos o seu negócio antes de escrever a primeira linha de código." },
+  { title: "Foco em resultado", text: "Cada funcionalidade existe para ser usada e melhorar a sua operação." },
+  { title: "Entregas contínuas", text: "Você acompanha o sistema funcionando e valida cada etapa." },
+  { title: "Arquitetura sólida", text: "Estrutura organizada e preparada para crescer com a sua empresa." },
+  { title: "IA com critério", text: "Aplicamos inteligência artificial onde ela melhora o processo." },
+  { title: "Atendimento direto", text: "Você conversa com quem desenvolve, durante todo o projeto." },
 ];
 
 export interface MethodStep {
@@ -63,20 +62,20 @@ export interface MethodStep {
 }
 
 export const METHOD = {
-  heading: "Do primeiro contato ao sistema no ar.",
-  intro: "Seguimos cinco passos, inspirados na caça do falcão: observar, planejar, executar, validar e evoluir.",
+  heading: "Um processo claro, com validação em cada etapa.",
+  intro: "Nosso processo segue a lógica do falcão: enxergar o cenário, escolher o momento certo e agir com precisão.",
   steps: [
     { id: "observar", name: "Observar", falconTrait: "A visão de longe", text: "Entender como o negócio funciona e onde estão os problemas." },
     { id: "planejar", name: "Planejar", falconTrait: "A rota", text: "Combinar objetivos e requisitos e desenhar a arquitetura." },
-    { id: "executar", name: "Executar", falconTrait: "O mergulho", text: "Desenvolver em entregas pequenas, que já podem ser testadas." },
+    { id: "executar", name: "Executar", falconTrait: "O mergulho", text: "Desenvolver em entregas curtas, que já podem ser testadas." },
     { id: "validar", name: "Validar", falconTrait: "O ponto de contato", text: "Testar com você e conferir se o resultado atende ao combinado." },
     { id: "evoluir", name: "Evoluir", falconTrait: "O voo contínuo", text: "Acompanhar o uso, corrigir o que falhar e seguir melhorando." },
   ] satisfies readonly MethodStep[],
 } as const;
 
 export const CTA_BAND = {
-  heading: "Conte o que você precisa.",
-  text: "Se você tem um sistema para criar, um processo para automatizar ou só uma dúvida, escreva. A conversa não custa nada.",
+  heading: "Vamos conversar sobre o seu projeto.",
+  text: "Tem um sistema para criar, um processo para automatizar ou uma ideia para validar? Fale com a gente e receba uma proposta.",
   primary: { label: "Solicitar uma proposta", href: "/#contato" },
   secondary: { label: "Chamar no WhatsApp", kind: "whatsapp" },
 } as const;

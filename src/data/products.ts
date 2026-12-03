@@ -56,7 +56,7 @@ export const PRODUCTS: readonly Product[] = [
     media: [
       {
         id: "nova-tarefa",
-        label: "Do link ao resumo",
+        label: "Resumo de uma aula",
         image: "homelab/nova-tarefa.jpg",
         video: "/media/homelab/nova-tarefa.mp4",
         alt: "Tela do HomeLab criando uma tarefa: o link da aula é colado e o app baixa, transcreve e resume.",

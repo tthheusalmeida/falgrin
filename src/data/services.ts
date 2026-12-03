@@ -15,7 +15,7 @@ export interface Service {
   benefits: readonly string[];
 }
 
-export const SERVICES_HEADING = "Além dos produtos, trabalhamos para a sua empresa.";
+export const SERVICES_HEADING = "Tecnologia sob medida para a sua empresa.";
 
 export const SERVICES: readonly Service[] = [
   {

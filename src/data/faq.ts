@@ -22,7 +22,7 @@ export const FAQ: readonly FaqItem[] = [
   },
   {
     question: "Como funciona o desenvolvimento de um projeto?",
-    answer: "Em cinco etapas: observar, planejar, executar em entregas curtas, validar e evoluir.",
+    answer: "Observamos o cenário, planejamos, executamos em entregas curtas, validamos com você e seguimos evoluindo o sistema.",
   },
   {
     question: "Como solicitar uma proposta?",
