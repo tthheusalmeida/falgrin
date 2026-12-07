@@ -10,7 +10,7 @@ import Icon from "../ui/Icon.astro";
 import StatusBadge from "./StatusBadge.astro";
 import ProductMedia from "./ProductMedia.astro";
 import { resolveAsset } from "../../lib/assets.ts";
-import { isPlaceholder } from "../../lib/placeholder.ts";
+import { isUnset } from "../../lib/placeholder.ts";
 import type { Product } from "../../data/products.ts";
 
 interface Props {
@@ -21,7 +21,7 @@ interface Props {
 import { productAnchor } from "../../lib/anchors.ts";
 
 const { product, reverse = false } = Astro.props;
-const siteReady = !isPlaceholder(product.url);
+const siteReady = !isUnset(product.url);
 ---
 
 <article id={productAnchor(product.slug)} class:list={["showcase", { "showcase--reverse": reverse }]} style={`--accent:${product.accent}`} aria-labelledby={`produto-${product.slug}`}>

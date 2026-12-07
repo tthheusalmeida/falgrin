@@ -24,7 +24,7 @@ export interface Product {
   accent: string;
   headline: string;
   description: string;
-  /** Site próprio do produto: o botão da home leva para lá (`*_URL_DEFAULT` enquanto não existir). */
+  /** Site próprio do produto: o botão da home leva para lá (vazio enquanto não existir: botão desativado e "site em breve" no rodapé). */
   url: string;
   ctaLabel: string;
   /** Quatro destaques curtos; o detalhe fica no site do produto. */
@@ -45,7 +45,7 @@ export const PRODUCTS: readonly Product[] = [
     headline: "Vídeo, aula e PDF viram resumo para estudar.",
     description:
       "Aplicativo para desktop que usa IA para resumir vídeos, aulas e PDFs e guardar tudo numa biblioteca de estudo.",
-    url: "HOMELAB_URL_DEFAULT",
+    url: "",
     ctaLabel: "Conheça o HomeLab",
     features: [
       "Transcrição de aulas, feita no seu computador",
@@ -89,7 +89,7 @@ export const PRODUCTS: readonly Product[] = [
     headline: "Veja os riscos psicossociais da sua empresa em números.",
     description:
       "Plataforma para consultorias e empresas avaliarem fatores psicossociais no trabalho e acompanharem os riscos ocupacionais (NR-1).",
-    url: "MENTE_COLETIVA_URL_DEFAULT",
+    url: "",
     ctaLabel: "Conheça o Mente Coletiva",
     features: [
       "Questionários organizacionais",

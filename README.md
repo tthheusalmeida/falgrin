@@ -31,7 +31,7 @@ npm run icons:build      # favicon, apple-touch e imagem de compartilhamento (Op
 | Documentos legais (Markdown, com `{{tokens}}` da empresa) | `src/content/legal/*.md` |
 | Cores, fontes, espaços, curvas de movimento | `src/styles/tokens.css` |
 
-**Regra dos dados pendentes:** tudo que ainda não existe vale `<NOME>_DEFAULT` e aparece assim, visível, no site. `npm run company:check` lista as pendências e falha enquanto houver alguma.
+**Regra dos dados pendentes:** o que ainda não existe e é obrigatório vale `<NOME>_DEFAULT` e aparece assim no site (`npm run company:check` falha enquanto houver). O que é opcional (redes sociais, URLs dos produtos) fica vazio (`""`) e não é exibido. Itens retirados de propósito estão em `docs/pendencias.md`.
 
 ## Estrutura
 

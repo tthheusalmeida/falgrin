@@ -13,7 +13,7 @@ export const COMPANY = {
   cnpj: "70.411.378/0001-63",
   address: "Rua Jair Afonso Inácio, 45, Dores, Ouro Preto, MG",
   /** Foro da cláusula de legislação aplicável (definir com orientação jurídica). */
-  jurisdiction: "FORO_DEFAULT",
+  jurisdiction: "Ouro Preto, MG",
   /** Encarregado de dados (LGPD, art. 41): nome e canal. */
   dataOfficer: "Matheus Henrique dos Santos Almeida, falgrin.company@gmail.com",
   foundedYear: 2026,
@@ -28,9 +28,9 @@ export const CONTACT = {
   whatsappGreeting: "Olá! Vim pelo site da Falgrin e gostaria de conversar sobre um projeto.",
 } as const;
 
-/** Redes oficiais. Só aparecem no rodapé as que já tiverem endereço definido. */
+/** Redes oficiais. Vazio = a empresa ainda não tem: não aparece no rodapé nem nos dados estruturados. */
 export const SOCIAL = {
-  linkedin: "LINKEDIN_EMPRESA_URL_DEFAULT",
-  instagram: "INSTAGRAM_URL_DEFAULT",
+  linkedin: "",
+  instagram: "",
   github: "https://github.com/tthheusalmeida",
 } as const;

@@ -5,7 +5,7 @@ O site é estático: o que vai para o servidor é o conteúdo da pasta `dist/`. 
 ## 1. Antes de gerar
 
 1. Preencha os dados em `src/config/company.ts` e as URLs em `src/data/products.ts`.
-2. Preencha os campos `*_DEFAULT` dos Termos de Serviço (`src/content/legal/termos-de-servico.md`).
+2. Revise as pendências em `docs/pendencias.md` (Termos de Serviço, redes sociais e URLs dos produtos).
 3. Tenha os textos legais revisados por profissional habilitado e remova o aviso de "modelo" (`src/layouts/LegalLayout.astro`) só depois disso.
 4. Rode `npm run company:check`: precisa dizer "Nenhuma pendência".
 

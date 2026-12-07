@@ -17,3 +17,8 @@ export function findPlaceholders(source: unknown, path = ""): string[] {
   }
   return [];
 }
+
+/** Pendente (`*_DEFAULT`) ou deixado vazio de propósito: nos dois casos a interface não mostra o dado. */
+export function isUnset(value: unknown): boolean {
+  return value === undefined || value === null || (typeof value === "string" && value.trim() === "") || isPlaceholder(value);
+}

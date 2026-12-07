@@ -6,7 +6,7 @@ import SocialLink from "../ui/SocialLink.astro";
 import { COMPANY, CONTACT, SOCIAL } from "../../config/company.ts";
 import { FOOTER_LEGAL } from "../../data/navigation.ts";
 import { PRODUCTS } from "../../data/products.ts";
-import { isPlaceholder } from "../../lib/placeholder.ts";
+import { isUnset } from "../../lib/placeholder.ts";
 import { buildWhatsAppUrl } from "../../lib/whatsapp.ts";
 
 const year = new Date().getFullYear();
@@ -21,7 +21,7 @@ const institutional = [
 const socials: { label: string; icon: "linkedin" | "instagram"; href: string }[] = [
   { label: "LinkedIn", icon: "linkedin" as const, href: SOCIAL.linkedin },
   { label: "Instagram", icon: "instagram" as const, href: SOCIAL.instagram },
-].filter((social) => !isPlaceholder(social.href));
+].filter((social) => !isUnset(social.href));
 ---
 
 <footer class="footer">
@@ -44,7 +44,7 @@ const socials: { label: string; icon: "linkedin" | "instagram"; href: string }[]
         {
           PRODUCTS.map((product) => (
             <li>
-              {isPlaceholder(product.url) ? (
+              {isUnset(product.url) ? (
                 <span class="footer__muted">{product.name} (site em breve)</span>
               ) : (
                 <a href={product.url} target="_blank" rel="noopener noreferrer">{product.name}<span class="visually-hidden"> (abre em nova aba)</span></a>

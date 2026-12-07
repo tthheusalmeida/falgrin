@@ -18,7 +18,7 @@ import Backdrop from "../components/experience/Backdrop.astro";
 import Preloader from "../components/experience/Preloader.astro";
 import { COMPANY, CONTACT, SOCIAL } from "../config/company.ts";
 import { SITE } from "../config/site.ts";
-import { isPlaceholder } from "../lib/placeholder.ts";
+import { isUnset } from "../lib/placeholder.ts";
 import { serializeSchema, webSiteSchema } from "../lib/seo.ts";
 
 interface Props {
@@ -42,7 +42,7 @@ const imageUrl = new URL(image, Astro.site).href;
 const home = new URL("/", Astro.site).href;
 const isHome = Astro.url.pathname === "/";
 
-const sameAs = [SOCIAL.linkedin, SOCIAL.instagram, SOCIAL.github].filter((url) => !isPlaceholder(url));
+const sameAs = [SOCIAL.linkedin, SOCIAL.instagram, SOCIAL.github].filter((url) => !isUnset(url));
 const organization = {
   "@context": "https://schema.org",
   "@type": "Organization",

@@ -1,10 +1,10 @@
 ---
 title: Termos de Serviço dos produtos
-description: Estrutura dos termos de contratação do HomeLab e do Mente Coletiva, com campos editáveis para preços, planos e condições comerciais.
+description: Regras gerais de contratação do HomeLab e do Mente Coletiva; as condições comerciais de cada produto ficam no site dele.
 updated: "2026-11-29"
 ---
 
-Cada produto da {{brandName}} tem condições próprias de contratação. Este documento é a **estrutura-base** para os termos de cada um; **os campos marcados como `*_DEFAULT` precisam ser preenchidos antes da publicação**, e os termos finais de cada produto devem ficar no site dele.
+Cada produto da {{brandName}} tem condições próprias de contratação. Este documento traz as regras gerais; os termos específicos de cada produto ficam no site dele.
 
 ## 1. Fornecedor
 
@@ -17,7 +17,7 @@ Cada produto da {{brandName}} tem condições próprias de contratação. Este d
 
 ## 3. Requisitos de utilização
 
-Requisitos técnicos (sistema operacional, conexão, chaves de serviços de IA de terceiros quando aplicável) estão descritos na página de cada produto. Requisitos adicionais: REQUISITOS_DEFAULT.
+Requisitos técnicos (sistema operacional, conexão, chaves de serviços de IA de terceiros quando aplicável) estão descritos na página de cada produto.
 
 ## 4. Cadastro e autenticação
 
@@ -29,22 +29,19 @@ Usar o produto conforme a lei e estes termos; manter a legalidade dos dados e co
 
 ## 6. Disponibilidade e manutenção
 
-Buscamos manter os serviços disponíveis, mas podem ocorrer interrupções para manutenção ou por falhas. Metas de disponibilidade, se houver: DISPONIBILIDADE_DEFAULT.
+Buscamos manter os serviços disponíveis, mas podem ocorrer interrupções para manutenção ou por falhas.
 
 ## 7. Condições comerciais
 
-- Planos e preços: PLANOS_E_PRECOS_DEFAULT.
 - Período de teste: HomeLab, 7 dias gratuitos; Mente Coletiva, condições de teste conforme a página do produto.
-- Prazos de vigência e renovação: PRAZOS_DEFAULT.
-- Formas de pagamento: PAGAMENTO_DEFAULT.
 
 ## 8. Pagamentos e assinaturas
 
-Assinaturas, cobranças recorrentes, reajustes e direito de arrependimento (inclusive o previsto no art. 49 do Código de Defesa do Consumidor, para contratações a distância) seguem as condições descritas no produto: CONDICOES_ASSINATURA_DEFAULT.
+Assinaturas, cobranças recorrentes, reajustes e direito de arrependimento (inclusive o previsto no art. 49 do Código de Defesa do Consumidor, para contratações a distância) seguem as condições descritas no site de cada produto.
 
 ## 9. Cancelamento e encerramento
 
-O cancelamento pode ser feito conforme CANCELAMENTO_DEFAULT. Após o encerramento, o acesso e a guarda dos dados seguem o descrito em cada produto.
+O cancelamento segue as condições descritas no site de cada produto. Após o encerramento, o acesso e a guarda dos dados seguem o descrito em cada produto.
 
 ## 10. Tratamento de dados
 
@@ -56,11 +53,11 @@ Os produtos, seu código, interfaces e documentação pertencem à {{brandName}}
 
 ## 12. Limitação de responsabilidade
 
-Os produtos são ferramentas de apoio. Resultados gerados por IA podem conter imprecisões e devem ser revisados (veja o Aviso sobre inteligência artificial). O Mente Coletiva não substitui profissionais habilitados nem garante, isoladamente, conformidade legal (veja o Aviso do Mente Coletiva). Limitações adicionais: LIMITACAO_DEFAULT.
+Os produtos são ferramentas de apoio. Resultados gerados por IA podem conter imprecisões e devem ser revisados (veja o Aviso sobre inteligência artificial). O Mente Coletiva não substitui profissionais habilitados nem garante, isoladamente, conformidade legal (veja o Aviso do Mente Coletiva).
 
 ## 13. Suporte técnico
 
-Canais e horários de suporte: SUPORTE_DEFAULT.
+As condições de suporte estão descritas no site de cada produto.
 
 ## 14. Alterações de funcionalidades
 
@@ -68,7 +65,7 @@ Funcionalidades podem ser alteradas, aprimoradas ou descontinuadas, com aviso ad
 
 ## 15. Suspensão de acesso
 
-O acesso pode ser suspenso em caso de uso indevido, inadimplência ou violação destes termos, conforme CONDICOES_SUSPENSAO_DEFAULT.
+O acesso pode ser suspenso em caso de uso indevido, inadimplência ou violação destes termos.
 
 ## 16. Legislação e foro
 

@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { findPlaceholders, isPlaceholder } from "../src/lib/placeholder.ts";
+import { findPlaceholders, isPlaceholder, isUnset } from "../src/lib/placeholder.ts";
 import { buildWhatsAppUrl } from "../src/lib/whatsapp.ts";
 import { composeMessage, isSpam, validateContact, type ContactInput } from "../src/lib/contact-form.ts";
 import { computeScrollState } from "../src/lib/scroll-progress.ts";
@@ -17,6 +17,12 @@ const validInput: ContactInput = {
 };
 
 describe("placeholder", () => {
+  it("when the value is empty or a placeholder, should be unset", () => {
+    assert.equal(isUnset(""), true);
+    assert.equal(isUnset("  "), true);
+    assert.equal(isUnset("X_DEFAULT"), true);
+    assert.equal(isUnset("https://exemplo.com.br"), false);
+  });
   it("when the value ends with _DEFAULT, should be a placeholder", () => {
     assert.equal(isPlaceholder("CNPJ_DEFAULT"), true);
   });
