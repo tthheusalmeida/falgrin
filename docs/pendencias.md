@@ -4,7 +4,7 @@ Itens removidos ou deixados vazios de propósito. Quando a informação existir,
 
 ## Dados vazios (não aparecem no site)
 - `SOCIAL.linkedin` e `SOCIAL.instagram` (`src/config/company.ts`): a empresa ainda não tem perfis. Somem do rodapé e do JSON-LD (`sameAs`).
-- `PRODUCTS.homelab.url` e `PRODUCTS.mente-coletiva.url` (`src/data/products.ts`): preencher quando os sites dos produtos subirem. Enquanto vazios, o botão da home fica desativado e o rodapé mostra "site em breve".
+- `PRODUCTS.homelab.url` (`src/data/products.ts`): preencher quando o site do produto subir. Enquanto vazio, o botão da home fica desativado e o rodapé mostra "site em breve".
 
 ## Termos de Serviço (`src/content/legal/termos-de-servico.md`)
 Trechos retirados por não haver definição; reincluir quando houver (idealmente com revisão jurídica):
