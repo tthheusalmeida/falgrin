@@ -89,7 +89,7 @@ export const PRODUCTS: readonly Product[] = [
     headline: "Veja os riscos psicossociais da sua empresa em números.",
     description:
       "Plataforma para consultorias e empresas avaliarem fatores psicossociais no trabalho e acompanharem os riscos ocupacionais (NR-1).",
-    url: "",
+    url: "https://mente-coletiva.io",
     ctaLabel: "Conheça o Mente Coletiva",
     features: [
       "Questionários organizacionais",
