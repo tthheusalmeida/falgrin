@@ -203,7 +203,7 @@ console.log("\n[3/3] Interações");
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
   const page = await context.newPage();
   await page.goto(server.url + "/", { waitUntil: "networkidle" });
-  const media = page.locator("[data-media]").first();
+  const media = page.locator("[data-media]:has([role=tab])").first(); // nem todo produto tem abas
   const tabs = media.locator("[role=tab]");
   await tabs.nth(0).focus();
   await page.keyboard.press("ArrowRight");

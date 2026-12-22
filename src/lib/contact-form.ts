@@ -8,8 +8,8 @@ export const INTEREST_OPTIONS = [
   "Inteligência artificial",
   "Automação",
   "Consultoria tecnológica",
-  "HomeLab",
   "Mente Coletiva",
+  "HomeLab",
   "Outros",
 ] as const;
 

@@ -36,6 +36,39 @@ export interface Product {
 
 export const PRODUCTS: readonly Product[] = [
   {
+    slug: "mente-coletiva",
+    name: "Mente Coletiva",
+    category: "Saúde organizacional e gestão de riscos",
+    status: "beta",
+    statusLabel: "Versão beta",
+    accent: "#0AA652",
+    headline: "Veja os riscos psicossociais da sua empresa em números.",
+    description:
+      "Plataforma para consultorias e empresas avaliarem fatores psicossociais no trabalho e acompanharem os riscos ocupacionais (NR-1).",
+    url: "https://mente-coletiva.io",
+    ctaLabel: "Conheça o Mente Coletiva",
+    features: [
+      "Questionários organizacionais",
+      "Dashboards e indicadores",
+      "Relatórios e diagnósticos",
+      "Histórico de avaliações",
+    ],
+    media: [
+      {
+        id: "pagina-inicial",
+        label: "Página inicial (beta)",
+        image: "mente-coletiva/landing-hero.png",
+        alt: "Página inicial do Mente Coletiva, com a proposta da plataforma e uma representação ilustrativa do painel com dados fictícios.",
+      },
+    ],
+    icon: "mente-coletiva/icon.png",
+    notice: {
+      text: "O Mente Coletiva oferece apoio tecnológico à avaliação e à gestão. Não substitui profissionais habilitados nem garante conformidade legal.",
+      href: "/aviso-mente-coletiva/",
+      label: "Leia o aviso específico",
+    },
+  },
+  {
     slug: "homelab",
     name: "HomeLab",
     category: "Educação e produtividade com IA",
@@ -78,39 +111,6 @@ export const PRODUCTS: readonly Product[] = [
     ],
     icon: "homelab/icon.png",
     notice: { text: "Os resumos e demais resultados gerados por IA podem conter imprecisões.", href: "/aviso-ia/", label: "Aviso sobre inteligência artificial" },
-  },
-  {
-    slug: "mente-coletiva",
-    name: "Mente Coletiva",
-    category: "Saúde organizacional e gestão de riscos",
-    status: "beta",
-    statusLabel: "Versão beta",
-    accent: "#0AA652",
-    headline: "Veja os riscos psicossociais da sua empresa em números.",
-    description:
-      "Plataforma para consultorias e empresas avaliarem fatores psicossociais no trabalho e acompanharem os riscos ocupacionais (NR-1).",
-    url: "https://mente-coletiva.io",
-    ctaLabel: "Conheça o Mente Coletiva",
-    features: [
-      "Questionários organizacionais",
-      "Dashboards e indicadores",
-      "Relatórios e diagnósticos",
-      "Histórico de avaliações",
-    ],
-    media: [
-      {
-        id: "pagina-inicial",
-        label: "Página inicial (beta)",
-        image: "mente-coletiva/landing-hero.png",
-        alt: "Página inicial do Mente Coletiva, com a proposta da plataforma e uma representação ilustrativa do painel com dados fictícios.",
-      },
-    ],
-    icon: "mente-coletiva/icon.png",
-    notice: {
-      text: "O Mente Coletiva oferece apoio tecnológico à avaliação e à gestão. Não substitui profissionais habilitados nem garante conformidade legal.",
-      href: "/aviso-mente-coletiva/",
-      label: "Leia o aviso específico",
-    },
   },
 ];
 
